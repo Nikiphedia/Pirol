@@ -168,8 +168,13 @@ object RavenExporter {
                 val localEnd   = if (segment != null) winEnd   - segment.startSec else winEnd
                 // T255: importierte Segmente mit eigener Wanduhr (Luecken zwischen Dateien), sonst Session-Start + Offset
                 val segmentStart = segment?.startedAt?.let { runCatching { OffsetDateTime.parse(it) }.getOrNull() }
-                val detectionTime = segmentStart?.plusSeconds(localStart.toLong())
-                    ?: sessionStart.plusSeconds(winStart.toLong())
+                // T314: Millisekunden statt ganzer Sekunden (AMSEL-Befund 2)
+                fun plusSec(t: OffsetDateTime, sec: Float) = t.plusNanos(Math.round(sec.toDouble() * 1000.0) * 1_000_000L)
+                // T314: manueller Eintrag ohne Audio-Bezug (0..0) -> Erfassungszeit statt Session-Start
+                val manualNoPos = d?.manualEntry == true && winStart == 0f && winEnd == 0f
+                val detectionTime = if (manualNoPos) {
+                    java.time.Instant.ofEpochMilli(d!!.timestampMs).atOffset(sessionStart.offset)
+                } else segmentStart?.let { plusSec(it, localStart) } ?: plusSec(sessionStart, winStart)
                 val beginDateTime = detectionTime.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)
 
                 index++
@@ -202,7 +207,8 @@ object RavenExporter {
                     continue
                 }
                 if (on(FIELD_SPECIES))         { row += sanitize(d.scientificName); row += sanitize(ch.etasystems.pirol.ml.StoredSpeciesNames.of(d.scientificName, d.commonName)) }  // T287
-                if (on(FIELD_CONFIDENCE))      row += ep.confidence?.let { String.format(Locale.US, "%.3f", it) } ?: ""
+                // T314: manuelle Eintraege ohne Konfidenz (intern 1.0)
+                if (on(FIELD_CONFIDENCE))      row += if (d.manualEntry) "" else ep.confidence?.let { String.format(Locale.US, "%.3f", it) } ?: ""
                 if (on(FIELD_LAT))             row += d.latitude?.let  { String.format(Locale.US, "%.6f", it) } ?: ""
                 if (on(FIELD_LON))             row += d.longitude?.let { String.format(Locale.US, "%.6f", it) } ?: ""
                 if (on(FIELD_SIMULTAN))        row += linkMap[d.id]?.simultaneous?.joinToString(",") ?: ""

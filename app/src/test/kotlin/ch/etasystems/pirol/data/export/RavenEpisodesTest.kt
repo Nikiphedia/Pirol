@@ -161,4 +161,22 @@ class RavenEpisodesTest {
             assertEquals("1", cell("Manual"))
         } finally { f.delete() }
     }
+
+    // T314: Begin Date Time mit Millisekunden; manueller Eintrag ohne Konfidenz, ohne Position = Erfassungszeit
+    @Test fun exporter_millisAndManualEntry() {
+        val f = File.createTempFile("raven", ".txt")
+        try {
+            val auto = det(start = 31.5f)
+            // 2026-11-24T06:10:00+01:00 = 1795497000000 ms
+            val manual = det(start = 0f, window = 0f, conf = 1f, manual = true).copy(id = "m", timestampMs = 1_795_497_000_000L)
+            RavenExporter.export(f, listOf(auto, manual), "2026-11-24T06:00:00.250+01:00", null)
+            val rows = f.readLines().map { it.split('	') }
+            val h = rows[0]
+            val byCluster = rows.drop(1).associateBy { it[h.indexOf("Cluster")] }
+            assertEquals("2026-11-24T06:00:31.75+01:00", byCluster.getValue("a")[h.indexOf("Begin Date Time")])
+            assertEquals("0.900", byCluster.getValue("a")[h.indexOf("Confidence")])
+            assertEquals("", byCluster.getValue("m")[h.indexOf("Confidence")])
+            assertEquals("2026-11-24T06:10:00+01:00", byCluster.getValue("m")[h.indexOf("Begin Date Time")])
+        } finally { f.delete() }
+    }
 }
