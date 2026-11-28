@@ -110,7 +110,7 @@ class RavenEpisodesTest {
             assertEquals(2, n)
             val rows = f.readLines().map { it.split('\t') }
             val h = rows[0]
-            assertEquals(listOf("Corrected Species", "Cluster", "Windows", "Memo"), h.takeLast(4))  // T263: Memo hinter Windows
+            assertEquals(listOf("Corrected Species", "Cluster", "Windows", "Memo", "Count", "Atlas Code", "Note", "Manual"), h.takeLast(8))  // T263/T313
             fun cell(row: Int, name: String) = rows[row][h.indexOf(name)]
             // Episode 1 beginnt in Segment 1 und laeuft ueber die Grenze (55..64)
             assertEquals("recording.wav", cell(1, "Begin File"))
@@ -145,5 +145,20 @@ class RavenEpisodesTest {
                 if (expected) assertEquals("recording-002.wav", rows[1][rows[0].indexOf("Begin File")])
             } finally { f.delete() }
         }
+    }
+
+    // T313: Stueckzahl, Atlascode, Bemerkung, manuell je Detektion in der Raven-Tabelle
+    @Test fun exporter_fieldNotesColumns() {
+        val d = det(start = 10f).copy(count = 3, atlasCode = "B4", note = "am	Waldrand", manualEntry = true)
+        val f = File.createTempFile("raven", ".txt")
+        try {
+            RavenExporter.export(f, listOf(d), "2026-11-24T06:00:00+01:00", null)
+            val rows = f.readLines().map { it.split('	') }
+            fun cell(name: String) = rows[1][rows[0].indexOf(name)]
+            assertEquals("3", cell("Count"))
+            assertEquals("B4", cell("Atlas Code"))
+            assertEquals("am Waldrand", cell("Note"))
+            assertEquals("1", cell("Manual"))
+        } finally { f.delete() }
     }
 }
