@@ -113,7 +113,9 @@ object RavenExporter {
         val lowFreq = (freqBandHz?.first ?: LOW_FREQ_HZ).toString()
         val highFreq = (freqBandHz?.second ?: HIGH_FREQ_HZ).toString()
         val sessionStart = OffsetDateTime.parse(sessionStartedAt)
-        fun on(key: String) = enabledFields == null || key in enabledFields
+        // T312: bei mehreren Segmenten sind die Zeiten dateirelativ, Begin File daher Pflicht (AMSEL-Import)
+        val forceBeginFile = (recordingSegments?.size ?: 0) > 1
+        fun on(key: String) = enabledFields == null || key in enabledFields || (key == FIELD_BEGIN_FILE && forceBeginFile)
         val noteCell = escapeTsv(sessionNote.orEmpty())
         // T224: ohne Zweitmodell-Ergebnis bleibt die Datei unveraendert
         val secondary = on(FIELD_SECONDARY) && detections.any { it.secondaryModelId != null }
@@ -140,6 +142,8 @@ object RavenExporter {
             header += "Cluster"
             header += "Windows"
             if (on(FIELD_MEMO)) header += "Memo"
+            // T313: Feldangaben je Detektion (AMSEL-Import), immer vorhanden
+            header += listOf("Count", "Atlas Code", "Note", "Manual")
             if (noteCell.isNotEmpty()) header += "Session-Bemerkung"
             w.appendLine(header.joinToString("\t"))
 
@@ -192,6 +196,7 @@ object RavenExporter {
                     row += ""  // Cluster
                     row += ""  // Windows
                     if (on(FIELD_MEMO)) row += sanitize(memo?.file.orEmpty())
+                    repeat(4) { row += "" }  // T313: Count, Atlas Code, Note, Manual
                     if (noteCell.isNotEmpty()) row += noteCell
                     w.appendLine(row.joinToString("\t"))
                     continue
@@ -216,6 +221,11 @@ object RavenExporter {
                 row += sanitize(d.id)
                 row += ep.windows.toString()
                 if (on(FIELD_MEMO)) row += sanitize(d.voiceMemoFile.orEmpty())
+                // T313: Stueckzahl, ornitho-Atlascode, Bemerkung, manuell hinzugefuegt
+                row += d.count.toString()
+                row += sanitize(d.atlasCode.orEmpty())
+                row += sanitize(d.note.orEmpty())
+                row += if (d.manualEntry) "1" else ""
                 if (noteCell.isNotEmpty()) row += noteCell
                 w.appendLine(row.joinToString("\t"))
             }

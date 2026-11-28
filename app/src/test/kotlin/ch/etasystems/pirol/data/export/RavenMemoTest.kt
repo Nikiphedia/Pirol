@@ -40,7 +40,8 @@ class RavenMemoTest {
         val h = rows[0]
         val w = h.indexOf("Windows")
         assertEquals("Memo", h[w + 1])
-        assertEquals("Session-Bemerkung", h[w + 2])
+        assertEquals("Count", h[w + 2])  // T313
+        assertEquals("Session-Bemerkung", h.last())
         assertEquals("memos/a.wav", rows[1][w + 1])
         assertEquals(h.size, rows[1].size)
     }
