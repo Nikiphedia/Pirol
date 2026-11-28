@@ -113,7 +113,9 @@ object RavenExporter {
         val lowFreq = (freqBandHz?.first ?: LOW_FREQ_HZ).toString()
         val highFreq = (freqBandHz?.second ?: HIGH_FREQ_HZ).toString()
         val sessionStart = OffsetDateTime.parse(sessionStartedAt)
-        fun on(key: String) = enabledFields == null || key in enabledFields
+        // T312: bei mehreren Segmenten sind die Zeiten dateirelativ, Begin File daher Pflicht (AMSEL-Import)
+        val forceBeginFile = (recordingSegments?.size ?: 0) > 1
+        fun on(key: String) = enabledFields == null || key in enabledFields || (key == FIELD_BEGIN_FILE && forceBeginFile)
         val noteCell = escapeTsv(sessionNote.orEmpty())
         // T224: ohne Zweitmodell-Ergebnis bleibt die Datei unveraendert
         val secondary = on(FIELD_SECONDARY) && detections.any { it.secondaryModelId != null }

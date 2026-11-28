@@ -130,4 +130,20 @@ class RavenEpisodesTest {
             assertEquals("a", cell(2, "Cluster"))
         } finally { f.delete() }
     }
+
+    // T312: Begin File bei mehreren Segmenten auch bei abgewaehltem Schalter, bei einem Segment nicht
+    @Test fun exporter_beginFileForcedForMultipleSegments() {
+        val fields = RavenExporter.ALL_FIELDS.toSet() - RavenExporter.FIELD_BEGIN_FILE
+        val two = listOf(RecordingSegment("recording.wav", 0f, 60f), RecordingSegment("recording-002.wav", 60f, 60f))
+        val one = listOf(RecordingSegment("recording.wav", 0f, 60f))
+        for ((segs, expected) in listOf(two to true, one to false)) {
+            val f = File.createTempFile("raven", ".txt")
+            try {
+                RavenExporter.export(f, listOf(det(start = 70f)), "2026-11-24T06:00:00+01:00", segs, enabledFields = fields)
+                val rows = f.readLines().map { it.split('	') }
+                assertEquals(expected, "Begin File" in rows[0])
+                if (expected) assertEquals("recording-002.wav", rows[1][rows[0].indexOf("Begin File")])
+            } finally { f.delete() }
+        }
+    }
 }
