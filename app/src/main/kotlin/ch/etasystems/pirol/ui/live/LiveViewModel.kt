@@ -839,15 +839,19 @@ class LiveViewModel(
         lon: Double? = _uiState.value.currentLongitude
     ) {
         val now = System.currentTimeMillis()
+        // T314: waehrend der Aufnahme an die aktuelle Session-Position (letzte 10 s), sonst ohne Audio-Bezug
+        val pos = if (sessionManager.isActive) pipeline.sessionPositionSec(now) else null
+        val rate = _uiState.value.actualSampleRate
+        val hasPos = pos != null && rate > 0
         val det = DetectionResult(
             id = java.util.UUID.randomUUID().toString(),
             scientificName = speciesKey,
             commonName = speciesNameResolver.commonName(speciesKey),
             confidence = 1.0f,
             timestampMs = now,
-            chunkStartSec = 0f,
-            chunkEndSec = 0f,
-            sampleRate = 0,
+            chunkStartSec = if (hasPos) (pos!! - ch.etasystems.pirol.ui.analysis.ManualEntryTime.HALF_WINDOW_SEC).coerceAtLeast(0f) else 0f,
+            chunkEndSec = if (hasPos) pos!! else 0f,
+            sampleRate = if (hasPos) rate else 0,
             latitude = lat,
             longitude = lon,
             firstSeenAtMs = now,
