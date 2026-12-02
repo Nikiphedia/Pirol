@@ -166,6 +166,8 @@ Istellige > Ufnahm > Speicherort: "Anderen Ordner wähle" (SAF: interne Speicher
 
 **Sessione verschiebe:** Bim Wächsle fragt PIROL, ob bestehendi Sessione an dn nöie Ort **kopiert** wärde solle ("Kopiere") oder nume de Ort gwächslet wird ("Nume wächsle").
 
+**Startziit gsperrt bim Upload:** Wartet en Upload vo dere Session (z.B. uf WLAN), chan d Startziit nid gänderet werde. D Meldig biietet "Upload abbräche" a; nachher d Startziit nomal ändere.
+
 ---
 
 ## 6. Analyse-Tab
@@ -208,6 +210,8 @@ Istellige > Ufnahm > Speicherort: "Anderen Ordner wähle" (SAF: interne Speicher
 ## 7. Export
 
 **Raven Selection Table** (`recording.selections.txt`): wird bim Stopp automatisch neben de WAV gschriebe, Tab-trennt, UTF-8. Öffnet sich i Cornell Raven, Audacity (als Label-Spur) und Sonic Visualiser.
+
+**Ergänzige:** `Begin File` schtaht bi Ufnahme mit mehrere Segmänt immer i de Tabälle, au wenn s Fäld abgwählt isch. Begin und End Time sind relativ zu dere Datei. Neui Spalte nach `Cluster`, `Windows` und `Memo`, vor de Session-Bemerkig: `Count` (Stückzahl), `Atlas Code` (Atlascode), `Note` (Bemerkig) und `Manual` (1 = manuell erfasst). `Begin Date Time` hät immer Millisekunde (3 Stelle). Manuelli Ilaag hend kei Konfidänz; ohne Stell i de Ufnahme träged si d Erfassigszit. Es mit "+ Art" während de Ufnahme erfassts Ilaag überchunt als Fänschter d letschte 10 s vo de Ufnahme.
 
 Enthalte si u.a. Selection, Begin File (bi Segmänt d jeweilig WAV), Begin/End Time (s), Low/High Freq (Hz), Begin Date Time (mit Offset), Species, Confidence, Status (bi Zweitmodell Second Rank). Welchi witeren Spalte gschriebe wärde, stoht under Istellige > Export & Upload > Raven-Export Felder. KML-Export gits nümm.
 
@@ -301,6 +305,8 @@ Istellige > Upload: Ufgnoo Sessione chönne nach de Ufnahm automatisch ufegladen
 | NAS (SMB / Windows-Freigab) | Host, Freigab, Pfad, Benutzer, Passwort |
 
 S NAS-Passwort wird verschlüsslet uf em Gerät gspicheret. "Verbindig teste" prüeft d Aagabe. Optione: nume bi WLAN ufelade, lokali ZIP-Chopie nach em Upload nid bhalte. De Status vom letschte Upload stoht drunter.
+
+**Session-Memo bim Export:** Wird es Session-Memo glöscht und innerhalb vo de 10-Sekunde-Frischt exportiert oder ufe glade, wird d Löschig sofort usgfüert; rückgängig mache goht nachher nümm.
 
 ---
 
@@ -438,6 +444,8 @@ D vollständig Lischte stoht i `CHANGELOG.md` im Projekt.
 - Sortierig vo de Arte im Analyse-Tab und uf de Charte (Kapitel 6, 8)
 - Sichere Erkennig: Artchartene mit hoher Konfidänz bechömed e frühligsgrüene Rand (Kapitel 4, 17)
 - Uf Charte zeige: vo de Artcharte und us em Analyse-Tab, Charte uf d Session begränzt (Kapitel 6, 8)
+- Raven: neui Spalte `Count`, `Atlas Code`, `Note` und `Manual`, Zitstämpel mit Millisekunde, manuelli Ilaag mit Erfassigszit (Kapitel 7)
+- Upload abbräche: Solang en Upload wartet, isch d Startziit gsperrt; d Meldig biietet "Upload abbräche" a (Kapitel 5, 12)
 
 ### Version 0.1.4
 - De Chnopf Artkarte kompakt/usfüehrlich im Live-Tab blybt au während de Ufnahm sichtbar

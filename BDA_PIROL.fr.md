@@ -164,6 +164,8 @@ Réglages > Enregistrement > Emplacement de stockage : « Choisir un autre dossi
 
 **Déplacer des sessions :** lors du changement, PIROL demande si les sessions existantes doivent être **copiées** vers le nouvel emplacement (« Copier ») ou si seul l'emplacement doit changer (« Changer seulement »).
 
+**Heure de début verrouillée pendant l'envoi :** si un envoi de cette session est en attente (p. ex. dans l'attente du Wi-Fi), l'heure de début ne peut pas être modifiée. Le message propose « Annuler l'envoi » ; ensuite, modifier à nouveau l'heure de début.
+
 ---
 
 ## 6. Onglet Analyse
@@ -206,6 +208,8 @@ Réglages > Enregistrement > Emplacement de stockage : « Choisir un autre dossi
 ## 7. Export
 
 **Raven Selection Table** (`recording.selections.txt`) : écrit automatiquement à côté du WAV à l'arrêt, séparateur tabulation, UTF-8. S'ouvre dans Cornell Raven, Audacity (comme piste d'étiquettes) et Sonic Visualiser.
+
+**Compléments :** `Begin File` figure toujours dans le tableau pour les enregistrements en plusieurs segments, même si le champ est décoché. Begin et End Time sont relatifs à ce fichier. Nouvelles colonnes après `Cluster`, `Windows` et `Memo`, avant la remarque de session : `Count` (nombre d'individus), `Atlas Code` (code atlas), `Note` (remarque) et `Manual` (1 = saisi manuellement). `Begin Date Time` comporte toujours les millisecondes (3 chiffres). Les saisies manuelles n'ont pas de confiance ; sans position dans l'enregistrement, elles portent l'heure de saisie. Une espèce ajoutée avec « + Espèce » pendant l'enregistrement reçoit comme fenêtre les 10 dernières secondes de l'enregistrement.
 
 Contiennent notamment : Selection, Begin File (pour les segments, le WAV correspondant), Begin/End Time (s), Low/High Freq (Hz), Begin Date Time (avec décalage horaire), Species, Confidence, Status (avec deuxième modèle : Second Rank). Les colonnes supplémentaires se règlent sous Réglages > Export et envoi > Champs d'export Raven. L'export KML n'existe plus.
 
@@ -298,6 +302,8 @@ Réglages > Envoi : les sessions enregistrées peuvent être envoyées automatiq
 | NAS (SMB / partage Windows) | hôte, partage, chemin, utilisateur, mot de passe |
 
 Le mot de passe NAS est stocké chiffré sur l'appareil. « Tester la connexion » vérifie les indications. Options : envoi uniquement via Wi-Fi, ne pas conserver la copie ZIP locale après l'envoi. Le statut du dernier envoi s'affiche en dessous.
+
+**Mémo de session pendant l'export :** si un mémo de session est supprimé et exporté ou envoyé pendant le délai d'annulation de 10 secondes, la suppression est exécutée immédiatement ; elle ne peut plus être annulée.
 
 ---
 
@@ -435,6 +441,8 @@ La liste complète figure dans `CHANGELOG.md` du projet.
 - Tri des espèces dans l'Analyse et sur la carte (chapitres 6, 8)
 - Détection sûre : fiches à confiance élevée avec bordure vert printemps (chapitres 4, 17)
 - Afficher sur la carte : depuis la fiche d'espèce et l'Analyse, carte limitée à la session (chapitres 6, 8)
+- Raven : nouvelles colonnes `Count`, `Atlas Code`, `Note` et `Manual`, horodatages en millisecondes, saisies manuelles avec l'heure de saisie (chapitre 7)
+- Annuler l'envoi : tant qu'un envoi est en attente, l'heure de début est verrouillée ; le message propose « Annuler l'envoi » (chapitres 5, 12)
 
 ### Version 0.1.4
 - Le bouton compact/détaillé des cartes d'espèces dans l'onglet Live reste visible pendant l'enregistrement

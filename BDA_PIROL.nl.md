@@ -164,6 +164,8 @@ Instellingen > Opname > Opslaglocatie: "Andere map kiezen" (SAF: intern geheugen
 
 **Sessies verplaatsen:** Bij het wijzigen vraagt PIROL of bestaande sessies naar de nieuwe locatie moeten worden **gekopieerd** ("Kopiëren") of dat alleen de locatie wordt gewijzigd ("Alleen wijzigen").
 
+**Starttijd vergrendeld tijdens upload:** wacht een upload van deze sessie (bijvoorbeeld op wifi), dan kan de starttijd niet worden gewijzigd. De melding biedt "Upload annuleren" aan; wijzig daarna de starttijd opnieuw.
+
 ---
 
 ## 6. Tabblad Analyse
@@ -206,6 +208,8 @@ Instellingen > Opname > Opslaglocatie: "Andere map kiezen" (SAF: intern geheugen
 ## 7. Export
 
 **Raven Selection Table** (`recording.selections.txt`): wordt bij het stoppen automatisch naast de WAV geschreven, tabgescheiden, UTF-8. Opent in Cornell Raven, Audacity (als labelspoor) en Sonic Visualiser.
+
+**Aanvullingen:** `Begin File` staat bij opnamen met meerdere segmenten altijd in de tabel, ook als het veld uitgeschakeld is. Begin en End Time zijn relatief ten opzichte van dit bestand. Nieuwe kolommen na `Cluster`, `Windows` en `Memo`, vóór de sessie-opmerking: `Count` (aantal exemplaren), `Atlas Code` (atlascode), `Note` (opmerking) en `Manual` (1 = handmatig ingevoerd). `Begin Date Time` heeft altijd milliseconden (3 cijfers). Handmatige invoer heeft geen confidence; zonder plaats in de opname krijgt de invoer het tijdstip van invoer. Een soort die tijdens de opname met "+ Soort" is toegevoegd, krijgt als venster de laatste 10 s van de opname.
 
 Opgenomen zijn o.a. Selection, Begin File (bij segmenten de betreffende WAV), Begin/End Time (s), Low/High Freq (Hz), Begin Date Time (met tijdzoneverschil), Species, Confidence, Status (bij tweede model Second Rank). Welke verdere kolommen worden geschreven, staat onder Instellingen > Export & upload > Raven-exportvelden. Er is geen KML-export meer.
 
@@ -299,6 +303,8 @@ Instellingen > Upload: opgenomen sessies kunnen na de opname automatisch worden 
 | NAS (SMB / Windows-share) | host, share, pad, gebruiker, wachtwoord |
 
 Het NAS-wachtwoord wordt versleuteld op het toestel opgeslagen. "Verbinding testen" controleert de gegevens. Opties: alleen via wifi uploaden, de lokale ZIP-kopie na de upload niet bewaren. De status van de laatste upload staat eronder.
+
+**Sessiememo tijdens export:** wordt een sessiememo verwijderd en binnen de termijn van 10 seconden om ongedaan te maken geëxporteerd of geüpload, dan wordt het verwijderen meteen uitgevoerd; ongedaan maken kan daarna niet meer.
 
 ---
 
@@ -436,6 +442,8 @@ De volledige lijst staat in `CHANGELOG.md` in het project.
 - Sorteren van soorten in Analyse en Kaart (hoofdstukken 6, 8)
 - Veilige detectie: soortkaarten met hoge confidentie krijgen een lentegroene rand (hoofdstukken 4, 17)
 - Op kaart tonen: vanuit de soortkaart en de Analyse, kaart beperkt tot de sessie (hoofdstukken 6, 8)
+- Raven: nieuwe kolommen `Count`, `Atlas Code`, `Note` en `Manual`, tijdstempels met milliseconden, handmatige invoer met het tijdstip van invoer (hoofdstuk 7)
+- Upload annuleren: zolang een upload wacht, is de starttijd vergrendeld; de melding biedt "Upload annuleren" aan (hoofdstukken 5, 12)
 
 ### Versie 0.1.4
 - De knop compact/uitgebreid voor de soortkaarten op het tabblad Live blijft tijdens de opname zichtbaar

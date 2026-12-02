@@ -164,6 +164,8 @@ Settings > Aufnahme > Speicherort: "Anderen Ordner wählen" (SAF: interner Speic
 
 **Sessions verschieben:** Beim Wechsel fragt PIROL, ob bestehende Sessions an den neuen Ort **kopiert** werden sollen ("Kopieren") oder nur der Ort gewechselt wird ("Nur wechseln").
 
+**Startzeit gesperrt beim Upload:** Wartet ein Upload dieser Session (z.B. auf WLAN), lässt sich die Startzeit nicht ändern. Die Meldung bietet "Upload abbrechen" an; danach die Startzeit erneut ändern.
+
 ---
 
 ## 6. Analyse-Tab
@@ -206,6 +208,8 @@ Settings > Aufnahme > Speicherort: "Anderen Ordner wählen" (SAF: interner Speic
 ## 7. Export
 
 **Raven Selection Table** (`recording.selections.txt`): wird beim Stopp automatisch neben der WAV geschrieben, Tab-getrennt, UTF-8. Öffnet in Cornell Raven, Audacity (als Label-Spur) und Sonic Visualiser.
+
+**Ergänzungen:** `Begin File` steht bei Aufnahmen mit mehreren Segmenten immer in der Tabelle, auch wenn das Feld abgewählt ist. Begin und End Time sind relativ zu dieser Datei. Neue Spalten nach `Cluster`, `Windows` und `Memo`, vor der Session-Bemerkung: `Count` (Stückzahl), `Atlas Code` (Atlascode), `Note` (Bemerkung) und `Manual` (1 = manuell erfasst). `Begin Date Time` hat immer Millisekunden (3 Stellen). Manuelle Einträge haben keine Konfidenz; ohne Stelle in der Aufnahme tragen sie die Erfassungszeit. Ein mit "+ Art" während der Aufnahme erfasster Eintrag bekommt die letzten 10 s der Aufnahme als Fenster.
 
 Enthalten sind u.a. Selection, Begin File (bei Segmenten die jeweilige WAV), Begin/End Time (s), Low/High Freq (Hz), Begin Date Time (mit Offset), Species, Confidence, Status (bei Zweitmodell Second Rank). Welche weiteren Spalten geschrieben werden, steht unter Settings > Export & Upload > Raven-Export Felder. KML-Export gibt es nicht mehr.
 
@@ -299,6 +303,8 @@ Settings > Upload: Aufgenommene Sessions können automatisch nach der Aufnahme h
 | NAS (SMB / Windows-Freigabe) | Host, Freigabe, Pfad, Benutzer, Passwort |
 
 Das NAS-Passwort wird verschlüsselt auf dem Gerät gespeichert. "Verbindung testen" prüft die Angaben. Optionen: nur bei WLAN hochladen, lokale ZIP-Kopie nach dem Upload nicht behalten. Der Status des letzten Uploads steht darunter.
+
+**Session-Memo beim Export:** Wird ein Session-Memo gelöscht und innerhalb der 10-Sekunden-Frist exportiert oder hochgeladen, wird die Löschung sofort ausgeführt; rückgängig machen geht danach nicht mehr.
 
 ---
 
@@ -436,6 +442,8 @@ Die vollständige Liste steht in `CHANGELOG.md` im Projekt.
 - Sortierung der Arten in Analyse und Karte (Kapitel 6, 8)
 - Sichere Erkennung: Artkarten mit hoher Konfidenz bekommen einen maigrünen Rand (Kapitel 4, 17)
 - Auf Karte zeigen: von der Artkarte und aus der Analyse, Karte auf die Session begrenzt (Kapitel 6, 8)
+- Raven: neue Spalten `Count`, `Atlas Code`, `Note` und `Manual`, Zeitstempel mit Millisekunden, manuelle Einträge mit Erfassungszeit (Kapitel 7)
+- Upload abbrechen: Solange ein Upload wartet, ist die Startzeit gesperrt; die Meldung bietet "Upload abbrechen" an (Kapitel 5, 12)
 
 ### Version 0.1.4
 - Umschalter Artkarte kompakt/ausführlich im Live-Tab bleibt auch während der Aufnahme sichtbar
