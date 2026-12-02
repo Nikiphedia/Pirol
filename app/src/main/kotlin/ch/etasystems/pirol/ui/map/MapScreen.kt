@@ -308,7 +308,8 @@ private fun fitToMarkers(mv: MapView, markers: List<MapViewModel.MapMarker>) {
         mv.controller.animateTo(GeoPoint(b.north, b.east), zoom, 500L)
         return
     }
-    val m = MapFocusLogic.withMargin(b)
+    // T321: Mindest-Ausdehnung ~200 m, damit nahe Punkte nicht extrem hoch gezoomt werden
+    val m = MapFocusLogic.withMinSpan(MapFocusLogic.withMargin(b))
     mv.zoomToBoundingBox(BoundingBox(m.north, m.east, m.south, m.west), true, 48)
 }
 
@@ -350,8 +351,8 @@ fun MapScreen(viewModel: MapViewModel = koinViewModel()) {
     val watched by watchlistManager.watchedSpeciesFlow.collectAsState()
     // T204: Artfilter auf die Marker anwenden (Routen bleiben unberuehrt)
     // T316: bei Session-Einschraenkung nur deren Meldungen (Live-Marker sind darin enthalten)
-    val focusMarkers = remember(state.focus, state.markers, state.liveMarkers, state.liveSessionId) {
-        state.focus?.let { MapFocusLogic.visibleMarkers(state.markers, state.liveMarkers, it, state.liveSessionId) }
+    val focusMarkers = remember(state.focus, state.markers, state.liveMarkers) {
+        state.focus?.let { MapFocusLogic.visibleMarkers(state.markers, state.liveMarkers, it) }
     }
     val shownMarkers = remember(focusMarkers, state.markers, state.hiddenSpecies, state.onlyAlarm, watched) {
         MapSpeciesFilter.filter(focusMarkers ?: state.markers, state.hiddenSpecies, state.onlyAlarm, watched)
@@ -426,10 +427,16 @@ fun MapScreen(viewModel: MapViewModel = koinViewModel()) {
         clusters = withContext(Dispatchers.Default) { buildClusters(input, clusterZoom, thresholdPx.toDouble()) }
     }
 
+    // T321: Fensterhoehe < 480 dp (Telefon quer): Zentrierknopf klein neben dem Standort-Knopf
+    val compactHeight = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 480
     // T316: auf alle angezeigten Beobachtungen zoomen (einmal nach dem Laden bzw. per Knopf)
     LaunchedEffect(state.pendingFit, state.isLoading, shownMarkers, shownLive, mapViewRef.value) {
         if (!state.pendingFit || state.isLoading) return@LaunchedEffect
         val mv = mapViewRef.value ?: return@LaunchedEffect
+        // T321: erst nach dem Layout (Flaeche > 0), hoechstens 3 s warten
+        var waited = 0
+        while ((mv.width <= 0 || mv.height <= 0) && waited < 3_000) { kotlinx.coroutines.delay(50); waited += 50 }
+        if (mv.width <= 0 || mv.height <= 0) return@LaunchedEffect
         fitToMarkers(mv, if (state.focus != null) shownMarkers else shownMarkers + shownLive)
         viewModel.focusHandled()
     }
@@ -978,15 +985,19 @@ fun MapScreen(viewModel: MapViewModel = koinViewModel()) {
 
             // T316: Zentrierknopf auf die angezeigten Beobachtungen (nur bei Session-Einschraenkung)
             if (state.focus != null) {
-                FloatingActionButton(
-                    onClick = { viewModel.requestFit() },
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(end = 16.dp, bottom = 300.dp)
-                        .helpTopic(R.string.help_map_fit_observations, "8")
-                        .size(84.dp)
-                ) {
-                    Icon(Icons.Filled.CenterFocusStrong, contentDescription = stringResource(R.string.map_fit_observations), modifier = Modifier.size(36.dp))
+                // T321: Lage adaptiv. Hohe Fenster: oberster Knopf der Zoom-Spalte (siehe unten).
+                // Niedrige Fenster (Telefon quer, < 480 dp): 56 dp links neben dem Standort-Knopf.
+                if (compactHeight) {
+                    FloatingActionButton(
+                        onClick = { viewModel.requestFit() },
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(end = 16.dp + 84.dp + 8.dp, bottom = 16.dp)
+                            .helpTopic(R.string.help_map_fit_observations, "8")
+                            .size(56.dp)
+                    ) {
+                        Icon(Icons.Filled.CenterFocusStrong, contentDescription = stringResource(R.string.map_fit_observations), modifier = Modifier.size(28.dp))
+                    }
                 }
                 // Hinweis-Chip: hebt die Einschraenkung auf
                 Surface(
@@ -1045,6 +1056,14 @@ fun MapScreen(viewModel: MapViewModel = koinViewModel()) {
                 modifier = Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = 116.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                if (state.focus != null && !compactHeight) {
+                    FloatingActionButton(
+                        onClick = { viewModel.requestFit() },
+                        modifier = Modifier.helpTopic(R.string.help_map_fit_observations, "8").size(84.dp)
+                    ) {
+                        Icon(Icons.Filled.CenterFocusStrong, contentDescription = stringResource(R.string.map_fit_observations), modifier = Modifier.size(36.dp))
+                    }
+                }
                 FloatingActionButton(
                     onClick = { mapViewRef.value?.controller?.zoomIn() },
                     modifier = Modifier.helpTopic(R.string.help_map_zoom, "8").size(84.dp)

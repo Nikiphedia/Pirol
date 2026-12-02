@@ -39,6 +39,20 @@ object SpeciesTaxonomy {
     internal fun orderIndex(order: String): Int = orderRank[order] ?: Int.MAX_VALUE
     internal fun familyIndex(family: String): Int = familyRank[family] ?: Int.MAX_VALUE
 
+    /**
+     * T321: Zusammenfuehrung ueber [SpeciesKey.of]. Doppelt gefuehrte Arten (alter + neuer Name, z.B.
+     * Thinornis/Charadrius dubius): der Eintrag MIT Familie gewinnt, unabhaengig von der Reihenfolge.
+     */
+    fun mergeByKey(entries: Map<String, Info>): Map<String, Info> {
+        val out = HashMap<String, Info>(entries.size)
+        for ((name, info) in entries) {
+            val key = SpeciesKey.of(name)
+            val old = out[key]
+            if (old == null || (old.family.isEmpty() && info.family.isNotEmpty())) out[key] = info
+        }
+        return out
+    }
+
     /** Wird vom SpeciesNameResolver beim Parsen von species_master gefuettert. */
     fun setIndex(map: Map<String, Info>) { index = map }
 

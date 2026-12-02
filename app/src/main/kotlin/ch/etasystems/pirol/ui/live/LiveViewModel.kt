@@ -842,15 +842,16 @@ class LiveViewModel(
         // T314: waehrend der Aufnahme an die aktuelle Session-Position (letzte 10 s), sonst ohne Audio-Bezug
         val pos = if (sessionManager.isActive) pipeline.sessionPositionSec(now) else null
         val rate = _uiState.value.actualSampleRate
-        val hasPos = pos != null && rate > 0
+        val window = ch.etasystems.pirol.ui.analysis.ManualEntryTime.liveWindow(pos, rate)  // T321
+        val hasPos = window != null
         val det = DetectionResult(
             id = java.util.UUID.randomUUID().toString(),
             scientificName = speciesKey,
             commonName = speciesNameResolver.commonName(speciesKey),
             confidence = 1.0f,
             timestampMs = now,
-            chunkStartSec = if (hasPos) (pos!! - ch.etasystems.pirol.ui.analysis.ManualEntryTime.HALF_WINDOW_SEC).coerceAtLeast(0f) else 0f,
-            chunkEndSec = if (hasPos) pos!! else 0f,
+            chunkStartSec = window?.first ?: 0f,
+            chunkEndSec = window?.second ?: 0f,
             sampleRate = if (hasPos) rate else 0,
             latitude = lat,
             longitude = lon,

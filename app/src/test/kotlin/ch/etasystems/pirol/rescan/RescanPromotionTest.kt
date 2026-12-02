@@ -171,6 +171,6 @@ class RescanPromotionTest {
         assertEquals("12.000", rows[1][begin])
         assertEquals("recording-002.wav", rows[2][file])
         assertEquals("15.000", rows[2][begin])  // 75 s Session-Achse = 15 s im zweiten Segment
-        assertEquals("2026-05-01T05:10:15+02:00", rows[2][dt])
+        assertEquals("2026-05-01T05:10:15.000+02:00", rows[2][dt])
     }
 }

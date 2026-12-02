@@ -195,6 +195,7 @@ fun DetectionList(
                     SpeciesCard(
                         detection = detection,
                         // T316: laufende Session auf der Karte zeigen, auf diese Detektion zentriert
+                        showOnMapEnabled = sessionManager.currentSessionDir != null,  // T321: ohne laufende Aufnahme ausgegraut
                         onShowOnMap = {
                             val sid = sessionManager.currentSessionDir?.name
                             if (sid != null) mapFocus.show(MapFocusRequest(

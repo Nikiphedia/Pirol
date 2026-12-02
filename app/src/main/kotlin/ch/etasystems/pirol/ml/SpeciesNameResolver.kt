@@ -163,9 +163,7 @@ class SpeciesNameResolver(private val context: Context) {
             }
             setMasterNames(map)
             SpeciesTaxonomy.loadRanks(context)  // T315
-            val taxByKey = HashMap<String, SpeciesTaxonomy.Info>(taxonomy.size)
-            for ((n, info) in taxonomy) taxByKey.putIfAbsent(SpeciesKey.of(n), info)
-            SpeciesTaxonomy.setIndex(taxByKey)
+            SpeciesTaxonomy.setIndex(SpeciesTaxonomy.mergeByKey(taxonomy))  // T321: Eintrag mit Familie bevorzugen
             TaxonGroups.addMasterGroups(groups)  // T232: Artgruppen fuer Arten ohne Label-CSV-Eintrag
             Log.i(TAG, "T95_STATS load_ms=${SystemClock.elapsedRealtime() - startMs} species=${map.size} lang=$language")
         } catch (e: Exception) {

@@ -27,6 +27,20 @@ class SpeciesSortTest {
         ))
     }
 
+    @Test fun mergeByKey_prefersEntryWithFamily() {
+        SpeciesKey.setAliases(mapOf("Thinornis_dubius" to "Charadrius_dubius"))
+        val with = SpeciesTaxonomy.Info("aves", "Charadriiformes", "Charadriidae")
+        val without = SpeciesTaxonomy.Info("aves", "", "")
+        // beide Reihenfolgen (LinkedHashMap = feste Reihenfolge)
+        val a = SpeciesTaxonomy.mergeByKey(linkedMapOf("Thinornis_dubius" to without, "Charadrius_dubius" to with))
+        val b = SpeciesTaxonomy.mergeByKey(linkedMapOf("Charadrius_dubius" to with, "Thinornis_dubius" to without))
+        val key = SpeciesKey.of("Charadrius_dubius")
+        assertEquals("Charadriidae", a[key]?.family)
+        assertEquals("Charadriidae", b[key]?.family)
+        assertEquals(1, a.size)
+        SpeciesKey.setAliases(emptyMap())
+    }
+
     private fun sort(items: List<Item>, mode: SpeciesSortMode) = SpeciesSort.sort(
         items, mode, "de", { it.name }, { it.sci }, { it.count }, { it.time }, { it.locked }
     ).map { it.sci }

@@ -24,6 +24,9 @@ import java.util.Locale
  * T264: Session-Memos als eigene Zeilen (Species/Common Name "Memo", Confidence/Status/Cluster leer, Spalte Memo = Pfad).
  */
 object RavenExporter {
+    // T321: immer genau 3 Nachkommastellen (ms), Offset unveraendert
+    private val BEGIN_DATE_TIME_FORMAT: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSXXX")
+
 
     const val FIELD_BEGIN_FILE      = "pirol_raven_field_begin_file"
     const val FIELD_BEGIN_TIME      = "pirol_raven_field_begin_time"
@@ -175,7 +178,7 @@ object RavenExporter {
                 val detectionTime = if (manualNoPos) {
                     java.time.Instant.ofEpochMilli(d!!.timestampMs).atOffset(sessionStart.offset)
                 } else segmentStart?.let { plusSec(it, localStart) } ?: plusSec(sessionStart, winStart)
-                val beginDateTime = detectionTime.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+                val beginDateTime = detectionTime.format(BEGIN_DATE_TIME_FORMAT)
 
                 index++
                 val row = mutableListOf(index.toString(), VIEW, CHANNEL.toString())

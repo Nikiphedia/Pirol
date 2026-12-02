@@ -114,6 +114,8 @@ data class AnalysisUiState(
     val undoOffer: UndoOffer? = null,
     /** T319: Zaehler; jede Aenderung schliesst eine offene Undo-Snackbar (Memo-Loeschung wurde vorgezogen) */
     val undoDismissTick: Int = 0,
+    /** T321: Kennung des Angebots, dessen Snackbar geschlossen werden soll (nur diese, siehe [UndoOffer.tag]) */
+    val undoDismissTag: String? = null,
 
     // T221: Rescan-Varianten der geoeffneten Session; activeVariant = angezeigte Variante (null = Original)
     val variants: List<ch.etasystems.pirol.rescan.RescanInfo> = emptyList(),
@@ -142,4 +144,12 @@ sealed class PendingMaskExport {
 }
 
 /** T237: Snackbar-Hinweis mit Rueckgaengig-Knopf (Analyse-Tab). */
-data class UndoOffer(val message: String, val actionLabel: String, val onUndo: () -> Unit)
+data class UndoOffer(val message: String, val actionLabel: String, val tag: String? = null, val onUndo: () -> Unit)
+
+/** T321: Kennungen fuer gezieltes Schliessen einer Undo-Snackbar. */
+object UndoTags {
+    fun memo(file: String) = "memo:$file"
+
+    /** Schliessen nur, wenn die angezeigte Snackbar zur Kennung gehoert. */
+    fun shouldDismiss(shownTag: String?, dismissTag: String?): Boolean = shownTag != null && shownTag == dismissTag
+}

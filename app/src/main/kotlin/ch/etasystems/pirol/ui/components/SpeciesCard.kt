@@ -141,6 +141,7 @@ fun SpeciesCard(
     onPlay: (() -> Unit)? = null,
     onShare: (() -> Unit)? = null,  // T116: Detektion teilen
     onShowOnMap: (() -> Unit)? = null,  // T316: auf der Karte zeigen (ohne Position ausgegraut)
+    showOnMapEnabled: Boolean = true,  // T321: Live ohne laufende Aufnahme ausgegraut
     isPlayEnabled: Boolean = true,
     isPlaying: Boolean = false,  // T164: Play-Knopf wird zum Stopp-Knopf
     playTimeLabel: String? = null,
@@ -304,6 +305,7 @@ fun SpeciesCard(
                     onCompare = onCompare,
                     onShare = onShare,
                     onShowOnMap = onShowOnMap,
+                    showOnMapEnabled = showOnMapEnabled,
                     onToggleLock = onToggleLock,
                     onToggleCandidates = { candidatesExpanded = !candidatesExpanded },
                     hasCustomData = hasCustomData,
@@ -625,7 +627,7 @@ fun SpeciesCard(
                             description = AppStrings.get(R.string.ui_auf_karte_zeigen),
                             containerColor = neutralContainer,
                             contentColor = neutralContent,
-                            enabled = detection.latitude != null && detection.longitude != null
+                            enabled = showOnMapEnabled && detection.latitude != null && detection.longitude != null
                         )
                     }
                     // Ueberlauf-Menue (nur schmale Karte, nur wenn es etwas zu zeigen gibt)
@@ -668,7 +670,7 @@ fun SpeciesCard(
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.ui_auf_karte_zeigen)) },
                                         leadingIcon = { Icon(Icons.Filled.Map, null) },
-                                        enabled = detection.latitude != null && detection.longitude != null,
+                                        enabled = showOnMapEnabled && detection.latitude != null && detection.longitude != null,
                                         modifier = Modifier.helpTopic(R.string.help_show_on_map, "4"),
                                         onClick = { overflowOpen = false; onShowOnMap() }
                                     )
@@ -851,6 +853,7 @@ private fun CompactRow(
     onCompare: (() -> Unit)?,
     onShare: (() -> Unit)?,
     onShowOnMap: (() -> Unit)?,  // T316
+    showOnMapEnabled: Boolean,  // T321
     onToggleLock: (() -> Unit)?,
     onToggleCandidates: () -> Unit,
     hasCustomData: Boolean,
@@ -1005,7 +1008,7 @@ private fun CompactRow(
                             leadingIcon = { Icon(icon, null) },
                             enabled = when (entry) {
                                 CompactMenuEntry.PLAY_TOGGLE -> isPlayEnabled
-                                CompactMenuEntry.MAP -> detection.latitude != null && detection.longitude != null  // T316
+                                CompactMenuEntry.MAP -> showOnMapEnabled && detection.latitude != null && detection.longitude != null  // T316/T321
                                 else -> true
                             },
                             modifier = Modifier.helpTopic(compactMenuHelp(entry), "4").heightIn(min = 48.dp),

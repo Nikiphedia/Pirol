@@ -99,6 +99,8 @@ class SessionUploadWorker(
         // ZIP erstellen (temporaer)
         val zipFile = File(applicationContext.cacheDir, "upload_${ExportNames.sanitizePart(metadata.sessionId, 80).ifEmpty { "session" }}.zip")
         try {
+            // T321: Memo-Loeschungen, die waehrend des Nachscannens faellig wurden, vor dem Lesen abschliessen
+            ch.etasystems.pirol.data.repository.PendingMemoDeletes.flush(sessionDir.name)
             // T253: zusammengefuehrte Detektionen (Zusatzdatei uebernommen bzw. bei aktiver Session eingerechnet)
             val detections = try {
                 sessionManager.detectionsForExport(sessionDir)
@@ -107,6 +109,9 @@ class SessionUploadWorker(
                 null
             }
             createZip(sessionDir, zipFile, detections) { humanMask.wrap(it, maskPlan) }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            zipFile.delete()
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "ZIP erstellen fehlgeschlagen", e)
             zipFile.delete()
@@ -125,9 +130,14 @@ class SessionUploadWorker(
                     applicationContext, prefs, UploadCredentialStore(applicationContext)
                 )!!
                 remoteDone = target.upload(zipFile, metadata, chooseName(target, metadata)) { p ->
-                    UploadStatusHolder.set(UploadStatus.InProgress(metadata.sessionId, p))
+                    // T321: nach Abbruch keinen Status mehr zurueckschreiben
+                    if (!isStopped) UploadStatusHolder.set(UploadStatus.InProgress(metadata.sessionId, p))
                 }
                 if (!remoteDone) error = "Upload fehlgeschlagen"
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                // T321: Abbruch (T319) nicht als Fehler werten, ZIP aufraeumen, kein Status
+                zipFile.delete()
+                throw e
             } catch (e: UploadConfigException) {
                 error = UploadConfig.describeError(e)
                 retryable = false
@@ -152,6 +162,8 @@ class SessionUploadWorker(
 
         // Temporaere ZIP aufraeumen (Session-Ordner bleibt immer erhalten)
         zipFile.delete()
+        // T321: Abbruch waehrend eines blockierenden Uploads (kein Suspend-Punkt): Status nicht ueberschreiben
+        if (isStopped) return Result.failure()
 
         val success = error == null
         if (success) {
