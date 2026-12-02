@@ -1116,4 +1116,14 @@
     <string name="help_species_sort">Sort: time (most recent first), alphabetical, systematic (field-guide order: order and family) or by number of detections. Locked species always stay on top in Analysis.</string>
     <string name="settings_high_confidence">Highlight confident detections from: %1$d %%</string>
     <string name="help_high_confidence">Species at or above this confidence that are not yet verified get a thick lime-green border. Display only; it does not affect alarms, filters or export.</string>
+    <string name="ui_auf_karte_zeigen">Show on map</string>
+    <string name="analysis_auf_karte">On map</string>
+    <string name="map_session_live">current recording</string>
+    <string name="map_only_session">Only session %1$s</string>
+    <string name="map_only_session_clear">Remove restriction</string>
+    <string name="map_fit_observations">Fit observations</string>
+    <string name="help_show_on_map">Switches to the map, shows this session and centres on the position of the observation. Without a stored position the entry is greyed out.</string>
+    <string name="help_analysis_on_map">Shows only the records of this session on the map. If the species list is narrowed by the search, only those species appear.</string>
+    <string name="help_map_fit_observations">Zooms the map so that all displayed observations are in view. The location button below stays unchanged.</string>
+    <string name="help_map_focus_chip">Removes the restriction to one session and returns to the normal map view.</string>
 </resources>

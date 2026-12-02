@@ -58,7 +58,8 @@ import androidx.compose.material.icons.automirrored.filled.HelpOutline
 fun PirolNavHost(
     windowSizeClass: WindowSizeClass,
     appPreferences: AppPreferences = koinInject(),
-    playback: ch.etasystems.pirol.audio.PlaybackController = koinInject()
+    playback: ch.etasystems.pirol.audio.PlaybackController = koinInject(),
+    mapFocus: ch.etasystems.pirol.ui.map.MapFocus = koinInject()  // T316
 ) {
     val navController = rememberNavController()
     val helpState = LocalHelpMode.current
@@ -89,6 +90,11 @@ fun PirolNavHost(
             launchSingleTop = true
             restoreState = true
         }
+    }
+    // T316: "Auf Karte zeigen" aus Live/Analyse wechselt in den Karten-Tab (wie ein Tipp auf den Tab)
+    val navigateToScreenState = androidx.compose.runtime.rememberUpdatedState(navigateToScreen)
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        mapFocus.navigateEvents.collect { navigateToScreenState.value(Screen.Map) }
     }
 
     if (isOnboarding) {

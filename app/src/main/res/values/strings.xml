@@ -1117,4 +1117,14 @@
     <string name="help_species_sort">Sortieren: Zeit (zuletzt erfasst zuerst), alphabetisch, systematisch (wie im Feldführer: Ordnung und Familie) oder nach Anzahl Detektionen. Gesperrte Arten bleiben in der Analyse immer oben.</string>
     <string name="settings_high_confidence">Sichere Erkennung hervorheben ab: %1$d %%</string>
     <string name="help_high_confidence">Arten ab dieser Konfidenz, die noch nicht geprüft sind, erhalten einen dicken maigrünen Rand. Das ist nur eine Anzeige und ändert weder Alarm noch Filter noch Export.</string>
+    <string name="ui_auf_karte_zeigen">Auf Karte zeigen</string>
+    <string name="analysis_auf_karte">Auf Karte</string>
+    <string name="map_session_live">laufende Aufnahme</string>
+    <string name="map_only_session">Nur Session %1$s</string>
+    <string name="map_only_session_clear">Einschränkung aufheben</string>
+    <string name="map_fit_observations">Auf Beobachtungen zentrieren</string>
+    <string name="help_show_on_map">Wechselt zur Karte, zeigt diese Session und zentriert auf die Position der Beobachtung. Ohne gespeicherte Position ist der Eintrag ausgegraut.</string>
+    <string name="help_analysis_on_map">Zeigt nur die Meldungen dieser Session auf der Karte. Ist die Artenliste durch die Suche eingeschränkt, erscheinen nur diese Arten.</string>
+    <string name="help_map_fit_observations">Zoomt die Karte so, dass alle angezeigten Beobachtungen im Bild sind. Der Standort-Knopf darunter bleibt unverändert.</string>
+    <string name="help_map_focus_chip">Hebt die Einschränkung auf eine Session auf und kehrt zur normalen Kartenansicht zurück.</string>
 </resources>

@@ -7,7 +7,7 @@ import org.junit.Test
 class CompactCardMenuTest {
     @Test
     fun vollerInventarEnthaeltAlleAktionen() {
-        val e = CompactCardMenu.entries(true, true, true, true, true, true, true, true, true)
+        val e = CompactCardMenu.entries(true, true, true, true, true, true, true, true, true, true)
         assertEquals(CompactMenuEntry.values().toSet(), e.toSet())
         assertEquals(CompactMenuEntry.values().size, e.size)
     }

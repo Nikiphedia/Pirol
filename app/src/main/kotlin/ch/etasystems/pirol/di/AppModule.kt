@@ -159,12 +159,13 @@ val appModule = module {
             androidContext(), get(), get(), get(), get(), get(), get(), get<ch.etasystems.pirol.ml.AudioClassifier>(), get()
         )
     }
+    single { ch.etasystems.pirol.ui.map.MapFocus() }  // T316
     single { ch.etasystems.pirol.data.importer.SessionImporter(androidContext(), get(), get()) }  // T255: Import
     viewModel { AnalysisViewModel(get(), get(), get(), get(), get(), get(), androidContext(), get(), get(), get(), get()) }  // T173: + PlaybackController, T194: + UploadManager
      // SessionManager + AudioPlayer + ReferenceRepository + AppPreferences + AtlasCodeRepository + SpeciesNameResolver + Context (T72)
 
     // MapViewModel — Detektionen auf OSM-Karte (T31)
     // T83: +1 Param (LocationProvider) fuer Home-FAB (2→3 get())
-    viewModel { MapViewModel(get(), get(), get(), get<AudioPlayer>(), get(), get(), get()) }  // T173: + AudioPlayer, PlaybackController, AppPreferences; T191: + TrackRecorder
+    viewModel { MapViewModel(get(), get(), get(), get<AudioPlayer>(), get(), get(), get(), get()) }  // T316: + MapFocus; T173: + AudioPlayer, PlaybackController, AppPreferences; T191: + TrackRecorder
      // SessionManager, DetectionListState, LocationProvider
 }

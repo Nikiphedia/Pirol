@@ -42,6 +42,7 @@ import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.TableChart
 import androidx.compose.material.icons.filled.Upload
+import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.DropdownMenu
@@ -564,6 +565,7 @@ private fun SessionDetailContent(
     }
     // T202: Artsuche im Session-Detail (filtert die Detektionsliste)
     val detailResolver: ch.etasystems.pirol.ml.SpeciesNameResolver = org.koin.compose.koinInject()
+    val mapFocus: ch.etasystems.pirol.ui.map.MapFocus = org.koin.compose.koinInject()  // T316
     var detailSearchOpen by remember { mutableStateOf(false) }
     var detailSearch by remember { mutableStateOf("") }
     // T315: Sortierung der Artenliste, gespeichert in den Einstellungen
@@ -686,6 +688,18 @@ private fun SessionDetailContent(
             }
             IconButton(onClick = { viewModel.openRavenTable() }, modifier = Modifier.helpTopic(R.string.help_analysis_raven, "7")) {
                 Icon(Icons.Filled.TableChart, contentDescription = stringResource(R.string.analysis_raven_oeffnen))
+            }
+            // T316: Session (bei Suche nur die gefilterten Arten) auf der Karte zeigen
+            IconButton(onClick = {
+                val md = session.metadata
+                val ids = if (detailSearch.isBlank()) null else state.detections.filter {
+                    SpeciesSearch.matches(detailSearch, detailResolver.displayName(it.scientificName), it.scientificName)
+                }.mapTo(HashSet()) { it.id }
+                mapFocus.show(ch.etasystems.pirol.ui.map.MapFocusRequest(
+                    ch.etasystems.pirol.ui.map.MapFocusScope(md.sessionId, ids, ch.etasystems.pirol.ui.map.MapFocusLogic.sessionLabel(md.startedAt, md.note))
+                ))
+            }, modifier = Modifier.helpTopic(R.string.help_analysis_on_map, "6")) {
+                Icon(Icons.Filled.Map, contentDescription = stringResource(R.string.analysis_auf_karte))
             }
             Box {
                 var menuOpen by remember { mutableStateOf(false) }
@@ -1247,6 +1261,14 @@ private fun SessionDetailContent(
                             )
                         },
                         onCompare = { viewModel.openCompare(detection) },
+                        // T316: Session auf der Karte zeigen, auf diese Detektion zentriert
+                        onShowOnMap = {
+                            val md = session.metadata
+                            mapFocus.show(ch.etasystems.pirol.ui.map.MapFocusRequest(
+                                ch.etasystems.pirol.ui.map.MapFocusScope(md.sessionId, null, ch.etasystems.pirol.ui.map.MapFocusLogic.sessionLabel(md.startedAt, md.note)),
+                                detection.id, detection.latitude, detection.longitude
+                            ))
+                        },
                         onPlay = { viewModel.playDetection(detection) },
                         isPlaying = state.playingKey == PlaybackKeys.detection(detection.id),  // T173
                         isPlayEnabled = state.hasRecording,

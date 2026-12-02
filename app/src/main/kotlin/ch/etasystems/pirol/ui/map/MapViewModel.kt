@@ -36,7 +36,8 @@ class MapViewModel(
     private val audioPlayer: ch.etasystems.pirol.audio.AudioPlayer,  // T173
     private val playback: ch.etasystems.pirol.audio.PlaybackController,  // T173
     private val appPreferences: ch.etasystems.pirol.data.AppPreferences,  // T173: excerptMaxSec
-    private val trackRecorder: ch.etasystems.pirol.location.TrackRecorder  // T191: Live-Route
+    private val trackRecorder: ch.etasystems.pirol.location.TrackRecorder,  // T191: Live-Route
+    private val mapFocus: MapFocus  // T316: Auf-Karte-zeigen-Anfragen
 ) : ViewModel() {
 
     /** T173: Schluessel der laufenden Wiedergabe (gemeinsam mit Live/Analyse: "det:<id>") */
@@ -140,10 +141,23 @@ class MapViewModel(
         /** T204: ausgeblendete Arten (Schluessel); neue Arten sind standardmaessig sichtbar */
         val hiddenSpecies: Set<String> = emptySet(),
         /** T204: nur Alarmarten (Watchlist) anzeigen */
-        val onlyAlarm: Boolean = false
+        val onlyAlarm: Boolean = false,
+        /** T316: Einschraenkung auf eine Session (null = normale Ansicht, FilterMode gilt) */
+        val focus: MapFocusScope? = null,
+        /** T316: Ordnername der laufenden Session beim Setzen des Fokus (Live-Marker gehoeren dazu) */
+        val liveSessionId: String? = null,
+        /** T316: einmal auf alle angezeigten Beobachtungen zoomen */
+        val pendingFit: Boolean = false,
+        /** T316: Detektion, auf die zentriert und deren Marker ausgewaehlt wird */
+        val pendingTarget: MapFocusRequest? = null
     ) {
         /** T191: anzuzeigende Routen; die laufende Session nur einmal (live statt Datei) */
         fun visibleTracks(): List<SessionTrack> {
+            if (focus != null) {  // T316: nur die Spur der fokussierten Session
+                val live = liveTrack?.takeIf { it.sessionId == focus.sessionId && it.points.size >= 2 }
+                return if (live != null) listOf(live)
+                    else tracks.filter { it.sessionId == focus.sessionId }
+            }
             val live = liveTrack?.takeIf { it.points.size >= 2 }
             val hist = if (filterMode == FilterMode.LIVE_ONLY) emptyList()
                 else tracks.filter { it.sessionId != liveTrack?.sessionId }
@@ -204,7 +218,45 @@ class MapViewModel(
                 }
             }
         }
+        // T316: Anfragen "Auf Karte zeigen" uebernehmen
+        viewModelScope.launch {
+            mapFocus.request.collect { req ->
+                if (req != null) { applyFocus(req); mapFocus.consume() }
+            }
+        }
         loadHistoricalDetections(FilterMode.ALL)
+    }
+
+    /** T316: Karte auf eine Session einschraenken; FilterMode bleibt gespeichert */
+    private fun applyFocus(req: MapFocusRequest) {
+        _uiState.update {
+            it.copy(
+                focus = req.scope,
+                liveSessionId = sessionManager.currentSessionDir?.name,
+                pendingFit = req.targetDetectionId == null,
+                pendingTarget = req.takeIf { r -> r.targetDetectionId != null },
+                selectedCluster = null,
+                isLoading = true
+            )
+        }
+        loadHistoricalDetections(FilterMode.ALL)  // Session evtl. neu (frisch beendet)
+    }
+
+    /** T316: Hinweis-Chip geschlossen: zurueck zur normalen Ansicht */
+    fun clearFocus() {
+        val mode = _uiState.value.filterMode
+        _uiState.update { it.copy(focus = null, pendingFit = false, pendingTarget = null) }
+        setFilter(mode)
+    }
+
+    /** T316: Fokus-Aktion (Zoom bzw. Zentrieren) erledigt */
+    fun focusHandled() {
+        _uiState.update { it.copy(pendingFit = false, pendingTarget = null) }
+    }
+
+    /** T316: Zentrierknopf angetippt */
+    fun requestFit() {
+        _uiState.update { it.copy(pendingFit = true) }
     }
 
     /** T204: Art im Artfilter ein-/ausblenden */
