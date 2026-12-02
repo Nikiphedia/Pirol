@@ -1114,4 +1114,6 @@
     <string name="species_sort_systematic">Systematic</string>
     <string name="species_sort_count">Detections</string>
     <string name="help_species_sort">Sort: time (most recent first), alphabetical, systematic (field-guide order: order and family) or by number of detections. Locked species always stay on top in Analysis.</string>
+    <string name="settings_high_confidence">Highlight confident detections from: %1$d %%</string>
+    <string name="help_high_confidence">Species at or above this confidence that are not yet verified get a thick lime-green border. Display only; it does not affect alarms, filters or export.</string>
 </resources>
