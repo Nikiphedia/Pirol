@@ -133,6 +133,8 @@ Im **Live-Tab** gibt es beim Verifizieren keine Snackbar mehr. Nach "Bestätigen
 
 **Detektion teilen:** Ausschnitt (3 s davor, 5 s danach, Maximallänge einstellbar) als WAV, M4A (AAC), FLAC (falls das Gerät es kann) oder Sonogramm-PNG mit Beschriftung.
 
+**Sichere Erkennung hervorheben:** Noch nicht verifizierte Artkarten mit einer Konfidenz ab einer Schwelle bekommen einen dicken maigrünen Rand. Die Schwelle (50 bis 99 %, Standard 90 %) liegt in den Einstellungen unter Modelle, direkt unter "Alternativen ab". Nach dem Verifizieren gilt wieder der Statusrand. Manuelle Einträge werden nie hervorgehoben. Die Hervorhebung ist nur eine Anzeige und hat keinen Einfluss auf Alarm oder Export.
+
 ---
 
 ## 5. Sessions
@@ -195,6 +197,10 @@ Settings > Aufnahme > Speicherort: "Anderen Ordner wählen" (SAF: interner Speic
 - **Verschieben:** Der Zielordner ist frei wählbar (Ordnerwahl, auch SD-Karte oder USB-Speicher). Jede Session wird mit allen Dateien (Aufnahme-Segmente, Memos) kopiert, die Dateigrössen werden geprüft, danach wird das Original gelöscht. Bei einem Fehler oder Abbruch bleibt das Original erhalten und die Teilkopie wird entfernt. Existiert am Ziel schon eine Session mit gleichem Namen, wird `-2`, `-3` usw. angehängt. Der Fortschritt ist sichtbar und abbrechbar. Ein Zielordner innerhalb von `Downloads/PIROL` (oder die Aufnahme selbst) wird abgelehnt; es wird dann nichts verschoben.
 - **Löschen:** Nach Rückfrage ("N Aufnahmen löschen?"); das kann nicht rückgängig gemacht werden. Das Löschen einzelner Aufnahmen per Papierkorb-Symbol bleibt wie bisher.
 
+- **Sortierung:** Der Sortierknopf steht über der Artenliste, neben "+ Art". Zur Wahl stehen Zeit (zuletzt erfasst zuerst; Standard in der Analyse), Alphabetisch (Artname in der App-Sprache), Systematisch (Reihenfolge wie im Bestimmungsbuch: Ordnung und Familie nach der IOC-Weltvogelliste, verwandte Arten wie die Meisen beisammen; Vögel zuerst, dann andere Tiergruppen) und Detektionen (meiste zuerst). Gesperrte Arten bleiben oben. Die Wahl wird je Ansicht gespeichert.
+- **Auf Karte zeigen:** Das Menü einer Artkarte (Live und Analyse; in der engen Ansicht im "+"-Menü) enthält "Auf Karte zeigen". Es wechselt zur Karte, zeigt die Session und zentriert auf diese Beobachtung. Ohne Position ist der Eintrag ausgegraut.
+- **Auf Karte (Kopfzeile):** Die Karte zeigt nur die Meldungen dieser Session, mit Spur und Memos. Bei aktiver Suche nur die gefundenen Arten. Der Hinweis "Nur Session ..." mit ✕ hebt die Einschränkung auf (Kapitel 8).
+
 ---
 
 ## 7. Export
@@ -236,6 +242,11 @@ Georeferenzierte Detektionen auf einer Karte. Das **Kartenmenü** öffnet sich p
 - **Route:** Eine während der Aufnahme aufgezeichnete Route erscheint als Linie (bei Modus "Nur bei Detektion" gestrichelt, nur an Detektionspunkten). Siehe Kapitel 14.
 - **Standort-Knopf:** Zentriert die Karte auf die eigene Position und zoomt so, dass die sichtbare Kartenhöhe etwa 200 m beträgt.
 - **Zoom-Knöpfe:** Die +/- Knöpfe sind 50 % grösser und liegen über dem Standort-Knopf.
+
+- **Nur-Session-Ansicht:** Die Karte aus der Analyse ("Auf Karte" in der Kopfzeile) zeigt nur die Meldungen der geöffneten Session, mit Spur und Memos dieser Session; bei aktiver Suche nur die gefundenen Arten. Der Hinweis oben "Nur Session ..." mit ✕ hebt die Einschränkung auf.
+- **Zentrieren:** In dieser Ansicht zentriert ein eigener Knopf auf alle angezeigten Beobachtungen; beim Öffnen aus der Analyse geschieht das einmal automatisch. Der Standort-Knopf bleibt wie beschrieben.
+- **Auf Karte zeigen:** Aus dem Menü einer Artkarte (Live oder Analyse) wechselt die Karte zur Session und zentriert auf diese Beobachtung (Kapitel 6).
+- **Sortierung:** Der Sortierknopf in der Artenauswahl (neben Alle/Keine) ordnet die Arten nach Zeit, alphabetisch, systematisch (IOC-Reihenfolge, Vögel zuerst) oder nach Detektionen (Standard). Die Wahl wird gespeichert.
 
 ---
 
@@ -404,6 +415,8 @@ Der Schalter **Experteneinstellungen** (unter "Einrichtung starten") blendet im 
 
 **Diagnose:** Der Benchmark misst die Rechenzeit des aktiven Modells mit 1/2/4 Threads (1-3 Minuten, nicht während einer Aufnahme). Mit "ONNX-Datei wählen und messen" lässt sich auch ein beliebiges Modell vor dem Import testen.
 
+Die Schwelle für die sichere Erkennung (50 bis 99 %, Standard 90 %) liegt unter Modell & Erkennung, direkt unter "Alternativen ab" (Kapitel 4).
+
 ---
 
 ## 18. Technische Hinweise
@@ -418,6 +431,11 @@ Der Schalter **Experteneinstellungen** (unter "Einrichtung starten") blendet im 
 ## 19. Änderungen
 
 Die vollständige Liste steht in `CHANGELOG.md` im Projekt.
+
+### Version 0.1.5 (in Arbeit)
+- Sortierung der Arten in Analyse und Karte (Kapitel 6, 8)
+- Sichere Erkennung: Artkarten mit hoher Konfidenz bekommen einen maigrünen Rand (Kapitel 4, 17)
+- Auf Karte zeigen: von der Artkarte und aus der Analyse, Karte auf die Session begrenzt (Kapitel 6, 8)
 
 ### Version 0.1.4
 - Umschalter Artkarte kompakt/ausführlich im Live-Tab bleibt auch während der Aufnahme sichtbar

@@ -133,6 +133,8 @@ Nella **scheda Live** la verifica non mostra più una snackbar. Dopo "Conferma" 
 
 **Condividere un rilevamento:** estratto (3 s prima, 5 s dopo, durata massima regolabile) come WAV, M4A (AAC), FLAC (se il dispositivo lo supporta) oppure immagine PNG del sonogramma con didascalia.
 
+**Rilevamento sicuro evidenziato:** le schede delle specie non ancora verificate con una confidenza pari o superiore a una soglia ricevono un bordo verde primavera spesso. La soglia (dal 50 al 99 %, predefinita 90 %) si trova nelle impostazioni, sotto Modelli, subito sotto "alternative da". Dopo la verifica torna valido il bordo dello stato. Le voci manuali non vengono mai evidenziate. È solo una visualizzazione e non influisce su allarme o esportazione.
+
 ---
 
 ## 5. Sessioni
@@ -195,6 +197,10 @@ Impostazioni > Registrazione > Posizione di salvataggio: "Scegli un'altra cartel
 - **Sposta:** la cartella di destinazione è liberamente scelta (selezione cartella, anche scheda SD o memoria USB). Ogni sessione viene copiata con tutti i file (segmenti di registrazione, memo); le dimensioni dei file vengono verificate, poi l'originale viene eliminato. In caso di errore o annullamento l'originale resta e la copia parziale viene rimossa. Se alla destinazione esiste già una sessione con lo stesso nome, vengono aggiunti `-2`, `-3` ecc. L'avanzamento è visibile e interrompibile. Una cartella di destinazione dentro `Downloads/PIROL` (o la registrazione stessa) viene rifiutata; in tal caso non viene spostato nulla.
 - **Elimina:** dopo richiesta di conferma ("Eliminare N registrazioni?"); l'operazione non è reversibile. L'eliminazione di singole registrazioni tramite l'icona del cestino resta invariata.
 
+- **Ordinamento:** Il pulsante di ordinamento si trova sopra l'elenco delle specie, accanto a "+ Specie". Modalità: Tempo (ultima rilevazione per prima; predefinito nell'Analisi), Alfabetico (nome della specie nella lingua dell'app), Sistematico (ordine come nella guida di identificazione: ordine e famiglia secondo la lista mondiale degli uccelli IOC, specie affini come le cincie vicine; prima gli uccelli, poi gli altri gruppi animali) e Rilevamenti (più frequenti per prime). Le specie bloccate restano in alto. La scelta viene salvata per ogni vista.
+- **Mostra sulla mappa:** Il menu di una scheda specie (Live e Analisi; nella vista compatta nel menu "+") contiene "Mostra sulla mappa". Passa alla mappa, mostra la sessione e centra su questa osservazione. Senza posizione è grigio.
+- **Mappa dall'intestazione:** Il pulsante "Sulla mappa" nell'intestazione dell'Analisi mostra sulla mappa solo le segnalazioni della sessione aperta, con tracciato e memo. Con ricerca attiva solo le specie trovate. L'avviso "Solo sessione ..." con ✕ annulla la limitazione (capitolo 8).
+
 ---
 
 ## 7. Esportazione
@@ -236,6 +242,11 @@ Rilevamenti georeferenziati su una mappa. Il **menu della mappa** si apre con un
 - **Percorso:** un percorso registrato durante la registrazione compare come linea (in modalità "Solo al rilevamento" tratteggiata, solo nei punti di rilevamento). Vedi capitolo 14.
 - **Pulsante posizione:** centra la mappa sulla propria posizione e ingrandisce fino a un'altezza visibile di circa 200 m.
 - **Pulsanti di zoom:** i pulsanti +/- sono 50 % più grandi e si trovano sopra il pulsante di posizione.
+
+- **Vista solo sessione:** La mappa aperta dall'Analisi ("Sulla mappa" nell'intestazione) mostra solo le segnalazioni della sessione aperta, con tracciato e memo; con ricerca attiva solo le specie trovate. L'avviso in alto "Solo sessione ..." con ✕ annulla la limitazione.
+- **Centrare:** In questa vista un pulsante dedicato centra su tutte le osservazioni visualizzate; aperta dall'Analisi, la centratura avviene una volta automaticamente. Il pulsante di posizione resta come descritto.
+- **Mostra sulla mappa:** Dal menu di una scheda specie (Live o Analisi) la mappa passa alla sessione e centra su questa osservazione (capitolo 6).
+- **Ordinamento:** Il pulsante di ordinamento nella selezione delle specie (accanto a Tutte/Nessuna) ordina per tempo, alfabetico, sistematico (ordine IOC, uccelli prima) o per rilevamenti (predefinito). La scelta viene salvata.
 
 ---
 
@@ -403,6 +414,8 @@ L'interruttore **Impostazioni esperte** (sotto "Avvia configurazione") nasconde 
 
 **Diagnostica:** il benchmark misura il tempo di calcolo del modello attivo con 1/2/4 thread (1-3 minuti, non durante una registrazione). Con "Scegli file ONNX e misura" si può testare anche un modello qualsiasi prima dell'importazione.
 
+La soglia per il rilevamento sicuro (dal 50 al 99 %, predefinita 90 %) si trova in Modelli e riconoscimento, subito sotto "alternative da" (capitolo 4).
+
 ---
 
 ## 18. Note tecniche
@@ -417,6 +430,11 @@ L'interruttore **Impostazioni esperte** (sotto "Avvia configurazione") nasconde 
 ## 19. Modifiche
 
 L'elenco completo si trova in `CHANGELOG.md` nel progetto.
+
+### Versione 0.1.5 (in corso)
+- Ordinamento delle specie in Analisi e Mappa (capitoli 6, 8)
+- Rilevamento sicuro: schede con alta confidenza con bordo verde primavera (capitoli 4, 17)
+- Mostra sulla mappa: dalla scheda specie e dall'Analisi, mappa limitata alla sessione (capitoli 6, 8)
 
 ### Versione 0.1.4
 - Il pulsante compatto/dettagliato delle schede specie nella scheda Live resta visibile durante la registrazione

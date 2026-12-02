@@ -133,6 +133,8 @@ No **separador Live** já não há barra de aviso ao verificar. Após "Confirmar
 
 **Partilhar uma deteção:** excerto (3 s antes, 5 s depois, duração máxima ajustável) como WAV, M4A (AAC), FLAC (se o dispositivo o suportar) ou sonograma PNG com legenda.
 
+**Deteção segura destacada:** os cartões de espécies ainda não verificados com confiança a partir de um limiar recebem uma moldura verde-primavera grossa. O limiar (50 a 99 %, predefinição 90 %) está em Definições, em Modelos, logo abaixo de "alternativas a partir de". Depois de verificar, volta a aplicar-se a moldura do estado. As entradas manuais nunca são destacadas. É apenas visual; não afeta o alarme nem a exportação.
+
 ---
 
 ## 5. Sessões
@@ -195,6 +197,10 @@ Definições > Gravação > Pasta de armazenamento: "Escolher outra pasta" (SAF:
 - **Mover:** a pasta de destino é livremente escolhível (seleção de pasta, também cartão SD ou memória USB). Cada sessão é copiada com todos os ficheiros (segmentos de gravação, memorandos), os tamanhos dos ficheiros são verificados e só depois o original é apagado. Em caso de erro ou cancelamento, o original mantém-se e a cópia parcial é removida. Se já existir no destino uma sessão com o mesmo nome, é acrescentado `-2`, `-3`, etc. O progresso é visível e pode ser cancelado. Uma pasta de destino dentro de `Downloads/PIROL` (ou a própria gravação) é recusada; nesse caso nada é movido.
 - **Apagar:** após confirmação ("Apagar N gravações?"); não pode ser revertido. Apagar gravações individuais através do ícone de caixote mantém-se como até agora.
 
+- **Ordenação:** O botão de ordenação fica acima da lista de espécies, ao lado de "+ Espécie". Opções: Hora (última observação primeiro; predefinição na Análise), Alfabética (nome da espécie na língua da app), Sistemática (ordem do guia de identificação: ordem e família segundo a lista mundial de aves da IOC, espécies aparentadas como os chapins juntas; primeiro as aves, depois outros grupos de animais) e Deteções (mais primeiro). As espécies bloqueadas ficam no topo. A escolha fica guardada em cada vista.
+- **Mostrar no mapa:** O menu de um cartão de espécie (Live e Análise; na vista compacta, no menu "+") tem "Mostrar no mapa". Muda para o mapa, mostra a sessão e centra nesta observação. Sem posição, fica a cinzento.
+- **Mapa a partir do cabeçalho:** O botão "No mapa" do cabeçalho da Análise mostra no mapa apenas as deteções da sessão aberta, com o seu percurso e memorandos. Com pesquisa ativa, só as espécies encontradas. O aviso "Só sessão ..." com ✕ levanta a restrição (capítulo 8).
+
 ---
 
 ## 7. Exportação
@@ -236,6 +242,11 @@ Deteções georreferenciadas num mapa. O **menu do mapa** abre-se com um deslize
 - **Rota:** uma rota gravada durante a gravação aparece como linha (no modo "Só na deteção" tracejada, apenas nos pontos de deteção). Ver capítulo 14.
 - **Botão de localização:** centra o mapa na própria posição e aproxima o zoom para que a altura visível do mapa seja de cerca de 200 m.
 - **Botões de zoom:** os botões +/- são 50 % maiores e ficam por cima do botão de localização.
+
+- **Vista só da sessão:** O mapa aberto a partir da Análise ("No mapa" no cabeçalho) mostra apenas as deteções da sessão aberta, com o seu percurso e memorandos; com pesquisa ativa, só as espécies encontradas. O aviso no topo "Só sessão ..." com ✕ levanta a restrição.
+- **Centrar:** Nesta vista, um botão próprio centra em todas as observações mostradas; ao abrir a partir da Análise, isso acontece uma vez automaticamente. O botão de localização mantém-se como descrito.
+- **Mostrar no mapa:** A partir do menu de um cartão de espécie (Live ou Análise), o mapa muda para a sessão e centra nesta observação (capítulo 6).
+- **Ordenação:** O botão de ordenação na seleção de espécies (ao lado de Todas/Nenhuma) ordena as espécies por hora, alfabeticamente, sistematicamente (ordem IOC, aves primeiro) ou por deteções (predefinição). A escolha fica guardada.
 
 ---
 
@@ -404,6 +415,8 @@ O interruptor **Modo especialista** (sob "Iniciar configuração") oculta no mod
 
 **Diagnóstico:** o teste de desempenho mede o tempo de cálculo do modelo ativo com 1/2/4 threads (1-3 minutos, não durante uma gravação). Com "Escolher ficheiro ONNX e medir" pode testar-se também qualquer modelo antes de o importar.
 
+O limiar para a deteção segura (50 a 99 %, predefinição 90 %) está em Modelo e deteção, logo abaixo de "alternativas a partir de" (capítulo 4).
+
 ---
 
 ## 18. Notas técnicas
@@ -418,6 +431,11 @@ O interruptor **Modo especialista** (sob "Iniciar configuração") oculta no mod
 ## 19. Alterações
 
 A lista completa está em `CHANGELOG.md` no projeto.
+
+### Versão 0.1.5 (em curso)
+- Ordenação das espécies na Análise e no Mapa (capítulos 6, 8)
+- Deteção segura: cartões com confiança alta com moldura verde-primavera (capítulos 4, 17)
+- Mostrar no mapa: a partir do cartão de espécie e da Análise, mapa limitado à sessão (capítulos 6, 8)
 
 ### Versão 0.1.4
 - O botão compacto/detalhado dos cartões de espécies no separador Live continua visível durante a gravação

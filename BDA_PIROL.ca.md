@@ -133,6 +133,8 @@ A la **pestanya Live** ja no hi ha barra emergent en verificar. Després de "Con
 
 **Compartir una detecció:** fragment (3 s abans, 5 s després, durada màxima ajustable) com a WAV, M4A (AAC), FLAC (si el dispositiu ho permet) o sonograma PNG amb etiqueta.
 
+**Detecció segura ressaltada:** les fitxes d'espècies encara no verificades amb una confiança a partir d'un llindar reben una vora gruixuda verd primavera. El llindar (50 a 99 %, per defecte 90 %) és a la configuració, dins de Model i detecció, just sota "alternatives a partir de". Després de verificar, torna a aplicar-se la vora d'estat. Les entrades manuals mai es ressalten. És només una visualització; no afecta l'alarma ni l'exportació.
+
 ---
 
 ## 5. Sessions
@@ -195,6 +197,10 @@ Configuració > Gravació > Carpeta d'emmagatzematge: "Triar una altra carpeta" 
 - **Moure:** la carpeta de destinació es tria lliurement (selecció de carpeta, també targeta SD o memòria USB). Cada sessió es copia amb tots els fitxers (segments de gravació, memos), es comproven les mides dels fitxers i després s'esborra l'original. En cas d'error o cancel·lació, l'original es conserva i la còpia parcial s'elimina. Si a la destinació ja existeix una sessió amb el mateix nom, s'afegeix `-2`, `-3`, etc. El progrés és visible i cancel·lable. Una carpeta de destinació dins de `Downloads/PIROL` (o la pròpia gravació) es rebutja; en aquest cas no es mou res.
 - **Esborrar:** després de confirmar ("Esborrar N gravacions?"); no es pot desfer. L'esborrat de gravacions individuals amb la icona de paperera es manté com fins ara.
 
+- **Ordenació:** El botó d'ordenació és sobre la llista d'espècies, al costat de "+ Espècie". Modes: Temps (la darrera registrada primer; per defecte a l'Anàlisi), Alfabètic (nom de l'espècie en l'idioma de l'app), Sistemàtic (ordre com a la guia de determinació: ordre i família segons la llista mundial d'ocells de la IOC, espècies properes com els mallerengues juntes; primer els ocells, després altres grups d'animals) i Deteccions (més primer). Les espècies bloquejades es mantenen a dalt. L'elecció es desa per a cada vista.
+- **Mostrar al mapa:** El menú d'una fitxa d'espècie (Live i Anàlisi; a la vista compacta, al menú "+") conté "Mostrar al mapa". Passa al mapa, mostra la sessió i centra en aquesta observació. Gris si no té posició.
+- **Mapa des de la capçalera:** El botó "Al mapa" de la capçalera de l'Anàlisi mostra al mapa només les observacions de la sessió oberta, amb el seu traçat i memos. Amb cerca activa, només les espècies trobades. L'avís "Només sessió ..." amb ✕ aixeca la restricció (capítol 8).
+
 ---
 
 ## 7. Exportació
@@ -236,6 +242,11 @@ Deteccions georeferenciades en un mapa. El **menú del mapa** s'obre amb un llis
 - **Ruta:** una ruta gravada durant la gravació apareix com a línia (en mode "Només en detecció" discontínua, només als punts de detecció). Vegeu el capítol 14.
 - **Botó de localització:** centra el mapa a la pròpia posició i fa zoom perquè l'alçada visible del mapa sigui d'uns 200 m.
 - **Botons de zoom:** els botons +/- són un 50 % més grans i estan sobre el botó de localització.
+
+- **Vista només de la sessió:** El mapa obert des de l'Anàlisi ("Al mapa" a la capçalera) mostra només les observacions de la sessió oberta, amb el seu traçat i memos; amb cerca activa, només les espècies trobades. L'avís a dalt "Només sessió ..." amb ✕ aixeca la restricció.
+- **Centrar:** En aquesta vista, un botó propi centra en totes les observacions mostrades; en obrir-lo des de l'Anàlisi, es fa automàticament una vegada. El botó de posició es manté tal com s'ha descrit.
+- **Mostrar al mapa:** Des del menú d'una fitxa d'espècie (Live o Anàlisi), el mapa passa a la sessió i centra en aquesta observació (capítol 6).
+- **Ordenació:** El botó d'ordenació de la selecció d'espècies (al costat de Totes/Cap) ordena les espècies per temps, alfabèticament, sistemàticament (ordre IOC, ocells primer) o per deteccions (per defecte). L'elecció es desa.
 
 ---
 
@@ -404,6 +415,8 @@ L'interruptor **Mode expert** (sota "Iniciar la configuració") amaga en el mode
 
 **Diagnòstic:** la prova de rendiment mesura el temps de càlcul del model actiu amb 1/2/4 fils (1-3 minuts, no durant una gravació). Amb "Triar fitxer ONNX i mesurar" també es pot provar qualsevol model abans de importar-lo.
 
+El llindar per a la detecció segura (50 a 99 %, per defecte 90 %) és a Model i detecció, just sota "alternatives a partir de" (capítol 4).
+
 ---
 
 ## 18. Notes tècniques
@@ -418,6 +431,11 @@ L'interruptor **Mode expert** (sota "Iniciar la configuració") amaga en el mode
 ## 19. Canvis
 
 La llista completa és a `CHANGELOG.md` del projecte.
+
+### Versió 0.1.5 (en curs)
+- Ordenació d'espècies a l'Anàlisi i al Mapa (capítols 6, 8)
+- Detecció segura: fitxes amb confiança alta amb vora verd primavera (capítols 4, 17)
+- Mostrar al mapa: des de la fitxa d'espècie i l'Anàlisi, mapa limitat a la sessió (capítols 6, 8)
 
 ### Versió 0.1.4
 - El botó compacte/detallat de les fitxes d'espècies a la pestanya Live continua visible durant l'enregistrament

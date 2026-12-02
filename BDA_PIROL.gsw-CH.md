@@ -135,6 +135,8 @@ Im **Live-Tab** gits bim Verifiziere kei Snackbar meh. Nach "Bstätige" zeigt d 
 
 **Detäktion teile:** Uusschnitt (3 s dervor, 5 s dernoo, Maximallänge iistellbar) als WAV, M4A (AAC), FLAC (falls s Gerät das cha) oder Sonogramm-PNG mit Beschriftig.
 
+**Sicheri Erkennig hervorhebe:** Artchartene, wo no nid überprüeft sind und e Konfidänz ab emene Schwällewärt hend, bechömed e dicke frühligsgrüene Rand. D Schwälle (50 bis 99 %, Standard 90 %) lit i de Istellige under Modell & Erkennig, grad under "Alternativä ab". Nach em Verifiziere gilt wieder de Statusrand. Manuelli Igäbe wärde nie hervorghobe. Es isch nume e Azeig; Alarm und Export blibed glich.
+
 ---
 
 ## 5. Sessione
@@ -197,6 +199,10 @@ Istellige > Ufnahm > Speicherort: "Anderen Ordner wähle" (SAF: interne Speicher
 - **Verschiebe:** De Zielordner isch frei wählbar (Ordnerwahl, au SD-Charte oder USB-Speicher). Jedi Session wird mit allne Dateie (Ufnahm-Segmänt, Memos) kopiert, d Dateigrössen wärde prüefet, druf wird s Original gläscht. Bi emene Fehler oder Abbruch bliibt s Original erhalte und d Teilkopie wird entfernt. Existiert am Ziel scho ei Session mit gliichem Name, wird `-2`, `-3` usw. aagchänkt. De Fortschritt isch sichtbar und abbrechbar. En Zielordner innerhalb vo `Downloads/PIROL` (oder d Ufnahm sälber) wird abgläh; es wird dänn nüt verschobe.
 - **Lösche:** Nach Rückfrag ("N Ufnahme lösche?"); das cha nid rückgängig gmacht werde. Ds Lösche einzelner Ufnahme per Papierchorb-Symbol bliibt wie bisher.
 
+- **Sortierig:** De Sortierchnopf stoht über de Artelischte, neben "+ Art". Mögligkeite: Zyt (zletscht erfasst zerst; Standard im Analyse-Tab), Alphabetisch (Artname in de App-Sprach), Systematisch (Riehefolg wie im Bestimmigsbuech: Ordnig und Familie nach de IOC-Weltvogelliste, verwandti Arte wie d Meisene binenand; zerst Vögel, dänn anderi Tiergruppe) und Detäktione (meischti zerst). Gsperrti Arte blibed obe. D Wahl wird pro Aasicht gspeichert.
+- **Uf Charte zeige:** S Menü vo ere Artchartä (Live und Analyse; i de enge Aasicht im "+"-Menü) hät "Uf Charte zeige". Es wächslet zur Charte, zeigt d Session und zentriert uf die Beobachtig. Ohni Position isch er ufgrout.
+- **Charte us de Chopfzile:** De Chnopf "Uf Charte" i de Analyse-Chopfzile zeigt uf de Charte nume d Meldige vo de offene Session, mit Spur und Memos. Bi aktiver Suech nume d gfundene Arte. Der Hinwiis "Nume Session ..." mit ✕ hebt d Iischränkig uf (Kapitel 8).
+
 ---
 
 ## 7. Export
@@ -238,6 +244,11 @@ Georeferenzierti Detäktione uf ere Charte. S **Chartemenü** öffnet sich per W
 - **Route:** En während de Ufnahm ufzeichnete Route erschiint als Linie (bi Modus "Nume bi Detäktion" gstrichlet, nume a Detäktionspünkt). Lueg Kapitel 14.
 - **Standort-Knopf:** Zentriert d Charte uf d eigeni Position und zoomt so, dass d sichtbari Chartehöchi ungfähr 200 m beträgt.
 - **Zoom-Knöpf:** D +/- Chnöpf si 50 % grösser und lige über em Standort-Knopf.
+
+- **Nume-Session-Aasicht:** D Charte us em Analyse-Tab ("Uf Charte" i de Chopfzile) zeigt nume d Meldige vo de offene Session, mit Spur und Memos; bi aktiver Suech nume d gfundene Arte. De Hinwiis obe "Nume Session ..." mit ✕ hebt d Iischränkig uf.
+- **Zentriere:** I dere Aasicht zentriert en eigene Chnopf uf alli aazeigte Beobachtige; bim Öffne us em Analyse-Tab gscheht das einisch automatisch. De Standort-Chnopf blibt wie bschriibe.
+- **Uf Charte zeige:** Us em Menü vo ere Artcharte (Live oder Analyse) wächslet d Charte zur Session und zentriert uf die Beobachtig (Kapitel 6).
+- **Sortierig:** De Sortierchnopf i de Artewahl (neben Alli/Keini) ordnet d Arte nach Zyt, alphabetisch, systematisch (IOC-Riehefolg, Vögel zerst) oder nach Detäktione (Standard). D Wahl wird gspeichert.
 
 ---
 
@@ -406,6 +417,8 @@ De Schalter **Experteistellige** (under "Iirichtig starte") blendet im Ii-fach-M
 
 **Diagnose:** De Benchmark misst d Rächezit vom aktive Modell mit 1/2/4 Threads (1-3 Minute, nid während ere Ufnahm). Mit "ONNX-Datei wähle und messe" lat sich au es bliebigs Modell vor em Import teste.
 
+D Schwälle für sichere Erkennig (50 bis 99 %, Standard 90 %) lit under Modell & Erkennig, grad under "Alternativä ab" (Kapitel 4).
+
 ---
 
 ## 18. Technischi Hiiwis
@@ -420,6 +433,11 @@ De Schalter **Experteistellige** (under "Iirichtig starte") blendet im Ii-fach-M
 ## 19. Änderige
 
 D vollständig Lischte stoht i `CHANGELOG.md` im Projekt.
+
+### Version 0.1.5 (i Arbeit)
+- Sortierig vo de Arte im Analyse-Tab und uf de Charte (Kapitel 6, 8)
+- Sichere Erkennig: Artchartene mit hoher Konfidänz bechömed e frühligsgrüene Rand (Kapitel 4, 17)
+- Uf Charte zeige: vo de Artcharte und us em Analyse-Tab, Charte uf d Session begränzt (Kapitel 6, 8)
 
 ### Version 0.1.4
 - De Chnopf Artkarte kompakt/usfüehrlich im Live-Tab blybt au während de Ufnahm sichtbar
