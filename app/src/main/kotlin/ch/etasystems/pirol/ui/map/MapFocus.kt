@@ -14,11 +14,13 @@ import kotlin.math.min
  * @param sessionId Session-Ordnername; bei der laufenden Aufnahme der aktuelle Ordnername
  * @param detectionIds null = alle Meldungen der Session, sonst nur diese
  * @param label Anzeigetext fuer den Hinweis-Chip (Startzeit/Bemerkung)
+ * @param variant Rescan-Variante (T321), deren Detektionen die Karte zeigt; null = Original
  */
 data class MapFocusScope(
     val sessionId: String,
     val detectionIds: Set<String>? = null,
-    val label: String = ""
+    val label: String = "",
+    val variant: String? = null
 )
 
 /**
@@ -54,18 +56,16 @@ class MapFocus {
 object MapFocusLogic {
 
     /**
-     * Marker der fokussierten Session. Historische Marker nach sessionId, Live-Marker nur wenn
-     * [liveSessionId] der Fokus-Session entspricht (Live-Marker haben keine sessionId); Doppelte
+     * Marker der fokussierten Session. Historische Marker nach sessionId, Live-Marker nur wenn sie mit
+     * dem Ordnernamen der Fokus-Session getaggt sind (T321: nie Marker zweier Aufnahmen mischen); Doppelte
      * (gleiche Detektions-ID) werden zugunsten des Live-Markers entfernt.
      */
     fun visibleMarkers(
         historical: List<MapViewModel.MapMarker>,
         live: List<MapViewModel.MapMarker>,
-        scope: MapFocusScope,
-        liveSessionId: String?
+        scope: MapFocusScope
     ): List<MapViewModel.MapMarker> {
-        val useLive = liveSessionId != null && liveSessionId == scope.sessionId
-        val liveIn = if (useLive) live else emptyList()
+        val liveIn = live.filter { it.sessionId == scope.sessionId }
         val liveIds = liveIn.mapTo(HashSet()) { it.detectionId }
         val hist = historical.filter { it.sessionId == scope.sessionId && it.detectionId !in liveIds }
         val all = hist + liveIn
@@ -82,6 +82,30 @@ object MapFocusLogic {
 
     data class Bounds(val north: Double, val south: Double, val east: Double, val west: Double) {
         val isPoint: Boolean get() = north == south && east == west
+    }
+
+    /**
+     * T321: Hat die Fokus-Session ihre Live-Marker verloren (Aufnahme gestoppt/neu gestartet), muss sie
+     * aus den Dateien neu geladen werden: Fokus liegt auf der zuvor laufenden Session [prevLive] und die
+     * laufende Session hat gewechselt oder die Live-Liste wurde geleert.
+     */
+    fun needsReload(focusSessionId: String?, prevLive: String?, curLive: String?, prevLiveCount: Int, liveCount: Int): Boolean {
+        if (focusSessionId == null || focusSessionId != prevLive) return false
+        return curLive != prevLive || (prevLiveCount > 0 && liveCount == 0)
+    }
+
+    /** T321: Mindest-Ausdehnung (Grad) um eine Gruppe nahe beieinander liegender Punkte, ~200 m. */
+    const val MIN_SPAN_DEG = 0.0018
+
+    /** T321: Rechteck mindestens [minSpan] Grad hoch und breit (um die Mitte aufgeweitet). */
+    fun withMinSpan(b: Bounds, minSpan: Double = MIN_SPAN_DEG): Bounds {
+        val dLat = (b.north - b.south)
+        val dLon = (b.east - b.west)
+        // Laengengrad schrumpft mit cos(Breite): gleiche Strecke in Metern
+        val minLon = minSpan / kotlin.math.cos(Math.toRadians((b.north + b.south) / 2)).coerceAtLeast(0.2)
+        val padLat = if (dLat < minSpan) (minSpan - dLat) / 2 else 0.0
+        val padLon = if (dLon < minLon) (minLon - dLon) / 2 else 0.0
+        return Bounds(b.north + padLat, b.south - padLat, b.east + padLon, b.west - padLon)
     }
 
     /** Umschliessendes Rechteck; null bei leerer Liste. */

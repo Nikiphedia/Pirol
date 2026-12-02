@@ -42,7 +42,7 @@ class ImportWallClockTest {
             RavenExporter.export(f, listOf(d), "2024-05-01T05:00:00+02:00", segments)
             val rows = f.readLines().map { it.split('\t') }
             val col = rows[0].indexOf("Begin Date Time")
-            assertEquals("2024-05-01T05:10:15+02:00", rows[1][col])
+            assertEquals("2024-05-01T05:10:15.000+02:00", rows[1][col])
             assertEquals("recording-002.wav", rows[1][rows[0].indexOf("Begin File")])
         } finally { f.delete() }
     }

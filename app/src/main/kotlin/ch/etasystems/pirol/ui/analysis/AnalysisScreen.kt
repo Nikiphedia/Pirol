@@ -456,8 +456,12 @@ private fun SessionDetailView(
         }
     }
     // T319: Export hat die Undo-Frist beendet -> Snackbar schliessen
+    // T321: nur die Snackbar dieses Memos (Kennung), nicht die eines neueren Angebots
+    var shownUndoTag by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(state.undoDismissTick) {
-        if (state.undoDismissTick > 0) snackbarHostState.currentSnackbarData?.dismiss()
+        if (state.undoDismissTick > 0 && UndoTags.shouldDismiss(shownUndoTag, state.undoDismissTag)) {
+            snackbarHostState.currentSnackbarData?.dismiss()
+        }
     }
     // T237: Hinweis mit Undo (Long = ca. 10 s, Feedback-Regel >= 5 s)
     val undoScope = androidx.compose.runtime.rememberCoroutineScope()
@@ -467,11 +471,13 @@ private fun SessionDetailView(
             snackbarHostState.currentSnackbarData?.dismiss()
             // eigener Scope: der Effekt endet mit consumeUndoOffer() (Schluessel wird null)
             undoScope.launch {
+                shownUndoTag = offer.tag
                 val result = snackbarHostState.showSnackbar(
                     message = offer.message,
                     actionLabel = offer.actionLabel,
                     duration = androidx.compose.material3.SnackbarDuration.Long
                 )
+                if (shownUndoTag == offer.tag) shownUndoTag = null
                 if (result == androidx.compose.material3.SnackbarResult.ActionPerformed) offer.onUndo()
             }
         }
@@ -480,6 +486,7 @@ private fun SessionDetailView(
     val alarmUndo: (String, String, () -> Unit) -> Unit = { message, label, onUndo ->
         undoScope.launch {
             snackbarHostState.currentSnackbarData?.dismiss()
+            shownUndoTag = null
             val result = snackbarHostState.showSnackbar(
                 message = message,
                 actionLabel = label,
@@ -700,7 +707,7 @@ private fun SessionDetailContent(
                     SpeciesSearch.matches(detailSearch, detailResolver.displayName(it.scientificName), it.scientificName)
                 }.mapTo(HashSet()) { it.id }
                 mapFocus.show(ch.etasystems.pirol.ui.map.MapFocusRequest(
-                    ch.etasystems.pirol.ui.map.MapFocusScope(md.sessionId, ids, ch.etasystems.pirol.ui.map.MapFocusLogic.sessionLabel(md.startedAt, md.note))
+                    ch.etasystems.pirol.ui.map.MapFocusScope(md.sessionId, ids, ch.etasystems.pirol.ui.map.MapFocusLogic.sessionLabel(md.startedAt, md.note), state.activeVariant)  // T321: angezeigte Variante
                 ))
             }, modifier = Modifier.helpTopic(R.string.help_analysis_on_map, "6")) {
                 Icon(Icons.Filled.Map, contentDescription = stringResource(R.string.analysis_auf_karte))
@@ -1269,7 +1276,7 @@ private fun SessionDetailContent(
                         onShowOnMap = {
                             val md = session.metadata
                             mapFocus.show(ch.etasystems.pirol.ui.map.MapFocusRequest(
-                                ch.etasystems.pirol.ui.map.MapFocusScope(md.sessionId, null, ch.etasystems.pirol.ui.map.MapFocusLogic.sessionLabel(md.startedAt, md.note)),
+                                ch.etasystems.pirol.ui.map.MapFocusScope(md.sessionId, null, ch.etasystems.pirol.ui.map.MapFocusLogic.sessionLabel(md.startedAt, md.note), state.activeVariant),  // T321
                                 detection.id, detection.latitude, detection.longitude
                             ))
                         },

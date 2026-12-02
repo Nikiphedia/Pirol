@@ -119,7 +119,7 @@ class RavenEpisodesTest {
             assertEquals("3", cell(1, "Windows"))
             assertEquals("a", cell(1, "Cluster"))
             assertEquals("0.900", cell(1, "Confidence"))
-            assertEquals("2026-11-24T06:00:55+01:00", cell(1, "Begin Date Time"))
+            assertEquals("2026-11-24T06:00:55.000+01:00", cell(1, "Begin Date Time"))
             // Episode 2 in Segment 2, lokal 40..43
             assertEquals("recording-002.wav", cell(2, "Begin File"))
             assertEquals("40.000", cell(2, "Begin Time (s)"))
@@ -173,10 +173,10 @@ class RavenEpisodesTest {
             val rows = f.readLines().map { it.split('	') }
             val h = rows[0]
             val byCluster = rows.drop(1).associateBy { it[h.indexOf("Cluster")] }
-            assertEquals("2026-11-24T06:00:31.75+01:00", byCluster.getValue("a")[h.indexOf("Begin Date Time")])
+            assertEquals("2026-11-24T06:00:31.750+01:00", byCluster.getValue("a")[h.indexOf("Begin Date Time")])
             assertEquals("0.900", byCluster.getValue("a")[h.indexOf("Confidence")])
             assertEquals("", byCluster.getValue("m")[h.indexOf("Confidence")])
-            assertEquals("2026-11-24T06:10:00+01:00", byCluster.getValue("m")[h.indexOf("Begin Date Time")])
+            assertEquals("2026-11-24T06:10:00.000+01:00", byCluster.getValue("m")[h.indexOf("Begin Date Time")])
         } finally { f.delete() }
     }
 }

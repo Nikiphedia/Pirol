@@ -60,7 +60,7 @@ class RavenSessionMemoTest {
         assertEquals("recording.wav", m[h.indexOf("Begin File")])
         assertEquals("20.000", m[h.indexOf("Begin Time (s)")])
         assertEquals("25.000", m[h.indexOf("End Time (s)")])
-        assertEquals("2026-11-24T10:00:20+01:00", m[h.indexOf("Begin Date Time")])
+        assertEquals("2026-11-24T10:00:20.000+01:00", m[h.indexOf("Begin Date Time")])
         assertEquals("Memo", m[h.indexOf("Species")])
         assertEquals("Memo", m[h.indexOf("Common Name")])
         assertEquals("", m[h.indexOf("Confidence")])
@@ -94,7 +94,7 @@ class RavenSessionMemoTest {
         assertEquals("recording-002.wav", rows[1][h.indexOf("Begin File")])
         assertEquals("100.000", rows[1][h.indexOf("Begin Time (s)")])
         assertEquals("110.000", rows[1][h.indexOf("End Time (s)")])
-        assertEquals("2026-11-24T11:01:40+01:00", rows[1][h.indexOf("Begin Date Time")])
+        assertEquals("2026-11-24T11:01:40.000+01:00", rows[1][h.indexOf("Begin Date Time")])
     }
 
     @Test

@@ -12,6 +12,8 @@ import ch.etasystems.pirol.ml.DetectionResult
 import ch.etasystems.pirol.ml.VerificationEvent
 import ch.etasystems.pirol.ml.VerificationStatus
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -145,7 +147,6 @@ class MapViewModel(
         /** T316: Einschraenkung auf eine Session (null = normale Ansicht, FilterMode gilt) */
         val focus: MapFocusScope? = null,
         /** T316: Ordnername der laufenden Session beim Setzen des Fokus (Live-Marker gehoeren dazu) */
-        val liveSessionId: String? = null,
         /** T316: einmal auf alle angezeigten Beobachtungen zoomen */
         val pendingFit: Boolean = false,
         /** T316: Detektion, auf die zentriert und deren Marker ausgewaehlt wird */
@@ -168,15 +169,21 @@ class MapViewModel(
     private val _uiState = MutableStateFlow(MapUiState())
     val uiState: StateFlow<MapUiState> = _uiState.asStateFlow()
 
+    /** T321: laufender Ladevorgang; ein neuer ersetzt den alten */
+    private var loadJob: Job? = null
+
     init {
         // Live-Arm: snapshotFlow auf version reagiert auf jede addDetections()-Aenderung
         viewModelScope.launch {
+            var prevLive: String? = null
+            var prevLiveCount = 0
             snapshotFlow { detectionListState.version.value }.collect { _ ->
+                val liveSession = sessionManager.currentSessionDir?.name  // T321: Marker tragen ihre Aufnahme
                 val live = detectionListState.getDetections().mapNotNull { det ->
                     if (det.latitude != null && det.longitude != null && isVisibleOnMap(det.verificationStatus)) {
                         MapMarker(
                             detectionId = det.id,
-                            sessionId = "",
+                            sessionId = liveSession ?: "",
                             latitude = det.latitude,
                             longitude = det.longitude,
                             species = ch.etasystems.pirol.ml.StoredSpeciesNames.of(det.scientificName, det.commonName),  // T287
@@ -191,6 +198,11 @@ class MapViewModel(
                     } else null
                 }
                 _uiState.update { it.copy(liveMarkers = live) }
+                // T321: Fokus auf der laufenden Aufnahme: nach Stopp/Neustart aus den Dateien nachladen
+                val f = _uiState.value.focus
+                if (MapFocusLogic.needsReload(f?.sessionId, prevLive, liveSession, prevLiveCount, live.size)) loadFocusSession(f!!)
+                prevLive = liveSession
+                prevLiveCount = live.size
             }
         }
         // T191: Live-Route der laufenden Aufnahme
@@ -224,7 +236,8 @@ class MapViewModel(
                 if (req != null) { applyFocus(req); mapFocus.consume() }
             }
         }
-        loadHistoricalDetections(FilterMode.ALL)
+        // T321: liegt schon eine Fokus-Anfrage an, laedt applyFocus nur die eine Session (kein doppeltes Laden)
+        if (mapFocus.request.value == null) loadHistoricalDetections(FilterMode.ALL)
     }
 
     /** T316: Karte auf eine Session einschraenken; FilterMode bleibt gespeichert */
@@ -232,14 +245,37 @@ class MapViewModel(
         _uiState.update {
             it.copy(
                 focus = req.scope,
-                liveSessionId = sessionManager.currentSessionDir?.name,
                 pendingFit = req.targetDetectionId == null,
                 pendingTarget = req.takeIf { r -> r.targetDetectionId != null },
                 selectedCluster = null,
                 isLoading = true
             )
         }
-        loadHistoricalDetections(FilterMode.ALL)  // Session evtl. neu (frisch beendet)
+        loadFocusSession(req.scope)  // T321: nur die Fokus-Session (evtl. Variante), Session evtl. frisch beendet
+    }
+
+    /** T321: Marker, Spur und Memos nur der Fokus-Session laden (mit Rescan-Variante, falls gesetzt). */
+    private fun loadFocusSession(scope: MapFocusScope) {
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch(Dispatchers.IO) {
+            _uiState.update { it.copy(isLoading = true) }
+            val markers = mutableListOf<MapMarker>()
+            val tracks = mutableListOf<SessionTrack>()
+            val memos = mutableListOf<MemoMapMarker>()
+            val sessions = sessionManager.listSessions()
+            val dir = sessions.firstOrNull { it.name == scope.sessionId }
+                ?: sessions.firstOrNull { sessionManager.loadMetadata(it)?.sessionId == scope.sessionId }
+            if (dir != null) loadSessionInto(dir, scope.variant, markers, tracks, memos)
+            ensureActive()
+            _uiState.update {
+                it.copy(
+                    markers = markers, tracks = tracks, memoMarkers = memos,
+                    centerLat = markers.lastOrNull()?.latitude ?: it.centerLat,
+                    centerLon = markers.lastOrNull()?.longitude ?: it.centerLon,
+                    isLoading = false
+                )
+            }
+        }
     }
 
     /** T316: Hinweis-Chip geschlossen: zurueck zur normalen Ansicht */
@@ -276,7 +312,10 @@ class MapViewModel(
     /** Filter umschalten — LIVE_ONLY zeigt nur liveMarkers, sonst historische laden */
     fun setFilter(mode: FilterMode) {
         _uiState.update { it.copy(filterMode = mode) }
+        // T321: waehrend der Einschraenkung nur merken (die Karte bleibt auf der Fokus-Session), gilt nach clearFocus
+        if (_uiState.value.focus != null) return
         if (mode == FilterMode.LIVE_ONLY) {
+            loadJob?.cancel()
             _uiState.update { it.copy(markers = emptyList(), tracks = emptyList(), memoMarkers = emptyList(), selectedMemo = null, isLoading = false) }
             // T299: Memos der laufenden Session zeigen
             viewModelScope.launch(Dispatchers.IO) {
@@ -291,9 +330,43 @@ class MapViewModel(
         }
     }
 
+    /** Eine Session (Original oder Rescan-Variante [variant]) in die Listen laden. */
+    private suspend fun loadSessionInto(
+        dir: java.io.File, variant: String?,
+        allMarkers: MutableList<MapMarker>, tracks: MutableList<SessionTrack>, memoMarkers: MutableList<MemoMapMarker>
+    ) {
+        val meta = sessionManager.loadMetadata(dir) ?: return
+        val detections = sessionManager.loadDetectionsWithVerifications(dir, variant)
+        // T191: Route (fehlt bei Sessions ohne track.jsonl -> leer, kein Fehler)
+        val track = sessionManager.loadTrack(dir)
+        if (track.size >= 2) tracks.add(SessionTrack(meta.sessionId, track))
+        memoMarkers += MemoMapMarkers.of(meta.sessionId, sessionManager.loadSessionMemos(dir))  // T272
+        for (det in detections) {
+            if (det.latitude != null && det.longitude != null && isVisibleOnMap(det.verificationStatus)) {
+                allMarkers.add(
+                    MapMarker(
+                        detectionId = det.id,
+                        sessionId = meta.sessionId,
+                        latitude = det.latitude,
+                        longitude = det.longitude,
+                        species = ch.etasystems.pirol.ml.StoredSpeciesNames.of(det.scientificName, det.commonName),  // T287
+                        scientificName = det.scientificName,
+                        confidence = det.confidence,
+                        timestampMs = det.timestampMs,
+                        verificationStatus = det.verificationStatus,
+                        isLive = false,
+                        count = det.count,
+                        atlasCode = det.atlasCode
+                    )
+                )
+            }
+        }
+    }
+
     /** Historische Detektionen aus Sessions laden (RECENT_3: nur die letzten 3 Sessions) */
     private fun loadHistoricalDetections(mode: FilterMode) {
-        viewModelScope.launch(Dispatchers.IO) {
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch(Dispatchers.IO) {
             _uiState.update { it.copy(isLoading = true) }
             val allMarkers = mutableListOf<MapMarker>()
             val tracks = mutableListOf<SessionTrack>()
@@ -301,34 +374,8 @@ class MapViewModel(
             val sessions = sessionManager.listSessions()
             val filtered = if (mode == FilterMode.RECENT_3) sessions.take(3) else sessions
 
-            for (dir in filtered) {
-                val meta = sessionManager.loadMetadata(dir) ?: continue
-                val detections = sessionManager.loadDetectionsWithVerifications(dir)
-                // T191: Route (fehlt bei Sessions ohne track.jsonl → leer, kein Fehler)
-                val track = sessionManager.loadTrack(dir)
-                if (track.size >= 2) tracks.add(SessionTrack(meta.sessionId, track))
-                memoMarkers += MemoMapMarkers.of(meta.sessionId, sessionManager.loadSessionMemos(dir))  // T272
-                for (det in detections) {
-                    if (det.latitude != null && det.longitude != null && isVisibleOnMap(det.verificationStatus)) {
-                        allMarkers.add(
-                            MapMarker(
-                                detectionId = det.id,
-                                sessionId = meta.sessionId,
-                                latitude = det.latitude,
-                                longitude = det.longitude,
-                                species = ch.etasystems.pirol.ml.StoredSpeciesNames.of(det.scientificName, det.commonName),  // T287
-                                scientificName = det.scientificName,
-                                confidence = det.confidence,
-                                timestampMs = det.timestampMs,
-                                verificationStatus = det.verificationStatus,
-                                isLive = false,
-                                count = det.count,
-                                atlasCode = det.atlasCode
-                            )
-                        )
-                    }
-                }
-            }
+            for (dir in filtered) loadSessionInto(dir, null, allMarkers, tracks, memoMarkers)
+            ensureActive()  // T321: abgeloester Ladevorgang schreibt nichts mehr
 
             val center = allMarkers.lastOrNull()
             _uiState.update {

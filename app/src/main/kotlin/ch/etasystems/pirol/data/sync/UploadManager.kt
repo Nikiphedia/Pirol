@@ -72,7 +72,9 @@ class UploadManager(private val context: Context) {
      * im Speicher zuruecksetzen, damit z.B. das Datum der Session wieder geaendert werden kann.
      */
     fun cancel(sessionName: String) {
-        WorkManager.getInstance(context).cancelUniqueWork("upload_$sessionName")
+        // T321: auf das Ende der Abbruch-Operation warten (laeuft auf IO), damit der laufende Worker gestoppt ist
+        val op = WorkManager.getInstance(context).cancelUniqueWork("upload_$sessionName")
+        runCatching { op.result.get(5, TimeUnit.SECONDS) }
         UploadStatusHolder.set(statusAfterCancel(UploadStatusHolder.status.value, sessionName))
         Log.i(TAG, "Upload abgebrochen: $sessionName")
     }

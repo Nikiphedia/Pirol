@@ -17,6 +17,15 @@ data class ManualEntryTime(
         const val HALF_WINDOW_SEC = 10f
 
         /**
+         * T321: Fenster fuer "+ Art" waehrend der Aufnahme = die letzten [HALF_WINDOW_SEC] bis zur Session-Position
+         * (nie < 0). Ohne Position/Abtastrate: null (Eintrag ohne Audio-Bezug, 0..0).
+         */
+        fun liveWindow(positionSec: Float?, sampleRate: Int): Pair<Float, Float>? {
+            if (positionSec == null || sampleRate <= 0) return null
+            return (positionSec - HALF_WINDOW_SEC).coerceAtLeast(0f) to positionSec
+        }
+
+        /**
          * @param positionSec Abspielposition, session-relativ (null = unbekannt)
          * @param durationSec Dauer der Aufnahme (<= 0 = keine Aufnahme)
          * @param sessionStartMs Session-Start in epoch ms (null = unbekannt)

@@ -20,6 +20,24 @@ class PendingMemoDeletesTest {
         assertEquals(listOf("a", "b"), ran)
     }
 
+    @Test fun undoNimmtVormerkungZurueckFlushLaeuftNichtMehr() = runBlocking {
+        var ran = 0
+        PendingMemoDeletes.add("sU", "memos/u.wav") { ran++ }
+        PendingMemoDeletes.remove("sU", "memos/u.wav")  // Undo in der Frist
+        PendingMemoDeletes.flush("sU")
+        assertEquals(0, ran)
+        assertTrue(PendingMemoDeletes.of("sU").isEmpty())
+    }
+
+    @Test fun zweiterFlushVorZipIstHarmlos() = runBlocking {
+        // T321: Worker ruft flush vor dem Nachscannen und vor dem ZIP; die Aktion bleibt idempotent
+        var ran = 0
+        PendingMemoDeletes.add("sZ", "memos/z.wav") { ran++; PendingMemoDeletes.remove("sZ", "memos/z.wav") }
+        PendingMemoDeletes.flush("sZ")
+        PendingMemoDeletes.flush("sZ")
+        assertEquals(1, ran)
+    }
+
     @Test fun flushOhneVormerkungTutNichts() = runBlocking {
         PendingMemoDeletes.flush("keine")
     }

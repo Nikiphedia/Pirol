@@ -572,6 +572,7 @@ class AnalysisViewModel(
                 undoOffer = UndoOffer(
                     message = AppStrings.get(R.string.analysis_memo_geloescht),
                     actionLabel = AppStrings.get(R.string.common_undo),
+                    tag = UndoTags.memo(item.file),
                     onUndo = { undoDeleteSessionMemo(session.sessionDir, removed) }
                 )
             )
@@ -602,7 +603,7 @@ class AnalysisViewModel(
             withContext(Dispatchers.Main) {
                 if (item.file in pendingMemoDeletes) {
                     startedMemoDeletes.add(item.file)  // kein Undo mehr
-                    _uiState.update { st -> st.copy(undoDismissTick = st.undoDismissTick + 1) }
+                    _uiState.update { st -> st.copy(undoDismissTick = st.undoDismissTick + 1, undoDismissTag = UndoTags.memo(item.file)) }
                     skipWait.complete(Unit)
                 }
             }
@@ -1425,6 +1426,7 @@ class AnalysisViewModel(
                 ch.etasystems.pirol.data.repository.PendingMemoDeletes.flush(session.sessionDir.name)  // T319: Memo-Loeschung vor dem Lesen abschliessen
                 val detections = try { sessionManager.detectionsForExport(session.sessionDir) } catch (e: Exception) { null }
                 val entries = maskedEntries(session.sessionDir, saveAs.entriesOf(session.sessionDir, sessionManager.docFor(session.sessionDir)), choice)
+                ch.etasystems.pirol.data.repository.PendingMemoDeletes.flush(session.sessionDir.name)  // T321: Frist kann beim Nachscannen geendet haben
                 saveAs.saveZip(entries, detections, target, session.metadata.sessionId)
                 null
             } catch (e: Exception) {
