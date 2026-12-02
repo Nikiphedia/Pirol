@@ -164,6 +164,8 @@ Configuració > Gravació > Carpeta d'emmagatzematge: "Triar una altra carpeta" 
 
 **Moure sessions:** en canviar, PIROL pregunta si les sessions existents s'han de **copiar** a la nova ubicació ("Copiar") o només canviar la ubicació ("Només canviar").
 
+**Hora d'inici bloquejada durant la pujada:** si una pujada d'aquesta sessió està en espera (p. ex. per a la Wi-Fi), no es pot canviar l'hora d'inici. El missatge ofereix «Cancel·la la pujada»; després, torna a canviar l'hora d'inici.
+
 ---
 
 ## 6. Pestanya Anàlisi
@@ -206,6 +208,8 @@ Configuració > Gravació > Carpeta d'emmagatzematge: "Triar una altra carpeta" 
 ## 7. Exportació
 
 **Raven Selection Table** (`recording.selections.txt`): s'escriu automàticament en aturar, al costat del WAV, separat per tabuladors, UTF-8. S'obre a Cornell Raven, Audacity (com a pista d'etiquetes) i Sonic Visualiser.
+
+**Complements:** `Begin File` apareix sempre a la taula per a enregistraments amb diversos segments, encara que el camp estigui desmarcat. Begin i End Time són relatius a aquest fitxer. Columnes noves després de `Cluster`, `Windows` i `Memo`, abans de la nota de la sessió: `Count` (nombre d'exemplars), `Atlas Code` (codi d'atles), `Note` (observació) i `Manual` (1 = introduït manualment). `Begin Date Time` porta sempre mil·lisegons (3 xifres). Les entrades manuals no tenen confiança; sense posició a l'enregistrament porten l'hora d'introducció. Una espècie afegida amb «+ Espècie» durant l'enregistrament rep com a finestra els últims 10 s de l'enregistrament.
 
 Hi ha, entre d'altres, Selection, Begin File (en segments, el WAV corresponent), Begin/End Time (s), Low/High Freq (Hz), Begin Date Time (amb desfasament), Species, Confidence, Status (amb segon model, Second Rank). Quines columnes addicionals s'escriuen es defineix a Configuració > Exportació i càrrega > Camps d'exportació Raven. L'exportació KML ja no existeix.
 
@@ -299,6 +303,8 @@ Configuració > Càrrega: les sessions gravades es poden carregar automàticamen
 | NAS (SMB / carpeta compartida de Windows) | amfitrió, carpeta compartida, ruta, usuari, contrasenya |
 
 La contrasenya del NAS es desa xifrada al dispositiu. "Provar connexió" comprova les dades. Opcions: carregar només amb WLAN, no conservar la còpia ZIP local després de la càrrega. L'estat de l'última càrrega apareix a sota.
+
+**Memo de sessió durant l'exportació:** si s'elimina un memo de sessió i s'exporta o es puja dins del termini d'anul·lació de 10 segons, l'eliminació s'executa de seguida; ja no es pot desfer.
 
 ---
 
@@ -436,6 +442,8 @@ La llista completa és a `CHANGELOG.md` del projecte.
 - Ordenació d'espècies a l'Anàlisi i al Mapa (capítols 6, 8)
 - Detecció segura: fitxes amb confiança alta amb vora verd primavera (capítols 4, 17)
 - Mostrar al mapa: des de la fitxa d'espècie i l'Anàlisi, mapa limitat a la sessió (capítols 6, 8)
+- Raven: noves columnes `Count`, `Atlas Code`, `Note` i `Manual`, marques de temps amb mil·lisegons, entrades manuals amb l'hora d'introducció (capítol 7)
+- Cancel·la la pujada: mentre una pujada està en espera, l'hora d'inici està bloquejada; el missatge ofereix «Cancel·la la pujada» (capítols 5, 12)
 
 ### Versió 0.1.4
 - El botó compacte/detallat de les fitxes d'espècies a la pestanya Live continua visible durant l'enregistrament

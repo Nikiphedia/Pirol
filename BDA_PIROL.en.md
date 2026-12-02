@@ -164,6 +164,8 @@ Settings > Recording > Storage location: "Choose another folder" (SAF: internal 
 
 **Move sessions:** When changing the location PIROL asks whether existing sessions should be **copied** to the new location ("Copy") or whether only the location is changed ("Only change").
 
+**Start time locked during upload:** If an upload of this session is waiting (e.g. for Wi-Fi), the start time cannot be changed. The message offers "Cancel upload"; after that, change the start time again.
+
 ---
 
 ## 6. Analysis tab
@@ -206,6 +208,8 @@ Settings > Recording > Storage location: "Choose another folder" (SAF: internal 
 ## 7. Export
 
 **Raven Selection Table** (`recording.selections.txt`): written automatically next to the WAV on stop, tab-separated, UTF-8. Opens in Cornell Raven, Audacity (as a label track) and Sonic Visualiser.
+
+**Additions:** `Begin File` always appears in the table for recordings with several segments, even if the field is unchecked. Begin and End Time are relative to this file. New columns after `Cluster`, `Windows` and `Memo`, before the session note: `Count` (number of individuals), `Atlas Code` (atlas code), `Note` (remark) and `Manual` (1 = entered manually). `Begin Date Time` always has milliseconds (3 digits). Manual entries have no confidence; without a position in the recording they carry the time of entry. An entry added with "+ Species" during a recording gets the last 10 s of the recording as its window.
 
 It contains, among others, Selection, Begin File (for segments the respective WAV), Begin/End Time (s), Low/High Freq (Hz), Begin Date Time (with offset), Species, Confidence, Status (with secondary model Second Rank). Which further columns are written is set under Settings > Export & Upload > Raven export fields. There is no KML export any more.
 
@@ -299,6 +303,8 @@ Settings > Upload: recorded sessions can be uploaded automatically after the rec
 | NAS (SMB / Windows share) | host, share, path, user, password |
 
 The NAS password is stored encrypted on the device. "Test connection" checks the details. Options: upload only over Wi-Fi, do not keep the local ZIP copy after the upload. The status of the last upload is shown below.
+
+**Session memo during export:** If a session memo is deleted and exported or uploaded within its 10-second undo window, the deletion is carried out immediately; it can no longer be undone.
 
 ---
 
@@ -436,6 +442,8 @@ The complete list is in `CHANGELOG.md` in the project.
 - Species sorting in Analysis and Map (chapters 6, 8)
 - Confident detections: species cards with high confidence get a spring-green border (chapters 4, 17)
 - Show on map: from the species card and from Analysis, map limited to the session (chapters 6, 8)
+- Raven: new columns `Count`, `Atlas Code`, `Note` and `Manual`, timestamps with milliseconds, manual entries with the time of entry (chapter 7)
+- Cancel upload: while an upload is waiting, the start time is locked; the message offers "Cancel upload" (chapters 5, 12)
 
 ### Version 0.1.4
 - The compact/detailed toggle of the species cards in the Live tab stays visible during recording

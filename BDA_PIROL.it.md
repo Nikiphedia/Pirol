@@ -164,6 +164,8 @@ Impostazioni > Registrazione > Posizione di salvataggio: "Scegli un'altra cartel
 
 **Spostare sessioni:** al cambio PIROL chiede se le sessioni esistenti devono essere **copiate** nella nuova posizione ("Copia") oppure se si cambia soltanto la posizione ("Solo cambia").
 
+**Ora di inizio bloccata durante il caricamento:** se un caricamento di questa sessione è in attesa (ad es. per il WLAN), l'ora di inizio non può essere modificata. Il messaggio offre «Annulla caricamento»; poi modificare di nuovo l'ora di inizio.
+
 ---
 
 ## 6. Scheda Analisi
@@ -206,6 +208,8 @@ Impostazioni > Registrazione > Posizione di salvataggio: "Scegli un'altra cartel
 ## 7. Esportazione
 
 **Raven Selection Table** (`recording.selections.txt`): viene scritta automaticamente accanto al WAV allo stop, separata da tabulazioni, UTF-8. Si apre in Cornell Raven, Audacity (come traccia di etichette) e Sonic Visualiser.
+
+**Integrazioni:** `Begin File` compare sempre nella tabella per le registrazioni con più segmenti, anche se il campo è disattivato. Begin e End Time sono relativi a questo file. Nuove colonne dopo `Cluster`, `Windows` e `Memo`, prima della nota di sessione: `Count` (numero di individui), `Atlas Code` (codice atlante), `Note` (nota) e `Manual` (1 = inserito manualmente). `Begin Date Time` riporta sempre i millisecondi (3 cifre). Le voci manuali non hanno confidenza; senza posizione nella registrazione portano l'ora di inserimento. Una specie aggiunta con «+ Specie» durante la registrazione riceve come finestra gli ultimi 10 s della registrazione.
 
 Contiene tra l'altro: Selection, Begin File (per i segmenti il rispettivo WAV), Begin/End Time (s), Low/High Freq (Hz), Begin Date Time (con scostamento), Species, Confidence, Status (con secondo modello: Second Rank). Quali colonne aggiuntive vengono scritte è indicato in Impostazioni > Export e caricamento > Campi di esportazione Raven. L'esportazione KML non esiste più.
 
@@ -298,6 +302,8 @@ Impostazioni > Caricamento: le sessioni registrate possono essere caricate autom
 | NAS (SMB / condivisione Windows) | host, condivisione, percorso, utente, password |
 
 La password NAS viene memorizzata cifrata sul dispositivo. "Verifica connessione" controlla le indicazioni. Opzioni: caricare solo con WLAN, non conservare la copia ZIP locale dopo il caricamento. Lo stato dell'ultimo caricamento compare sotto.
+
+**Memo di sessione durante l'esportazione:** se un memo di sessione viene eliminato ed esportato o caricato entro il termine di annullamento di 10 secondi, l'eliminazione viene eseguita subito; non è più annullabile.
 
 ---
 
@@ -435,6 +441,8 @@ L'elenco completo si trova in `CHANGELOG.md` nel progetto.
 - Ordinamento delle specie in Analisi e Mappa (capitoli 6, 8)
 - Rilevamento sicuro: schede con alta confidenza con bordo verde primavera (capitoli 4, 17)
 - Mostra sulla mappa: dalla scheda specie e dall'Analisi, mappa limitata alla sessione (capitoli 6, 8)
+- Raven: nuove colonne `Count`, `Atlas Code`, `Note` e `Manual`, orari con millisecondi, voci manuali con l'ora di inserimento (capitolo 7)
+- Annulla caricamento: finché un caricamento è in attesa, l'ora di inizio è bloccata; il messaggio offre «Annulla caricamento» (capitoli 5, 12)
 
 ### Versione 0.1.4
 - Il pulsante compatto/dettagliato delle schede specie nella scheda Live resta visibile durante la registrazione

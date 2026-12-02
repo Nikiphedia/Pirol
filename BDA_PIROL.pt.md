@@ -164,6 +164,8 @@ Definições > Gravação > Pasta de armazenamento: "Escolher outra pasta" (SAF:
 
 **Mover sessões:** ao mudar, o PIROL pergunta se as sessões existentes devem ser **copiadas** para o novo local ("Copiar") ou se só o local deve mudar ("Só mudar").
 
+**Hora de início bloqueada durante o envio:** se um envio desta sessão estiver em espera (p. ex. à espera de Wi-Fi), a hora de início não pode ser alterada. A mensagem oferece «Cancelar envio»; depois disso, altere de novo a hora de início.
+
 ---
 
 ## 6. Separador Análise
@@ -206,6 +208,8 @@ Definições > Gravação > Pasta de armazenamento: "Escolher outra pasta" (SAF:
 ## 7. Exportação
 
 **Raven Selection Table** (`recording.selections.txt`): é escrita automaticamente ao parar, ao lado do WAV, separada por tabulações, UTF-8. Abre no Cornell Raven, no Audacity (como faixa de etiquetas) e no Sonic Visualiser.
+
+**Complementos:** `Begin File` aparece sempre na tabela para gravações com vários segmentos, mesmo com o campo desmarcado. Begin e End Time são relativos a este ficheiro. Novas colunas após `Cluster`, `Windows` e `Memo`, antes da nota da sessão: `Count` (número de indivíduos), `Atlas Code` (código do atlas), `Note` (observação) e `Manual` (1 = introduzido manualmente). `Begin Date Time` tem sempre milissegundos (3 casas). Os registos manuais não têm confiança; sem posição na gravação, levam a hora do registo. Uma espécie acrescentada com «+ Espécie» durante a gravação recebe como janela os últimos 10 s da gravação.
 
 Incluem-se, entre outras, Selection, Begin File (em segmentos, o WAV correspondente), Begin/End Time (s), Low/High Freq (Hz), Begin Date Time (com desvio), Species, Confidence, Status (com segundo modelo, Second Rank). As colunas adicionais escritas definem-se em Definições > Exportação e carregamento > Campos de exportação Raven. A exportação KML já não existe.
 
@@ -299,6 +303,8 @@ Definições > Carregamento: as sessões gravadas podem ser carregadas automatic
 | NAS (SMB / partilha Windows) | servidor, partilha, caminho, utilizador, palavra-passe |
 
 A palavra-passe do NAS é guardada cifrada no dispositivo. "Testar ligação" verifica os dados. Opções: carregar apenas por Wi-Fi, não manter a cópia ZIP local após o carregamento. O estado do último carregamento aparece por baixo.
+
+**Memo da sessão durante a exportação:** se um memo da sessão for eliminado e exportado ou enviado durante o prazo de anulação de 10 segundos, a eliminação é feita de imediato; deixa de ser possível anulá-la.
 
 ---
 
@@ -436,6 +442,8 @@ A lista completa está em `CHANGELOG.md` no projeto.
 - Ordenação das espécies na Análise e no Mapa (capítulos 6, 8)
 - Deteção segura: cartões com confiança alta com moldura verde-primavera (capítulos 4, 17)
 - Mostrar no mapa: a partir do cartão de espécie e da Análise, mapa limitado à sessão (capítulos 6, 8)
+- Raven: novas colunas `Count`, `Atlas Code`, `Note` e `Manual`, marcas temporais com milissegundos, registos manuais com a hora do registo (capítulo 7)
+- Cancelar envio: enquanto um envio estiver em espera, a hora de início está bloqueada; a mensagem oferece «Cancelar envio» (capítulos 5, 12)
 
 ### Versão 0.1.4
 - O botão compacto/detalhado dos cartões de espécies no separador Live continua visível durante a gravação
