@@ -119,7 +119,9 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.CenterFocusStrong
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
@@ -299,6 +301,18 @@ private const val TRACK_LIVE_COLOR = "#1976D2"  // laufende Aufnahme (Live-Blau 
 private const val TRACK_ALPHA = 170
 private const val TRACK_WIDTH_PX = 6f
 
+/** T316: Karte so zoomen, dass alle Marker ins Bild passen (ein Punkt: Zoom wie Standort-Knopf). */
+private fun fitToMarkers(mv: MapView, markers: List<MapViewModel.MapMarker>) {
+    val b = MapFocusLogic.bounds(markers.map { it.latitude to it.longitude }) ?: return
+    if (b.isPoint) {
+        val zoom = LocateZoom.zoomForHeight(b.north, mv.height, mv.maxZoomLevel)
+        mv.controller.animateTo(GeoPoint(b.north, b.east), zoom, 500L)
+        return
+    }
+    val m = MapFocusLogic.withMargin(b)
+    mv.zoomToBoundingBox(BoundingBox(m.north, m.east, m.south, m.west), true, 48)
+}
+
 /**
  * Route unter die Marker legen. Spur nur aus Detektions-Fixes (Modus "Nur bei Detektion")
  * wird gestrichelt gezeichnet: die Linie verbindet nur wenige Fixes, nicht den echten Weg.
@@ -336,11 +350,19 @@ fun MapScreen(viewModel: MapViewModel = koinViewModel()) {
     val watchlistManager: ch.etasystems.pirol.ml.WatchlistManager = koinInject()  // T204
     val watched by watchlistManager.watchedSpeciesFlow.collectAsState()
     // T204: Artfilter auf die Marker anwenden (Routen bleiben unberuehrt)
-    val shownMarkers = remember(state.markers, state.hiddenSpecies, state.onlyAlarm, watched) {
-        MapSpeciesFilter.filter(state.markers, state.hiddenSpecies, state.onlyAlarm, watched)
+    // T316: bei Session-Einschraenkung nur deren Meldungen (Live-Marker sind darin enthalten)
+    val focusMarkers = remember(state.focus, state.markers, state.liveMarkers, state.liveSessionId) {
+        state.focus?.let { MapFocusLogic.visibleMarkers(state.markers, state.liveMarkers, it, state.liveSessionId) }
     }
-    val shownLive = remember(state.liveMarkers, state.hiddenSpecies, state.onlyAlarm, watched) {
-        MapSpeciesFilter.filter(state.liveMarkers, state.hiddenSpecies, state.onlyAlarm, watched)
+    val shownMarkers = remember(focusMarkers, state.markers, state.hiddenSpecies, state.onlyAlarm, watched) {
+        MapSpeciesFilter.filter(focusMarkers ?: state.markers, state.hiddenSpecies, state.onlyAlarm, watched)
+    }
+    val shownLive = remember(focusMarkers, state.liveMarkers, state.hiddenSpecies, state.onlyAlarm, watched) {
+        if (focusMarkers != null) emptyList()
+        else MapSpeciesFilter.filter(state.liveMarkers, state.hiddenSpecies, state.onlyAlarm, watched)
+    }
+    val shownMemos = remember(state.focus, state.memoMarkers) {
+        state.focus?.let { f -> state.memoMarkers.filter { it.sessionId == f.sessionId } } ?: state.memoMarkers
     }
 
     val mapViewRef = remember { mutableStateOf<MapView?>(null) }
@@ -396,12 +418,42 @@ fun MapScreen(viewModel: MapViewModel = koinViewModel()) {
     var clusters by remember { mutableStateOf<List<MapViewModel.MarkerCluster>>(emptyList()) }
     LaunchedEffect(shownMarkers, shownLive, state.filterMode, state.focusMode, state.focusKey, clusterZoom, thresholdPx) {
         val input = when {
+            state.focus != null -> shownMarkers
             state.filterMode == FilterMode.LIVE_ONLY -> shownLive
             // Fokus-Modus: nur historische Marker der Fokus-Art (Live hat keine Session fuer Verknuepfungen)
             state.focusMode -> shownMarkers.filter { MapSpeciesFilter.keyOf(it) == state.focusKey }
             else -> shownMarkers + shownLive
         }
         clusters = withContext(Dispatchers.Default) { buildClusters(input, clusterZoom, thresholdPx.toDouble()) }
+    }
+
+    // T316: auf alle angezeigten Beobachtungen zoomen (einmal nach dem Laden bzw. per Knopf)
+    LaunchedEffect(state.pendingFit, state.isLoading, shownMarkers, shownLive, mapViewRef.value) {
+        if (!state.pendingFit || state.isLoading) return@LaunchedEffect
+        val mv = mapViewRef.value ?: return@LaunchedEffect
+        fitToMarkers(mv, if (state.focus != null) shownMarkers else shownMarkers + shownLive)
+        viewModel.focusHandled()
+    }
+    // T316: auf die Detektion zentrieren (200 m Ausschnitt) und ihren Marker auswaehlen
+    val target = state.pendingTarget
+    LaunchedEffect(target, state.isLoading, mapViewRef.value) {
+        val t = target ?: return@LaunchedEffect
+        val lat = t.targetLat ?: return@LaunchedEffect
+        val lon = t.targetLon ?: return@LaunchedEffect
+        if (state.isLoading) return@LaunchedEffect
+        val mv = mapViewRef.value ?: return@LaunchedEffect
+        val zoom = LocateZoom.zoomForHeight(lat, mv.height, mv.maxZoomLevel)
+        mv.controller.setZoom(zoom)
+        mv.controller.setCenter(GeoPoint(lat, lon))
+        rawZoom.doubleValue = zoom
+        // Cluster fuer diesen Zoom abwarten, dann den Marker oeffnen
+        val cluster = withTimeoutOrNull(3_000L) {
+            snapshotFlow { clusters to clusterZoom }
+                .first { (cl, z) -> abs(z - zoom) < 0.01 && cl.any { c -> c.items.any { it.detectionId == t.targetDetectionId } } }
+                .first.first { c -> c.items.any { it.detectionId == t.targetDetectionId } }
+        }
+        if (cluster != null) viewModel.selectCluster(cluster)
+        viewModel.focusHandled()
     }
 
     // T115: MapView-Lifecycle (Tile-Threads pausieren, wenn Screen/Tab nicht aktiv)
@@ -426,8 +478,9 @@ fun MapScreen(viewModel: MapViewModel = koinViewModel()) {
         val inMoveMode = state.positionMoveTarget != null
 
         // Karte (ganzer Bildschirm)
-        val allMarkers = when (state.filterMode) {
-            FilterMode.LIVE_ONLY -> shownLive
+        val allMarkers = when {
+            state.focus != null -> shownMarkers
+            state.filterMode == FilterMode.LIVE_ONLY -> shownLive
             else -> shownMarkers + shownLive
         }
 
@@ -526,7 +579,7 @@ fun MapScreen(viewModel: MapViewModel = koinViewModel()) {
                 // T115: Overlays nur neu aufbauen, wenn sich die Eingaben wirklich geaendert haben
                 val overlayKey = listOf(
                     moveTarget, clusters, state.simultaneousLinks, state.linkAnchor?.detectionId,
-                    state.lockedSpecies, state.focusMode, sourceMode, visibleTracks, state.memoMarkers
+                    state.lockedSpecies, state.focusMode, sourceMode, visibleTracks, shownMemos
                 )
                 if (lastOverlayKey[0] == overlayKey) return@AndroidView
                 lastOverlayKey[0] = overlayKey
@@ -576,7 +629,7 @@ fun MapScreen(viewModel: MapViewModel = koinViewModel()) {
                     }
 
                     // T272: Session-Memos mit Position (Mikrofon-Marker)
-                    for (memo in state.memoMarkers) {
+                    for (memo in shownMemos) {
                         val mm = Marker(mapView)
                         mm.position = GeoPoint(memo.latitude, memo.longitude)
                         mm.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
@@ -924,6 +977,42 @@ fun MapScreen(viewModel: MapViewModel = koinViewModel()) {
                 )
             }
 
+            // T316: Zentrierknopf auf die angezeigten Beobachtungen (nur bei Session-Einschraenkung)
+            if (state.focus != null) {
+                FloatingActionButton(
+                    onClick = { viewModel.requestFit() },
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(end = 16.dp, bottom = 300.dp)
+                        .helpTopic(R.string.help_map_fit_observations, "8")
+                        .size(84.dp)
+                ) {
+                    Icon(Icons.Filled.CenterFocusStrong, contentDescription = stringResource(R.string.map_fit_observations), modifier = Modifier.size(36.dp))
+                }
+                // Hinweis-Chip: hebt die Einschraenkung auf
+                Surface(
+                    modifier = Modifier.align(Alignment.TopStart).padding(start = 12.dp, top = 96.dp),
+                    shape = MaterialTheme.shapes.large,
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    tonalElevation = 6.dp,
+                    shadowElevation = 6.dp
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            stringResource(R.string.map_only_session, state.focus?.label.orEmpty()),
+                            style = MaterialTheme.typography.labelLarge,
+                            modifier = Modifier.padding(start = 14.dp).widthIn(max = 240.dp)
+                        )
+                        IconButton(
+                            onClick = { viewModel.clearFocus() },
+                            modifier = Modifier.helpTopic(R.string.help_map_focus_chip, "8").size(48.dp)
+                        ) {
+                            Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.map_only_session_clear))
+                        }
+                    }
+                }
+            }
+
             // Home-FAB
             FloatingActionButton(
                 onClick = {
@@ -1257,11 +1346,12 @@ fun MapScreen(viewModel: MapViewModel = koinViewModel()) {
 
                         // Legende = Artfilter (T204b): alle Arten, Checkbox schaltet sie auf der Karte ein/aus
                         var speciesSort by remember { mutableStateOf(ch.etasystems.pirol.ml.SpeciesSortMode.fromName(prefs.mapSpeciesSort, ch.etasystems.pirol.ml.SpeciesSortMode.COUNT)) }
-                        val legendEntries = remember(state.markers, state.liveMarkers, state.filterMode, speciesSort) {
+                        val legendEntries = remember(state.markers, state.liveMarkers, state.filterMode, speciesSort, focusMarkers) {
                             // T315: Sortierung waehlbar (Standard Anzahl)
                             ch.etasystems.pirol.ml.SpeciesSort.sort(
                                 items = MapSpeciesFilter.speciesEntries(
-                                    if (state.filterMode == FilterMode.LIVE_ONLY) state.liveMarkers else state.markers + state.liveMarkers
+                                    focusMarkers
+                                        ?: if (state.filterMode == FilterMode.LIVE_ONLY) state.liveMarkers else state.markers + state.liveMarkers
                                 ),
                                 mode = speciesSort,
                                 language = nameResolver.language,

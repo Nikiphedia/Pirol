@@ -40,6 +40,7 @@ import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.PanTool
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockOpen
@@ -139,6 +140,7 @@ fun SpeciesCard(
     onJumpToChunk: (() -> Unit)? = null,
     onPlay: (() -> Unit)? = null,
     onShare: (() -> Unit)? = null,  // T116: Detektion teilen
+    onShowOnMap: (() -> Unit)? = null,  // T316: auf der Karte zeigen (ohne Position ausgegraut)
     isPlayEnabled: Boolean = true,
     isPlaying: Boolean = false,  // T164: Play-Knopf wird zum Stopp-Knopf
     playTimeLabel: String? = null,
@@ -301,6 +303,7 @@ fun SpeciesCard(
                     onSaveAsReference = onSaveAsReference,
                     onCompare = onCompare,
                     onShare = onShare,
+                    onShowOnMap = onShowOnMap,
                     onToggleLock = onToggleLock,
                     onToggleCandidates = { candidatesExpanded = !candidatesExpanded },
                     hasCustomData = hasCustomData,
@@ -613,8 +616,20 @@ fun SpeciesCard(
                             contentColor = neutralContent
                         )
                     }
+                    // T316: Auf Karte zeigen (inline nur bei breiter Karte; ohne Position ausgegraut)
+                    if (inline && onShowOnMap != null) {
+                        CardActionButton(
+                            onClick = onShowOnMap,
+                            icon = Icons.Filled.Map,
+                            help = R.string.help_show_on_map,
+                            description = AppStrings.get(R.string.ui_auf_karte_zeigen),
+                            containerColor = neutralContainer,
+                            contentColor = neutralContent,
+                            enabled = detection.latitude != null && detection.longitude != null
+                        )
+                    }
                     // Ueberlauf-Menue (nur schmale Karte, nur wenn es etwas zu zeigen gibt)
-                    if (!inline && (showReference || onCompare != null || onShare != null)) {
+                    if (!inline && (showReference || onCompare != null || onShare != null || onShowOnMap != null)) {
                         Box {
                             CardActionButton(
                                 onClick = { overflowOpen = true },
@@ -647,6 +662,15 @@ fun SpeciesCard(
                                         leadingIcon = { Icon(Icons.Filled.Share, null) },
                                         modifier = Modifier.helpTopic(R.string.help_card_share, "4"),
                                         onClick = { overflowOpen = false; onShare() }
+                                    )
+                                }
+                                if (onShowOnMap != null) {  // T316
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.ui_auf_karte_zeigen)) },
+                                        leadingIcon = { Icon(Icons.Filled.Map, null) },
+                                        enabled = detection.latitude != null && detection.longitude != null,
+                                        modifier = Modifier.helpTopic(R.string.help_show_on_map, "4"),
+                                        onClick = { overflowOpen = false; onShowOnMap() }
                                     )
                                 }
                             }
@@ -826,6 +850,7 @@ private fun CompactRow(
     onSaveAsReference: (() -> Unit)?,
     onCompare: (() -> Unit)?,
     onShare: (() -> Unit)?,
+    onShowOnMap: (() -> Unit)?,  // T316
     onToggleLock: (() -> Unit)?,
     onToggleCandidates: () -> Unit,
     hasCustomData: Boolean,
@@ -846,7 +871,8 @@ private fun CompactRow(
         showReference = showReference,
         hasCompare = onCompare != null,
         hasShare = onShare != null,
-        hasToggleLock = onToggleLock != null
+        hasToggleLock = onToggleLock != null,
+        hasShowOnMap = onShowOnMap != null
     )
     var menuOpen by remember { mutableStateOf(false) }
     val statusColor = when (status) {
@@ -969,6 +995,7 @@ private fun CompactRow(
                                 if (isReference) Icons.Filled.Bookmark else Icons.Filled.BookmarkAdd, onSaveAsReference)
                             CompactMenuEntry.COMPARE -> Triple(stringResource(R.string.ui_vergleichen), Icons.AutoMirrored.Filled.CompareArrows, onCompare)
                             CompactMenuEntry.SHARE -> Triple(stringResource(R.string.ui_teilen), Icons.Filled.Share, onShare)
+                            CompactMenuEntry.MAP -> Triple(stringResource(R.string.ui_auf_karte_zeigen), Icons.Filled.Map, onShowOnMap)
                             CompactMenuEntry.LOCK -> Triple(
                                 if (detection.lockSpecies) stringResource(R.string.ui_entsperren) else stringResource(R.string.ui_sperren),
                                 if (detection.lockSpecies) Icons.Filled.LockOpen else Icons.Filled.Lock, onToggleLock)
@@ -976,7 +1003,11 @@ private fun CompactRow(
                         DropdownMenuItem(
                             text = { Text(label) },
                             leadingIcon = { Icon(icon, null) },
-                            enabled = entry != CompactMenuEntry.PLAY_TOGGLE || isPlayEnabled,
+                            enabled = when (entry) {
+                                CompactMenuEntry.PLAY_TOGGLE -> isPlayEnabled
+                                CompactMenuEntry.MAP -> detection.latitude != null && detection.longitude != null  // T316
+                                else -> true
+                            },
                             modifier = Modifier.helpTopic(compactMenuHelp(entry), "4").heightIn(min = 48.dp),
                             onClick = { menuOpen = false; action?.invoke() }
                         )
@@ -1098,5 +1129,6 @@ private fun compactMenuHelp(entry: CompactMenuEntry): Int = when (entry) {
     CompactMenuEntry.REFERENCE -> R.string.help_card_reference
     CompactMenuEntry.COMPARE -> R.string.help_card_compare
     CompactMenuEntry.SHARE -> R.string.help_card_share
+    CompactMenuEntry.MAP -> R.string.help_show_on_map
     CompactMenuEntry.LOCK -> R.string.help_card_lock
 }

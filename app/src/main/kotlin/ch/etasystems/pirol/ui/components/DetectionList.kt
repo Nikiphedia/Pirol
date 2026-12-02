@@ -39,6 +39,9 @@ import ch.etasystems.pirol.ml.DetectionListState
 import ch.etasystems.pirol.ml.PhenologyRepository
 import java.io.File
 import ch.etasystems.pirol.R
+import ch.etasystems.pirol.ui.AppStrings
+import ch.etasystems.pirol.ui.map.MapFocusRequest
+import ch.etasystems.pirol.ui.map.MapFocusScope
 import androidx.compose.ui.res.stringResource
 
 /**
@@ -61,6 +64,8 @@ import androidx.compose.ui.res.stringResource
 @Composable
 fun DetectionList(
     detectionState: DetectionListState,
+    mapFocus: ch.etasystems.pirol.ui.map.MapFocus = org.koin.compose.koinInject(),  // T316
+    sessionManager: ch.etasystems.pirol.data.repository.SessionManager = org.koin.compose.koinInject(),  // T316
     isModelAvailable: Boolean = true,
     onConfirm: ((String) -> Unit)? = null,
     onMarkUncertain: ((String) -> Unit)? = null,
@@ -189,6 +194,14 @@ fun DetectionList(
                     val rarityScore = phenologyRepository?.rarity(speciesKey) ?: 0.0f
                     SpeciesCard(
                         detection = detection,
+                        // T316: laufende Session auf der Karte zeigen, auf diese Detektion zentriert
+                        onShowOnMap = {
+                            val sid = sessionManager.currentSessionDir?.name
+                            if (sid != null) mapFocus.show(MapFocusRequest(
+                                MapFocusScope(sid, null, AppStrings.get(R.string.map_session_live)),
+                                detection.id, detection.latitude, detection.longitude
+                            ))
+                        },
                         onConfirm = onConfirm?.let { callback -> { callback(detection.id) } },
                         onMarkUncertain = onMarkUncertain?.let { callback -> { callback(detection.id) } },
                         onReject = onReject?.let { callback -> { callback(detection.id) } },
