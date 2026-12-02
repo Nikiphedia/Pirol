@@ -94,7 +94,7 @@ object DetectionOccurrences {
             val start = m.startSec ?: (firstStart + (ts - detection.timestampMs) / 1000f)
             // T186: das als bestes Fenster gespeicherte Vorkommen traegt die Cluster-Konfidenz
             val conf = m.confidence
-                ?: if (bestIsLater && bestStart != null && kotlin.math.abs(bestStart - start) <= BEST_TOLERANCE_SEC) detection.confidence else null
+                ?: if (bestIsLater && kotlin.math.abs(bestStart - start) <= BEST_TOLERANCE_SEC) detection.confidence else null
             result.add(Occurrence(ts, start, start + window, isAnchor = false, confidence = conf))
         }
         return result

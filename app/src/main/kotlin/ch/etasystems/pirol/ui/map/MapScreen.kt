@@ -126,7 +126,6 @@ import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.core.view.GestureDetectorCompat
 import ch.etasystems.pirol.R
 import androidx.compose.ui.res.stringResource
 import ch.etasystems.pirol.ui.AppStrings
@@ -518,7 +517,7 @@ fun MapScreen(viewModel: MapViewModel = koinViewModel()) {
                     mapViewRef.value = mapView
 
                     // GestureDetector direkt auf dem MapView — empfängt Events vor Compose
-                    val gestureDetector = GestureDetectorCompat(
+                    val gestureDetector = GestureDetector(
                         ctx,
                         object : GestureDetector.SimpleOnGestureListener() {
                             override fun onLongPress(e: MotionEvent) {

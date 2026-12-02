@@ -5,7 +5,7 @@ import ch.etasystems.pirol.ui.help.helpTopic
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ViewAgenda
-import androidx.compose.material.icons.filled.ViewList
+import androidx.compose.material.icons.automirrored.filled.ViewList
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -26,7 +26,7 @@ fun CompactCardToggleButton(modifier: Modifier = Modifier) {
     val compact by prefs.compactCardSetting.flow.collectAsState()
     IconButton(onClick = { prefs.compactCardSetting.toggle() }, modifier = modifier.helpTopic(R.string.help_card_toggle_compact, "4").size(48.dp)) {
         Icon(
-            imageVector = if (compact) Icons.Filled.ViewList else Icons.Filled.ViewAgenda,
+            imageVector = if (compact) Icons.AutoMirrored.Filled.ViewList else Icons.Filled.ViewAgenda,
             contentDescription = stringResource(
                 if (compact) R.string.card_toggle_to_detailed else R.string.card_toggle_to_compact
             ),
