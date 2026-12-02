@@ -567,6 +567,21 @@ internal fun ModelSettingsSection(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            Spacer(modifier = Modifier.height(8.dp))
+            // T318: Schwelle fuer den maigruenen Rand sicherer Erkennungen
+            var highConf by remember { mutableFloatStateOf(appPreferences.highConfidenceThreshold) }
+            Column(modifier = Modifier.helpTopic(R.string.help_high_confidence, "4")) {
+                Text(stringResource(R.string.settings_high_confidence, (highConf * 100).roundToInt()))
+                Slider(
+                    value = highConf,
+                    onValueChange = {
+                        highConf = (it * 100).roundToInt() / 100f
+                        appPreferences.highConfidenceThreshold = highConf
+                    },
+                    valueRange = 0.50f..0.99f,
+                    steps = 48
+                )
+            }
             Spacer(modifier = Modifier.height(16.dp))
             HorizontalDivider()
             Spacer(modifier = Modifier.height(16.dp))

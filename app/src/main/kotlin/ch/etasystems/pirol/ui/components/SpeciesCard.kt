@@ -203,6 +203,10 @@ fun SpeciesCard(
         VerificationStatus.REPLACED -> BorderStroke(2.dp, MaterialTheme.colorScheme.error)
         VerificationStatus.UNVERIFIED -> null
     }
+    // T318: sichere Erkennung (unverifiziert, Konfidenz >= Schwelle) -> dicker maigruener Rand
+    val highThreshold = org.koin.compose.koinInject<ch.etasystems.pirol.data.AppPreferences>()
+        .highConfidenceThresholdFlow.collectAsState().value
+    val highConfidenceBorder = if (HighConfidence.isHighConfidence(detection, highThreshold)) BorderStroke(4.dp, Color(0xFF9ACD32)) else null
 
     // T220: Namensanzeige (wissenschaftlich/Landessprache) aus dem Resolver
     val nameResolver: ch.etasystems.pirol.ml.SpeciesNameResolver = org.koin.compose.koinInject()
@@ -230,7 +234,7 @@ fun SpeciesCard(
     val haptic = LocalHapticFeedback.current
 
     // T182: altes 5-s-Highlight (T33) entfernt, Rueckmeldung ueber das Blinken (T178)
-    val effectiveBorder = verificationBorder
+    val effectiveBorder = verificationBorder ?: highConfidenceBorder
 
     Card(
         modifier = modifier

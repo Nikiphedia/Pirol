@@ -1115,4 +1115,6 @@
     <string name="species_sort_systematic">Systematisch</string>
     <string name="species_sort_count">Detektionen</string>
     <string name="help_species_sort">Sortieren: Zeit (zuletzt erfasst zuerst), alphabetisch, systematisch (wie im Feldführer: Ordnung und Familie) oder nach Anzahl Detektionen. Gesperrte Arten bleiben in der Analyse immer oben.</string>
+    <string name="settings_high_confidence">Sichere Erkennung hervorheben ab: %1$d %%</string>
+    <string name="help_high_confidence">Arten ab dieser Konfidenz, die noch nicht geprüft sind, erhalten einen dicken maigrünen Rand. Das ist nur eine Anzeige und ändert weder Alarm noch Filter noch Export.</string>
 </resources>

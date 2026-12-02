@@ -190,6 +190,17 @@ class AppPreferences(context: Context) {
         get() = compactCardSetting.value
         set(value) = compactCardSetting.set(value)
 
+    // --- Sichere Erkennung (T318) ---
+    /** Konfidenz-Schwelle fuer den maigruenen Rand unverifizierter Karten (nur Anzeige). Reaktiv. */
+    private val _highConfidenceThreshold = kotlinx.coroutines.flow.MutableStateFlow(prefs.getFloat("pirol_high_confidence_threshold", 0.90f))
+    val highConfidenceThresholdFlow: kotlinx.coroutines.flow.StateFlow<Float> = _highConfidenceThreshold
+    var highConfidenceThreshold: Float
+        get() = _highConfidenceThreshold.value
+        set(value) {
+            _highConfidenceThreshold.value = value
+            prefs.edit().putFloat("pirol_high_confidence_threshold", value).apply()
+        }
+
     // --- GPS (T53) ---
     /** Maximale akzeptierte GPS-Ungenauigkeit in Metern. Fixes schlechter als dieser Wert werden verworfen. */
     var gpsMaxAccuracyMeters: Float
