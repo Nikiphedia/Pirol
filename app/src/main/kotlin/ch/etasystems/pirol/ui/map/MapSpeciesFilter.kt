@@ -31,14 +31,14 @@ object MapSpeciesFilter {
     }
 
     /** Eintrag der Artenliste im Filterdialog. */
-    data class SpeciesEntry(val key: String, val scientificName: String, val fallbackName: String, val count: Int)
+    data class SpeciesEntry(val key: String, val scientificName: String, val fallbackName: String, val count: Int, val lastMs: Long = 0L)
 
     /** Arten der gegebenen Marker mit Anzahl, absteigend nach Anzahl, dann nach Schluessel. */
     fun speciesEntries(markers: List<MapViewModel.MapMarker>): List<SpeciesEntry> =
         markers.groupBy { keyOf(it) }
             .map { (key, list) ->
                 val first = list.first()
-                SpeciesEntry(key, first.scientificName, first.species, list.size)
+                SpeciesEntry(key, first.scientificName, first.species, list.size, list.maxOf { it.timestampMs })
             }
             .sortedWith(compareByDescending<SpeciesEntry> { it.count }.thenBy { it.key })
 

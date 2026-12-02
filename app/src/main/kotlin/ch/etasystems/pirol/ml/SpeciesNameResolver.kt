@@ -140,10 +140,13 @@ class SpeciesNameResolver(private val context: Context) {
             val taxa = jsonObj.getJSONArray("taxa")
             val map = HashMap<String, Map<String, String>>(taxa.length() * 2)
             val groups = HashMap<String, String>(taxa.length() * 2)  // T232
+            val taxonomy = HashMap<String, SpeciesTaxonomy.Info>(taxa.length() * 2)  // T315 (Schluessel erst nach SpeciesKey.load)
             for (i in 0 until taxa.length()) {
                 val taxon = taxa.getJSONObject(i)
                 val sciName = taxon.getString("scientific_name")
                 groups[sciName] = taxon.optString("taxon_group")
+                taxonomy[sciName] = SpeciesTaxonomy.Info(
+                    taxon.optString("taxon_group"), taxon.optString("order"), taxon.optString("family"))
                 val commonNames = taxon.optJSONObject("common_names") ?: continue
                 val langMap = mutableMapOf<String, String>()
                 for (key in commonNames.keys()) {
@@ -159,6 +162,10 @@ class SpeciesNameResolver(private val context: Context) {
                 setBuiltinListNames(parseListNames(context.assets.open("regions/region_sets.json").bufferedReader().use { it.readText() }))
             }
             setMasterNames(map)
+            SpeciesTaxonomy.loadRanks(context)  // T315
+            val taxByKey = HashMap<String, SpeciesTaxonomy.Info>(taxonomy.size)
+            for ((n, info) in taxonomy) taxByKey.putIfAbsent(SpeciesKey.of(n), info)
+            SpeciesTaxonomy.setIndex(taxByKey)
             TaxonGroups.addMasterGroups(groups)  // T232: Artgruppen fuer Arten ohne Label-CSV-Eintrag
             Log.i(TAG, "T95_STATS load_ms=${SystemClock.elapsedRealtime() - startMs} species=${map.size} lang=$language")
         } catch (e: Exception) {

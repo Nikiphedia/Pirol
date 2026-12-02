@@ -1109,4 +1109,10 @@
     <string name="analysis_rescan_session_i_von_n">Session %1$d von %2$d</string>
     <string name="analysis_rescan_uebernommen">Scan als Original übernommen: %1$d Detektionen</string>
     <string name="analysis_variante_geloescht_verworfen">Die Variante wurde gelöscht, die Aktion wurde nicht gespeichert.</string>
+    <string name="species_sort">Sortieren</string>
+    <string name="species_sort_time">Zeit</string>
+    <string name="species_sort_alpha">Alphabetisch</string>
+    <string name="species_sort_systematic">Systematisch</string>
+    <string name="species_sort_count">Detektionen</string>
+    <string name="help_species_sort">Sortieren: Zeit (zuletzt erfasst zuerst), alphabetisch, systematisch (wie im Feldführer: Ordnung und Familie) oder nach Anzahl Detektionen. Gesperrte Arten bleiben in der Analyse immer oben.</string>
 </resources>

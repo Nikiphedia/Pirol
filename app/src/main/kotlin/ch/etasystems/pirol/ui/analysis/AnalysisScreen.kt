@@ -566,6 +566,12 @@ private fun SessionDetailContent(
     val detailResolver: ch.etasystems.pirol.ml.SpeciesNameResolver = org.koin.compose.koinInject()
     var detailSearchOpen by remember { mutableStateOf(false) }
     var detailSearch by remember { mutableStateOf("") }
+    // T315: Sortierung der Artenliste, gespeichert in den Einstellungen
+    val sortPrefs: ch.etasystems.pirol.data.AppPreferences = org.koin.compose.koinInject()
+    var sortMode by remember {
+        mutableStateOf(ch.etasystems.pirol.ml.SpeciesSortMode.fromName(
+            sortPrefs.analysisSpeciesSort, ch.etasystems.pirol.ml.SpeciesSortMode.TIME))
+    }
     // T264: Art-Memo angetippt -> zu dieser Artkarte scrollen (null = nichts offen)
     var scrollToDetectionId by remember { mutableStateOf<String?>(null) }
 
@@ -1122,6 +1128,12 @@ private fun SessionDetailContent(
                 },
                 style = MaterialTheme.typography.titleSmall
             )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                ch.etasystems.pirol.ui.components.SpeciesSortButton(
+                    mode = sortMode,
+                    onSelect = { sortMode = it; sortPrefs.analysisSpeciesSort = it.name },
+                    modifier = Modifier.helpTopic(R.string.help_species_sort, "6")
+                )
             TextButton(modifier = Modifier.helpTopic(R.string.help_analysis_add_species, "4"), onClick = {
                 manualPositionSec = state.playbackPositionSec ?: state.lastPlaybackPositionSec
                 showAddManualDialog = true
@@ -1133,6 +1145,7 @@ private fun SessionDetailContent(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(stringResource(R.string.analysis_art))
+            }
             }
         }
 
@@ -1155,12 +1168,19 @@ private fun SessionDetailContent(
             }
 
             // T73: Lock-First sortieren, dann nach lastSeenAtMs desc (AC6)
-            val sortedDetections = remember(state.detections, detailSearch) {
-                state.detections.filter {
-                    SpeciesSearch.matches(detailSearch, detailResolver.displayName(it.scientificName), it.scientificName)
-                }.sortedWith(
-                    compareByDescending<ch.etasystems.pirol.ml.DetectionResult> { it.lockSpecies }
-                        .thenByDescending { it.lastSeenAtMs }
+            // T315: Modus waehlbar (Zeit = wie bisher), gesperrte Arten immer oben
+            val sortedDetections = remember(state.detections, detailSearch, sortMode) {
+                ch.etasystems.pirol.ml.SpeciesSort.sort(
+                    items = state.detections.filter {
+                        SpeciesSearch.matches(detailSearch, detailResolver.displayName(it.scientificName), it.scientificName)
+                    },
+                    mode = sortMode,
+                    language = detailResolver.language,
+                    name = { detailResolver.displayName(it.scientificName) },
+                    scientific = { it.scientificName },
+                    count = { it.detectionCount },
+                    time = { it.lastSeenAtMs },
+                    locked = { it.lockSpecies }
                 )
             }
 
