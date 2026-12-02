@@ -133,7 +133,7 @@ In the **Live tab** there is no longer a snackbar when verifying. After "Confirm
 
 **Share detection:** excerpt (3 s before, 5 s after, maximum length adjustable) as WAV, M4A (AAC), FLAC (if the device supports it) or sonogram PNG with labelling.
 
-**Highlight safe detections:** Species cards not yet verified with a confidence at or above a threshold get a thick spring-green border. The threshold (50 to 99 %, default 90 %) is in Settings under Models, directly below "alternatives from". After verifying, the status border applies again. Manual entries are never highlighted. The highlight is display only and has no effect on alarm or export.
+**Highlight confident detections:** Species cards not yet verified with a confidence at or above a threshold get a thick spring-green border. The threshold (50 to 99 %, default 90 %) is in Settings under Models, directly below "alternatives from". After verifying, the status border applies again. Manual entries are never highlighted. The highlight is display only and has no effect on alarm or export.
 
 ---
 
@@ -415,7 +415,7 @@ The switch **Expert settings** (under "Start setup") hides everything rare in th
 
 **Diagnostics:** The benchmark measures the computing time of the active model with 1/2/4 threads (1-3 minutes, not during a recording). With "Choose ONNX file and measure" any model can also be tested before import.
 
-The threshold for safe detection (50 to 99 %, default 90 %) is under Model & Detection, directly below "alternatives from" (chapter 4).
+The threshold for confident detections (50 to 99 %, default 90 %) is under Model & Detection, directly below "alternatives from" (chapter 4).
 
 ---
 
@@ -434,7 +434,7 @@ The complete list is in `CHANGELOG.md` in the project.
 
 ### Version 0.1.5 (in progress)
 - Species sorting in Analysis and Map (chapters 6, 8)
-- Safe detection: species cards with high confidence get a spring-green border (chapters 4, 17)
+- Confident detections: species cards with high confidence get a spring-green border (chapters 4, 17)
 - Show on map: from the species card and from Analysis, map limited to the session (chapters 6, 8)
 
 ### Version 0.1.4
