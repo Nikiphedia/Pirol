@@ -30,7 +30,9 @@ import ch.etasystems.pirol.ml.VerificationEvent
 import ch.etasystems.pirol.ml.VerificationStatus
 import ch.etasystems.pirol.ui.components.SpectrogramState
 import ch.etasystems.pirol.data.importer.SessionImporter
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
@@ -574,11 +576,11 @@ class AnalysisViewModel(
                 )
             )
         }
-        // T303: Export in der Undo-Frist laesst das Memo schon weg
-        ch.etasystems.pirol.data.repository.PendingMemoDeletes.add(session.sessionDir.name, item.file)
-        pendingMemoDeletes[item.file] = viewModelScope.launch {
+        // T319: Export/Upload beendet die Frist sofort (Undo-Angebot schliesst, Dateien werden vorher konsistent)
+        val skipWait = CompletableDeferred<Unit>()
+        val job = viewModelScope.launch {
             val ok = try {
-                delay(MEMO_DELETE_GRACE_MS)
+                withTimeoutOrNull(MEMO_DELETE_GRACE_MS) { skipWait.await() }
                 startedMemoDeletes.add(item.file)  // T308: ab hier kein Undo mehr
                 // T308 (N4): Loeschen samt Raven-Neuschreiben nie halb abbrechen (ViewModel weg)
                 withContext(NonCancellable) { sessionManager.deleteSessionMemo(session.sessionDir, item.file) }
@@ -593,6 +595,18 @@ class AnalysisViewModel(
                 }
                 reportError(AppStrings.get(R.string.analysis_memo_loeschen_fehler))
             }
+        }
+        pendingMemoDeletes[item.file] = job
+        // T303: Export in der Undo-Frist laesst das Memo schon weg; T319: besser noch, es wird vorher wirklich geloescht
+        ch.etasystems.pirol.data.repository.PendingMemoDeletes.add(session.sessionDir.name, item.file) {
+            withContext(Dispatchers.Main) {
+                if (item.file in pendingMemoDeletes) {
+                    startedMemoDeletes.add(item.file)  // kein Undo mehr
+                    _uiState.update { st -> st.copy(undoDismissTick = st.undoDismissTick + 1) }
+                    skipWait.complete(Unit)
+                }
+            }
+            job.join()
         }
     }
 
@@ -1408,6 +1422,7 @@ class AnalysisViewModel(
         reportError(AppStrings.get(R.string.analysis_saveas_laeuft))
         saveAsJob = viewModelScope.launch(Dispatchers.IO) {
             val failure: Throwable? = try {
+                ch.etasystems.pirol.data.repository.PendingMemoDeletes.flush(session.sessionDir.name)  // T319: Memo-Loeschung vor dem Lesen abschliessen
                 val detections = try { sessionManager.detectionsForExport(session.sessionDir) } catch (e: Exception) { null }
                 val entries = maskedEntries(session.sessionDir, saveAs.entriesOf(session.sessionDir, sessionManager.docFor(session.sessionDir)), choice)
                 saveAs.saveZip(entries, detections, target, session.metadata.sessionId)
@@ -1457,6 +1472,7 @@ class AnalysisViewModel(
         saveAsJob = viewModelScope.launch(Dispatchers.IO) {
             var failure: Throwable? = null
             val name = try {
+                ch.etasystems.pirol.data.repository.PendingMemoDeletes.flush(session.sessionDir.name)  // T319: Memo-Loeschung vor dem Lesen abschliessen
                 val detections = try { sessionManager.detectionsForExport(session.sessionDir) } catch (e: Exception) { null }
                 val entries = maskedEntries(session.sessionDir, saveAs.entriesOf(session.sessionDir, sessionManager.docFor(session.sessionDir)), choice)
                 saveAs.saveFolder(root, base, entries, detections)
@@ -1536,7 +1552,20 @@ class AnalysisViewModel(
                     reportError(AppStrings.get(R.string.analysis_angaben_aufnahme_laeuft)); return@launch
                 }
                 SessionManager.InfoEditResult.Busy -> {
-                    reportError(AppStrings.get(R.string.analysis_angaben_upload_laeuft)); return@launch
+                    // T319: Upload (auch nach Neustart eingereiht) laesst sich hier abbrechen
+                    _uiState.update { st ->
+                        st.copy(undoOffer = UndoOffer(
+                            message = AppStrings.get(R.string.analysis_angaben_upload_laeuft),
+                            actionLabel = AppStrings.get(R.string.analysis_angaben_upload_abbrechen),
+                            onUndo = {
+                                viewModelScope.launch(Dispatchers.IO) {
+                                    uploadManager.cancel(dir.name)
+                                    reportError(AppStrings.get(R.string.analysis_angaben_upload_abgebrochen))
+                                }
+                            }
+                        ))
+                    }
+                    return@launch
                 }
                 else -> {
                     reportError(AppStrings.get(R.string.analysis_angaben_fehler)); return@launch
