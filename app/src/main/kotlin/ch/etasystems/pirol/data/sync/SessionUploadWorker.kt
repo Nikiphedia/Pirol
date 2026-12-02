@@ -63,6 +63,7 @@ class SessionUploadWorker(
     override suspend fun doWork(): Result {
         val sessionPath = inputData.getString(KEY_SESSION_DIR) ?: return Result.failure()
         val sessionDir = File(sessionPath)
+        ch.etasystems.pirol.data.repository.PendingMemoDeletes.flush(sessionDir.name)  // T319: offene Memo-Loeschung vor dem Lesen abschliessen
         if (!sessionDir.exists() || !sessionDir.isDirectory) return Result.failure()
 
         // Session-Metadaten lesen

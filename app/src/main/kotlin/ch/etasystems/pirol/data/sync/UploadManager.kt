@@ -66,4 +66,25 @@ class UploadManager(private val context: Context) {
             .enqueueUniqueWork("upload_$sessionId", ExistingWorkPolicy.REPLACE, workRequest)
         Log.i(TAG, "Upload eingereiht: $sessionId (wifiOnly=$wifiOnly)")
     }
+
+    /**
+     * T319: Eingereihten oder laufenden Upload einer Session abbrechen (Name wie in [enqueue]) und den Status
+     * im Speicher zuruecksetzen, damit z.B. das Datum der Session wieder geaendert werden kann.
+     */
+    fun cancel(sessionName: String) {
+        WorkManager.getInstance(context).cancelUniqueWork("upload_$sessionName")
+        UploadStatusHolder.set(statusAfterCancel(UploadStatusHolder.status.value, sessionName))
+        Log.i(TAG, "Upload abgebrochen: $sessionName")
+    }
+}
+
+/** T319: Status nach dem Abbruch: betrifft er diese Session, wird er [UploadStatus.Idle], sonst bleibt er. */
+internal fun statusAfterCancel(current: UploadStatus, sessionName: String): UploadStatus {
+    val id = when (current) {
+        is UploadStatus.InProgress -> current.sessionId
+        is UploadStatus.AwaitingDecision -> current.sessionId
+        is UploadStatus.Failed -> current.sessionId
+        else -> return current
+    }
+    return if (id == sessionName) UploadStatus.Idle else current
 }

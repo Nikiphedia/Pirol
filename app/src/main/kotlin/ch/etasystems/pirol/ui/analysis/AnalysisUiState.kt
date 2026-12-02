@@ -112,6 +112,8 @@ data class AnalysisUiState(
     val saveErrorMessage: String? = null,
     // T237: Hinweis mit Undo-Aktion (z.B. nach "Alternative waehlen"); wird von der UI angezeigt und verbraucht
     val undoOffer: UndoOffer? = null,
+    /** T319: Zaehler; jede Aenderung schliesst eine offene Undo-Snackbar (Memo-Loeschung wurde vorgezogen) */
+    val undoDismissTick: Int = 0,
 
     // T221: Rescan-Varianten der geoeffneten Session; activeVariant = angezeigte Variante (null = Original)
     val variants: List<ch.etasystems.pirol.rescan.RescanInfo> = emptyList(),

@@ -98,15 +98,33 @@ object SessionExportRules {
  */
 object PendingMemoDeletes {
     private val pending = ConcurrentHashMap.newKeySet<String>()
+    /** T319: Schluessel -> sofortiges Ausfuehren der Loeschung (kehrt erst nach deren Ende zurueck) */
+    private val expediters = ConcurrentHashMap<String, suspend () -> Unit>()
 
     private fun key(sessionName: String, file: String) = "$sessionName|$file"
 
-    fun add(sessionName: String, file: String) { pending += key(sessionName, file) }
-    fun remove(sessionName: String, file: String) { pending -= key(sessionName, file) }
+    /** [expedite] fuehrt die Loeschung sofort aus und wartet bis sie fertig ist (idempotent). */
+    fun add(sessionName: String, file: String, expedite: (suspend () -> Unit)? = null) {
+        pending += key(sessionName, file)
+        if (expedite != null) expediters[key(sessionName, file)] = expedite
+    }
+    fun remove(sessionName: String, file: String) {
+        pending -= key(sessionName, file)
+        expediters -= key(sessionName, file)
+    }
 
     /** Vorgemerkte Memo-Pfade der Session [sessionName] */
     fun of(sessionName: String): Set<String> {
         val prefix = "$sessionName|"
         return pending.filter { it.startsWith(prefix) }.map { it.removePrefix(prefix) }.toSet()
+    }
+
+    /**
+     * T319: Vorgemerkte Loeschungen der Session sofort ausfuehren (Undo-Frist endet). Vor jedem Export/Upload
+     * aufrufen, damit memos.jsonl, WAV und Raven-Tabelle uebereinstimmen, bevor die Dateien gelesen werden.
+     */
+    suspend fun flush(sessionName: String) {
+        val prefix = "$sessionName|"
+        for (run in expediters.filterKeys { it.startsWith(prefix) }.values.toList()) run()
     }
 }

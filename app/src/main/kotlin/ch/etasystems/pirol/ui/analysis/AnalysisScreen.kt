@@ -455,6 +455,10 @@ private fun SessionDetailView(
             snackbarHostState.showSnackbar(msg)
         }
     }
+    // T319: Export hat die Undo-Frist beendet -> Snackbar schliessen
+    LaunchedEffect(state.undoDismissTick) {
+        if (state.undoDismissTick > 0) snackbarHostState.currentSnackbarData?.dismiss()
+    }
     // T237: Hinweis mit Undo (Long = ca. 10 s, Feedback-Regel >= 5 s)
     val undoScope = androidx.compose.runtime.rememberCoroutineScope()
     LaunchedEffect(state.undoOffer) {
