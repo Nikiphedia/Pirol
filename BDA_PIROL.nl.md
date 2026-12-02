@@ -133,6 +133,8 @@ In het **tabblad Live** verschijnt bij het verifiëren geen snackbar meer. Na "B
 
 **Detectie delen:** fragment (3 s ervoor, 5 s erna, maximale lengte instelbaar) als WAV, M4A (AAC), FLAC (indien het toestel dat kan) of sonogram-PNG met opschrift.
 
+**Veilige detectie markeren:** nog niet geverifieerde soortkaarten met een confidentie vanaf een drempelwaarde krijgen een dikke lentegroene rand. De drempel (50 tot 99 %, standaard 90 %) staat in de instellingen onder Modellen, direct onder "alternatieven vanaf". Na het verifiëren geldt weer de statusrand. Handmatige invoer wordt nooit gemarkeerd. Het is alleen een weergave; het alarm en de export worden er niet door beïnvloed.
+
 ---
 
 ## 5. Sessies
@@ -195,6 +197,10 @@ Instellingen > Opname > Opslaglocatie: "Andere map kiezen" (SAF: intern geheugen
 - **Verplaatsen:** De doelmap is vrij te kiezen (mapkeuze, ook SD-kaart of USB-geheugen). Elke sessie wordt met alle bestanden gekopieerd (opnamesegmenten, memo's), de bestandsgroottes worden gecontroleerd, daarna wordt het origineel verwijderd. Bij een fout of afbreken blijft het origineel behouden en wordt de gedeeltelijke kopie verwijderd. Bestaat op het doel al een sessie met dezelfde naam, dan wordt `-2`, `-3` enz. toegevoegd. De voortgang is zichtbaar en kan worden afgebroken. Een doelmap binnen `Downloads/PIROL` (of de opname zelf) wordt geweigerd; dan wordt er niets verplaatst.
 - **Verwijderen:** Na een vraag ("N opnames verwijderen?"); dit kan niet ongedaan worden gemaakt. Het afzonderlijk verwijderen van opnames via het prullenbakpictogram blijft zoals voorheen.
 
+- **Sorteren:** De sorteerknop staat boven de soortenlijst, naast "+ Soort". Keuzes: Tijd (laatst waargenomen eerst; standaard in de Analyse), Alfabetisch (soortnaam in de app-taal), Systematisch (volgorde zoals in de veldgids: orde en familie volgens de IOC-wereldvogellijst, verwante soorten zoals de mezen bij elkaar; eerst vogels, dan andere diergroepen) en Detecties (meeste eerst). Vergrendelde soorten blijven bovenaan. De keuze wordt per weergave opgeslagen.
+- **Op kaart tonen:** Het menu van een soortkaart (Live en Analyse; in de compacte weergave in het "+"-menu) bevat "Op kaart tonen". Dit schakelt naar de kaart, toont de sessie en centreert op deze waarneming. Zonder positie is het grijs.
+- **Kaart vanuit de kop:** De knop "Op kaart" in de kop van de Analyse toont op de kaart alleen de meldingen van de geopende sessie, met spoor en memo's. Bij een actieve zoekopdracht alleen de gevonden soorten. De melding "Alleen sessie ..." met ✕ heft de beperking op (hoofdstuk 8).
+
 ---
 
 ## 7. Export
@@ -236,6 +242,11 @@ Georeferentieerde detecties op een kaart. Het **kaartmenu** opent zich door van 
 - **Route:** Een tijdens de opname vastgelegde route verschijnt als lijn (bij modus "Alleen bij detectie" gestippeld, alleen op detectiepunten). Zie hoofdstuk 14.
 - **Locatieknop:** Centreert de kaart op je eigen positie en zoomt zo in dat de zichtbare kaarthoogte ca. 200 m is.
 - **Zoomknoppen:** De +/- knoppen zijn 50 % groter en liggen boven de locatieknop.
+
+- **Alleen-sessieweergave:** De kaart die vanuit de Analyse is geopend ("Op kaart" in de kop) toont alleen de meldingen van de geopende sessie, met spoor en memo's; bij een actieve zoekopdracht alleen de gevonden soorten. De melding bovenaan "Alleen sessie ..." met ✕ heft de beperking op.
+- **Centreren:** In deze weergave centreert een eigen knop op alle getoonde waarnemingen; bij openen vanuit de Analyse gebeurt dit één keer automatisch. De locatieknop blijft zoals beschreven.
+- **Op kaart tonen:** Vanuit het menu van een soortkaart (Live of Analyse) schakelt de kaart naar de sessie en centreert op deze waarneming (hoofdstuk 6).
+- **Sorteren:** De sorteerknop in de soortselectie (naast Alle/Geen) ordent de soorten op tijd, alfabetisch, systematisch (IOC-volgorde, vogels eerst) of op detecties (standaard). De keuze wordt opgeslagen.
 
 ---
 
@@ -404,6 +415,8 @@ De schakelaar **Expertinstellingen** (onder "Installatie starten") verbergt in d
 
 **Diagnose:** De benchmark meet de rekentijd van het actieve model met 1/2/4 threads (1-3 minuten, niet tijdens een opname). Met "ONNX-bestand kiezen en meten" kun je ook een willekeurig model vóór de import testen.
 
+De drempel voor veilige detectie (50 tot 99 %, standaard 90 %) staat onder Model & detectie, direct onder "alternatieven vanaf" (hoofdstuk 4).
+
 ---
 
 ## 18. Technische aanwijzingen
@@ -418,6 +431,11 @@ De schakelaar **Expertinstellingen** (onder "Installatie starten") verbergt in d
 ## 19. Wijzigingen
 
 De volledige lijst staat in `CHANGELOG.md` in het project.
+
+### Versie 0.1.5 (in uitvoering)
+- Sorteren van soorten in Analyse en Kaart (hoofdstukken 6, 8)
+- Veilige detectie: soortkaarten met hoge confidentie krijgen een lentegroene rand (hoofdstukken 4, 17)
+- Op kaart tonen: vanuit de soortkaart en de Analyse, kaart beperkt tot de sessie (hoofdstukken 6, 8)
 
 ### Versie 0.1.4
 - De knop compact/uitgebreid voor de soortkaarten op het tabblad Live blijft tijdens de opname zichtbaar

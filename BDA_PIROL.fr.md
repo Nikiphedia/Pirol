@@ -133,6 +133,8 @@ Dans l'**onglet Live**, la vérification n'affiche plus de barre. Après « Conf
 
 **Partager une détection :** extrait (3 s avant, 5 s après, longueur maximale réglable) en WAV, M4A (AAC), FLAC (si l'appareil le permet) ou image PNG du sonogramme avec légende.
 
+**Détection sûre mise en évidence :** les fiches d'espèces non encore vérifiées dont la confiance atteint un seuil reçoivent une bordure vert printemps épaisse. Le seuil (50 à 99 %, par défaut 90 %) se trouve dans les réglages, sous Modèles, juste sous « alternatives à partir de ». Après la vérification, la bordure d'état s'applique de nouveau. Les saisies manuelles ne sont jamais mises en évidence. Il s'agit d'un simple affichage, sans effet sur l'alarme ni sur l'export.
+
 ---
 
 ## 5. Sessions
@@ -195,6 +197,10 @@ Réglages > Enregistrement > Emplacement de stockage : « Choisir un autre dossi
 - **Déplacer :** le dossier de destination se choisit librement (sélection de dossier, y compris carte SD ou stockage USB). Chaque session est copiée avec tous ses fichiers (segments d'enregistrement, mémos) ; les tailles de fichiers sont vérifiées, puis l'original est supprimé. En cas d'erreur ou d'annulation, l'original est conservé et la copie partielle supprimée. Si une session du même nom existe déjà à la destination, `-2`, `-3` etc. sont ajoutés. La progression est visible et peut être annulée. Une destination à l'intérieur de `Downloads/PIROL` (ou l'enregistrement lui-même) est refusée ; dans ce cas, rien n'est déplacé.
 - **Supprimer :** après demande de confirmation (« Supprimer N enregistrements ? ») ; l'opération est irréversible. La suppression d'enregistrements individuels via l'icône de corbeille reste inchangée.
 
+- **Tri :** Le bouton de tri se trouve au-dessus de la liste d'espèces, à côté de « + Espèce ». Modes : Heure (dernière observation en premier ; par défaut dans l'Analyse), Alphabétique (nom de l'espèce dans la langue de l'app), Systématique (ordre du guide d'identification : ordre et famille selon la liste mondiale des oiseaux du CIO, espèces apparentées comme les mésanges regroupées ; oiseaux d'abord, puis autres groupes animaux) et Détections (le plus de détections en premier). Les espèces verrouillées restent en haut. Le choix est mémorisé pour chaque vue.
+- **Afficher sur la carte :** Le menu d'une fiche d'espèce (Live et Analyse ; dans la vue compacte, dans le menu « + ») contient « Afficher sur la carte ». Il passe à la carte, affiche la session et centre sur cette observation. Grisé sans position.
+- **Sur la carte (en-tête) :** Le bouton « Sur la carte » de l'en-tête de l'Analyse n'affiche que les observations de la session ouverte, avec son tracé et ses mémos. Pendant une recherche active, seules les espèces trouvées. La mention « Session seule ... » avec ✕ annule la restriction (chapitre 8).
+
 ---
 
 ## 7. Export
@@ -236,6 +242,11 @@ Détections géoréférencées sur une carte. Le **menu de la carte** s'ouvre pa
 - **Parcours :** un parcours enregistré pendant l'enregistrement apparaît comme ligne (en mode « Seulement lors d'une détection », en pointillés, uniquement aux points de détection). Voir chapitre 14.
 - **Bouton de position :** centre la carte sur votre position et zoome jusqu'à une hauteur visible d'environ 200 m.
 - **Boutons de zoom :** les boutons +/- sont 50 % plus grands et se trouvent au-dessus du bouton de position.
+
+- **Vue session seule :** La carte ouverte depuis l'Analyse (« Sur la carte » dans l'en-tête) n'affiche que les observations de la session ouverte, avec son tracé et ses mémos ; pendant une recherche active, seules les espèces trouvées. La mention « Session seule ... » en haut, avec ✕, annule la restriction.
+- **Centrer :** Dans cette vue, un bouton dédié centre sur toutes les observations affichées ; à l'ouverture depuis l'Analyse, cela se fait une fois automatiquement. Le bouton de position reste tel que décrit.
+- **Afficher sur la carte :** Depuis le menu d'une fiche d'espèce (Live ou Analyse), la carte passe à la session et centre sur cette observation (chapitre 6).
+- **Tri :** Le bouton de tri dans la sélection d'espèces (à côté de Tout/Aucune) classe les espèces par heure, alphabétiquement, systématiquement (ordre CIO, oiseaux d'abord) ou par détections (par défaut). Le choix est mémorisé.
 
 ---
 
@@ -403,6 +414,8 @@ L'interrupteur **Réglages experts** (sous « Lancer la configuration ») masque
 
 **Diagnostic :** le benchmark mesure le temps de calcul du modèle actif avec 1/2/4 threads (1 à 3 minutes, pas pendant un enregistrement). Avec « Choisir le fichier ONNX et mesurer », un modèle quelconque peut aussi être testé avant l'import.
 
+Le seuil de détection sûre (50 à 99 %, par défaut 90 %) se trouve sous Modèle et détection, juste sous « alternatives à partir de » (chapitre 4).
+
 ---
 
 ## 18. Remarques techniques
@@ -417,6 +430,11 @@ L'interrupteur **Réglages experts** (sous « Lancer la configuration ») masque
 ## 19. Modifications
 
 La liste complète figure dans `CHANGELOG.md` du projet.
+
+### Version 0.1.5 (en cours)
+- Tri des espèces dans l'Analyse et sur la carte (chapitres 6, 8)
+- Détection sûre : fiches à confiance élevée avec bordure vert printemps (chapitres 4, 17)
+- Afficher sur la carte : depuis la fiche d'espèce et l'Analyse, carte limitée à la session (chapitres 6, 8)
 
 ### Version 0.1.4
 - Le bouton compact/détaillé des cartes d'espèces dans l'onglet Live reste visible pendant l'enregistrement

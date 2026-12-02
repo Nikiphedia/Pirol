@@ -133,6 +133,8 @@ In the **Live tab** there is no longer a snackbar when verifying. After "Confirm
 
 **Share detection:** excerpt (3 s before, 5 s after, maximum length adjustable) as WAV, M4A (AAC), FLAC (if the device supports it) or sonogram PNG with labelling.
 
+**Highlight confident detections:** Species cards not yet verified with a confidence at or above a threshold get a thick spring-green border. The threshold (50 to 99 %, default 90 %) is in Settings under Models, directly below "alternatives from". After verifying, the status border applies again. Manual entries are never highlighted. The highlight is display only and has no effect on alarm or export.
+
 ---
 
 ## 5. Sessions
@@ -195,6 +197,10 @@ Settings > Recording > Storage location: "Choose another folder" (SAF: internal 
 - **Move:** the target folder can be chosen freely (folder selection, also SD card or USB storage). Each session is copied with all its files (recording segments, memos), the file sizes are checked, afterwards the original is deleted. In case of an error or cancellation the original remains and the partial copy is removed. If a session with the same name already exists at the target, `-2`, `-3` etc. is appended. Progress is visible and can be cancelled. A target folder inside `Downloads/PIROL` (or the recording itself) is refused; in that case nothing is moved.
 - **Delete:** after a query ("Delete N recordings?"); this cannot be undone. Deleting individual recordings via the bin icon remains as before.
 
+- **Sorting:** The sort button sits above the species list, next to "+ Species". Choices: Time (most recently recorded first; default in Analysis), Alphabetical (species name in the app language), Systematic (order as in a field guide: order and family per the IOC World Bird List, related species such as tits together; birds first, then other animal groups), and Detections (most first). Locked species stay at the top. The choice is saved per view.
+- **Show on map:** The menu of a species card (Live and Analysis; in the compact view in the "+" menu) contains "Show on map". It switches to the map, shows the session and centres on this observation. Greyed out without a position.
+- **On map (header):** The "On map" button in the Analysis header shows on the map only the detections of the open session, with its track and memos. During an active search, only the species found. The note "Only session ..." with ✕ lifts the restriction (chapter 8).
+
 ---
 
 ## 7. Export
@@ -236,6 +242,11 @@ Georeferenced detections on a map. The **map menu** opens by swiping from the le
 - **Route:** A route recorded during the recording appears as a line (in mode "Only on detection" dashed, only at detection points). See chapter 14.
 - **Location button:** centres the map on your own position and zooms so that the visible map height is about 200 m.
 - **Zoom buttons:** The +/- buttons are 50 % larger and sit above the location button.
+
+- **Session-only view:** The map opened from Analysis ("On map" in the header) shows only the detections of the open session, with its track and memos; during an active search, only the species found. The note at the top, "Only session ...", with ✕ lifts the restriction.
+- **Centre:** In this view a separate button centres on all displayed observations; when opened from Analysis this happens once automatically. The location button remains as described.
+- **Show on map:** From the menu of a species card (Live or Analysis) the map switches to the session and centres on this observation (chapter 6).
+- **Sorting:** The sort button in the species selection (next to All/None) orders species by time, alphabetically, systematically (IOC order, birds first) or by detections (default). The choice is saved.
 
 ---
 
@@ -404,6 +415,8 @@ The switch **Expert settings** (under "Start setup") hides everything rare in th
 
 **Diagnostics:** The benchmark measures the computing time of the active model with 1/2/4 threads (1-3 minutes, not during a recording). With "Choose ONNX file and measure" any model can also be tested before import.
 
+The threshold for confident detections (50 to 99 %, default 90 %) is under Model & Detection, directly below "alternatives from" (chapter 4).
+
 ---
 
 ## 18. Technical notes
@@ -418,6 +431,11 @@ The switch **Expert settings** (under "Start setup") hides everything rare in th
 ## 19. Changes
 
 The complete list is in `CHANGELOG.md` in the project.
+
+### Version 0.1.5 (in progress)
+- Species sorting in Analysis and Map (chapters 6, 8)
+- Confident detections: species cards with high confidence get a spring-green border (chapters 4, 17)
+- Show on map: from the species card and from Analysis, map limited to the session (chapters 6, 8)
 
 ### Version 0.1.4
 - The compact/detailed toggle of the species cards in the Live tab stays visible during recording
