@@ -1256,9 +1256,19 @@ fun MapScreen(viewModel: MapViewModel = koinViewModel()) {
                         ) { Text(stringResource(R.string.map_offline_karten_mb_loeschen, cacheBytes / 1_000_000)) }
 
                         // Legende = Artfilter (T204b): alle Arten, Checkbox schaltet sie auf der Karte ein/aus
-                        val legendEntries = remember(state.markers, state.liveMarkers, state.filterMode) {
-                            MapSpeciesFilter.speciesEntries(
-                                if (state.filterMode == FilterMode.LIVE_ONLY) state.liveMarkers else state.markers + state.liveMarkers
+                        var speciesSort by remember { mutableStateOf(ch.etasystems.pirol.ml.SpeciesSortMode.fromName(prefs.mapSpeciesSort, ch.etasystems.pirol.ml.SpeciesSortMode.COUNT)) }
+                        val legendEntries = remember(state.markers, state.liveMarkers, state.filterMode, speciesSort) {
+                            // T315: Sortierung waehlbar (Standard Anzahl)
+                            ch.etasystems.pirol.ml.SpeciesSort.sort(
+                                items = MapSpeciesFilter.speciesEntries(
+                                    if (state.filterMode == FilterMode.LIVE_ONLY) state.liveMarkers else state.markers + state.liveMarkers
+                                ),
+                                mode = speciesSort,
+                                language = nameResolver.language,
+                                name = { e -> if (e.scientificName.isBlank()) e.fallbackName.replace('_', ' ') else nameResolver.displayName(e.scientificName) },
+                                scientific = { e -> e.scientificName.ifBlank { e.key } },
+                                count = { it.count },
+                                time = { it.lastMs }
                             )
                         }
                         if (legendEntries.isNotEmpty()) {
@@ -1288,6 +1298,11 @@ fun MapScreen(viewModel: MapViewModel = koinViewModel()) {
                                     onClick = { viewModel.setSpeciesVisible(legendEntries.map { it.key }, false) },
                                     modifier = Modifier.heightIn(min = 48.dp)
                                 ) { Text(stringResource(R.string.map_keine)) }
+                                ch.etasystems.pirol.ui.components.SpeciesSortButton(
+                                    mode = speciesSort,
+                                    onSelect = { speciesSort = it; prefs.mapSpeciesSort = it.name },
+                                    modifier = Modifier.helpTopic(R.string.help_species_sort, "8")
+                                )
                             }
                             // Das Panel scrollt bereits, daher einfache Zeilen statt LazyColumn
                             for (e in legendEntries) {

@@ -554,6 +554,16 @@ class AppPreferences(context: Context) {
     }
 
     /** T108: gewaehlte Kartenquelle (MapSourceMode.name), Default AUTO */
+    /** T315: Sortierung der Artenliste in der Analyse (SpeciesSortMode.name) */
+    var analysisSpeciesSort: String
+        get() = prefs.getString("pirol_analysis_species_sort", "TIME") ?: "TIME"
+        set(value) = prefs.edit().putString("pirol_analysis_species_sort", value).apply()
+
+    /** T315: Sortierung der Artenauswahl in der Karte */
+    var mapSpeciesSort: String
+        get() = prefs.getString("pirol_map_species_sort", "COUNT") ?: "COUNT"
+        set(value) = prefs.edit().putString("pirol_map_species_sort", value).apply()
+
     var mapSourceMode: String
         get() = prefs.getString("pirol_map_source_mode", "AUTO") ?: "AUTO"
         set(value) = prefs.edit().putString("pirol_map_source_mode", value).apply()
