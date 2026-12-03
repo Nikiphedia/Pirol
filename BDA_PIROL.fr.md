@@ -2,7 +2,7 @@
 
 Reconnaissance acoustique des espèces en temps réel pour Android, conçue pour le travail sur le terrain.
 
-*Valable à partir de la version v0.1.5 (état 2026-12-03). Les changements entre les versions figurent dans `CHANGELOG.md`.*
+*Valable à partir de la version v0.1.6 (état 2026-12-03). Les changements entre les versions figurent dans `CHANGELOG.md`.*
 
 L'application comporte cinq onglets : **Live**, **Analyse**, **Références**, **Carte** et **Réglages**. Le bouton **?** (Aide) n'est pas un onglet : un appui active le mode aide, un double appui ouvre ce mode d'emploi (chapitre 1, section « Bouton d'aide »).
 
@@ -59,7 +59,7 @@ Les espèces détectées apparaissent sous forme de fiches sous le sonogramme :
 
 **Remarque :** pour chaque enregistrement, un titre peut être saisi. Il apparaît dans la liste des sessions, dans le nom du ZIP et dans l'export Raven.
 
-**Ajout manuel :** saisir une espèce à la main (avec nombre d'individus, code atlas, remarque). Pour chaque détection, on peut en outre saisir le nombre, le code atlas, une remarque et un mémo vocal. Une espèce peut être verrouillée (une seule annonce par session).
+**Ajout manuel :** saisir une espèce à la main (avec nombre d'individus, code atlas, remarque). Pour chaque détection, on peut en outre saisir le nombre, le code atlas, une remarque et un mémo vocal. Une espèce peut être verrouillée (une seule annonce par session). Sous le champ d'espèce, la liste « Zuletzt » (en allemand, comme dans l'app) affiche les 10 espèces ajoutées manuellement en dernier (tant que le champ de recherche est vide) ; un appui sélectionne l'espèce. Elle est commune à Live et à l'analyse.
 
 **Regroupement :** les détections d'une même espèce sont regroupées dans l'espace et dans le temps en une seule entrée (rayon et fenêtre temporelle réglables, Réglages > Modèle et détection).
 
@@ -437,6 +437,10 @@ Le seuil de détection sûre (50 à 99 %, par défaut 90 %) se trouve sous Modè
 
 La liste complète figure dans `CHANGELOG.md` du projet.
 
+### Version 0.1.6
+- Le champ d'espèce garde le focus pendant la saisie (chapitre 2)
+- Nouveau : liste « Zuletzt » avec les 10 dernières espèces ajoutées manuellement (chapitre 2)
+
 ### Version 0.1.5
 - Tri des espèces dans l'Analyse et sur la carte (chapitres 6, 8)
 - Détection sûre : fiches à confiance élevée avec bordure vert printemps (chapitres 4, 17)
@@ -493,4 +497,4 @@ La liste complète figure dans `CHANGELOG.md` du projet.
 
 ---
 
-*PIROL v0.1.5 — ETA Systems GmbH, 5004 Aarau — état 2026-12-03*
+*PIROL v0.1.6 — ETA Systems GmbH, 5004 Aarau — état 2026-12-03*

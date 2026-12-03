@@ -2,7 +2,7 @@
 
 Real-time acoustic species recognition for Android, designed for field work.
 
-*Applies from version v0.1.5 (status 2026-12-03). What has changed between versions is listed in `CHANGELOG.md`.*
+*Applies from version v0.1.6 (status 2026-12-03). What has changed between versions is listed in `CHANGELOG.md`.*
 
 The app has five tabs: **Live**, **Analysis**, **References**, **Map** and **Settings**. The **?** (Help) button is not a tab: one tap turns help mode on, a double-tap opens this manual (chapter 1, section "Help button").
 
@@ -59,7 +59,7 @@ Recognised species appear as cards below the sonogram:
 
 **Note:** For each recording a title can be entered. It appears in the session list, in the ZIP name and in the Raven export.
 
-**Add manually:** Enter a species by hand (with count, atlas code, note). For each detection you can also record count, atlas code, note and a voice memo. A species can be locked (only one report per session).
+**Add manually:** Enter a species by hand (with count, atlas code, note). For each detection you can also record count, atlas code, note and a voice memo. A species can be locked (only one report per session). Below the species field, the "Recent" list shows the 10 species added manually most recently (while the search field is empty); tap one to select it. It is shared by Live and Analysis.
 
 **Merge:** Detections of the same species are merged into one entry spatially and temporally (radius and time window adjustable, Settings > Model & Detection).
 
@@ -438,6 +438,10 @@ The threshold for confident detections (50 to 99 %, default 90 %) is under Model
 
 The complete list is in `CHANGELOG.md` in the project.
 
+### Version 0.1.6
+- The species field keeps focus while typing (chapter 2)
+- New: "Recent" list with the 10 most recently added species (chapter 2)
+
 ### Version 0.1.5
 - Species sorting in Analysis and Map (chapters 6, 8)
 - Confident detections: species cards with high confidence get a spring-green border (chapters 4, 17)
@@ -494,4 +498,4 @@ The complete list is in `CHANGELOG.md` in the project.
 
 ---
 
-*PIROL v0.1.5 — ETA Systems GmbH, 5004 Aarau — status 2026-12-03*
+*PIROL v0.1.6 — ETA Systems GmbH, 5004 Aarau — status 2026-12-03*

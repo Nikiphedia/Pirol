@@ -621,10 +621,8 @@
     <string name="settings_whats_new_button">Novidades</string>
     <string name="settings_info_version">Versão %1$s</string>
     <string-array name="whats_new_items">
-        <item>Ordenação da lista de espécies na análise e no mapa: hora, alfabética, sistemática ou deteções</item>
-        <item>«Mostrar no mapa» a partir do cartão de espécie; as deteções seguras têm um contorno verde-claro (limiar nas definições)</item>
-        <item>Tabela Raven com Count, Atlas Code, Note e Manual; marcas de tempo ao milissegundo</item>
-        <item>Cancelar um envio em espera que bloqueia a alteração da hora de início</item>
+        <item>O campo da espécie mantém o foco ao escrever na adição manual</item>
+        <item>Novo: lista «Zuletzt» com as 10 últimas espécies adicionadas</item>
     </string-array>
     <string name="analysis_batch_ziel_in_basis">A pasta de destino está dentro do arquivo PIROL. Escolha uma pasta fora dele; nada foi movido.</string>
     <string name="analysis_batch_ziel_gleich_quelle">A pasta de destino é a própria gravação selecionada ou a sua pasta. Nada foi movido.</string>

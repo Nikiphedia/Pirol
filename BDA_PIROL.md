@@ -2,7 +2,7 @@
 
 Akustische Echtzeit-Artenerkennung für Android, gedacht für die Feldarbeit.
 
-*Gilt ab Version v0.1.5 (Stand 2026-12-03). Was sich zwischen den Versionen geändert hat, steht in `CHANGELOG.md`.*
+*Gilt ab Version v0.1.6 (Stand 2026-12-03). Was sich zwischen den Versionen geändert hat, steht in `CHANGELOG.md`.*
 
 Die App hat fünf Tabs: **Live**, **Analyse**, **Referenzen**, **Karte** und **Settings**. Der Knopf **?** (Hilfe) ist kein Tab: Ein Tipp schaltet den Hilfemodus ein, ein Doppeltipp öffnet diese Anleitung (Kapitel 1, Abschnitt "Hilfe-Knopf").
 
@@ -59,7 +59,7 @@ Erkannte Arten erscheinen als Karten unter dem Sonogramm:
 
 **Bemerkung:** Pro Aufnahme kann ein Titel eingegeben werden. Er erscheint in der Session-Liste, im ZIP-Namen und im Raven-Export.
 
-**Manuell hinzufügen:** Eine Art von Hand eintragen (mit Stückzahl, Atlascode, Bemerkung). Pro Detektion lassen sich ausserdem Stückzahl, Atlascode, Bemerkung und ein Sprach-Memo erfassen. Eine Art kann gesperrt werden (nur eine Meldung pro Session).
+**Manuell hinzufügen:** Eine Art von Hand eintragen (mit Stückzahl, Atlascode, Bemerkung). Pro Detektion lassen sich ausserdem Stückzahl, Atlascode, Bemerkung und ein Sprach-Memo erfassen. Eine Art kann gesperrt werden (nur eine Meldung pro Session). Unter dem Artfeld zeigt die Liste "Zuletzt" die 10 zuletzt manuell hinzugefügten Arten (solange das Suchfeld leer ist); Antippen wählt die Art. Sie gilt für Live und Analyse gemeinsam.
 
 **Zusammenfassen:** Detektionen derselben Art werden räumlich und zeitlich zu einem Eintrag zusammengefasst (Radius und Zeitfenster einstellbar, Settings > Modell & Erkennung).
 
@@ -438,6 +438,10 @@ Die Schwelle für die sichere Erkennung (50 bis 99 %, Standard 90 %) liegt unter
 
 Die vollständige Liste steht in `CHANGELOG.md` im Projekt.
 
+### Version 0.1.6
+- Das Artfeld behält beim Tippen den Fokus (Kapitel 2)
+- Neu: Liste "Zuletzt" mit den 10 zuletzt manuell hinzugefügten Arten (Kapitel 2)
+
 ### Version 0.1.5
 - Sortierung der Arten in Analyse und Karte (Kapitel 6, 8)
 - Sichere Erkennung: Artkarten mit hoher Konfidenz bekommen einen maigrünen Rand (Kapitel 4, 17)
@@ -494,4 +498,4 @@ Die vollständige Liste steht in `CHANGELOG.md` im Projekt.
 
 ---
 
-*PIROL v0.1.5 — ETA Systems GmbH, 5004 Aarau — Stand 2026-12-03*
+*PIROL v0.1.6 — ETA Systems GmbH, 5004 Aarau — Stand 2026-12-03*

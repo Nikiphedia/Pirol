@@ -2,7 +2,7 @@
 
 Reconhecimento acústico de espécies em tempo real para Android, pensado para o trabalho de campo.
 
-*Válido a partir da versão v0.1.5 (estado 2026-12-03). As alterações entre versões estão em `CHANGELOG.md`.*
+*Válido a partir da versão v0.1.6 (estado 2026-12-03). As alterações entre versões estão em `CHANGELOG.md`.*
 
 A app tem cinco separadores: **Live**, **Análise**, **Referências**, **Mapa** e **Definições**. O botão **?** (Ajuda) não é um separador: um toque ativa o modo de ajuda, um duplo toque abre este manual (capítulo 1, secção "Botão de ajuda").
 
@@ -59,7 +59,7 @@ As espécies detetadas aparecem como cartões por baixo do sonograma:
 
 **Observação:** por gravação pode introduzir-se um título. Aparece na lista de sessões, no nome do ZIP e na exportação Raven.
 
-**Adicionar manualmente:** introduzir uma espécie à mão (com número de exemplares, código de atlas, observação). Por deteção podem ainda registar-se o número de exemplares, o código de atlas, a observação e um memorando de voz. Uma espécie pode ser bloqueada (apenas uma comunicação por sessão).
+**Adicionar manualmente:** introduzir uma espécie à mão (com número de exemplares, código de atlas, observação). Por deteção podem ainda registar-se o número de exemplares, o código de atlas, a observação e um memorando de voz. Uma espécie pode ser bloqueada (apenas uma comunicação por sessão). Por baixo do campo da espécie, a lista «Zuletzt» (em alemão, como na app) mostra as 10 espécies adicionadas manualmente mais recentemente (enquanto o campo de pesquisa estiver vazio); tocar seleciona a espécie. É partilhada entre Live e análise.
 
 **Agrupar:** as deteções da mesma espécie são agrupadas espacial e temporalmente numa só entrada (raio e janela temporal ajustáveis, Definições > Modelo e deteção).
 
@@ -438,6 +438,10 @@ O limiar para a deteção segura (50 a 99 %, predefinição 90 %) está em Model
 
 A lista completa está em `CHANGELOG.md` no projeto.
 
+### Versão 0.1.6
+- O campo da espécie mantém o foco ao escrever (capítulo 2)
+- Novo: lista «Zuletzt» com as 10 últimas espécies adicionadas manualmente (capítulo 2)
+
 ### Versão 0.1.5
 - Ordenação das espécies na Análise e no Mapa (capítulos 6, 8)
 - Deteção segura: cartões com confiança alta com moldura verde-primavera (capítulos 4, 17)
@@ -494,4 +498,4 @@ A lista completa está em `CHANGELOG.md` no projeto.
 
 ---
 
-*PIROL v0.1.5 — ETA Systems GmbH, 5004 Aarau — Estado 2026-12-03*
+*PIROL v0.1.6 — ETA Systems GmbH, 5004 Aarau — Estado 2026-12-03*

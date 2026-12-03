@@ -621,10 +621,8 @@
     <string name="settings_whats_new_button">Novità</string>
     <string name="settings_info_version">Versione %1$s</string>
     <string-array name="whats_new_items">
-        <item>Ordinamento dell\'elenco delle specie in analisi e mappa: ora, alfabetico, sistematico o rilevamenti</item>
-        <item>«Mostra sulla mappa» dalla scheda specie; i rilevamenti sicuri hanno un bordo verde chiaro (soglia nelle impostazioni)</item>
-        <item>Tabella Raven con Count, Atlas Code, Note e Manual; orari al millisecondo</item>
-        <item>Annullare un caricamento in attesa che blocca la modifica dell\'ora di inizio</item>
+        <item>Il campo della specie mantiene il focus durante la digitazione nell\'aggiunta manuale</item>
+        <item>Novità: elenco «Zuletzt» con le ultime 10 specie aggiunte</item>
     </string-array>
     <string name="analysis_batch_ziel_in_basis">La cartella di destinazione si trova nell\'archivio PIROL. Scegli una cartella esterna; nulla è stato spostato.</string>
     <string name="analysis_batch_ziel_gleich_quelle">La cartella di destinazione è la registrazione selezionata stessa o la sua cartella. Nulla è stato spostato.</string>

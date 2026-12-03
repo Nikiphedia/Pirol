@@ -2,7 +2,7 @@
 
 Akoestische soortherkenning in realtime voor Android, bedoeld voor veldwerk.
 
-*Geldt vanaf versie v0.1.5 (stand 2026-12-03). Wat er tussen de versies is veranderd, staat in `CHANGELOG.md`.*
+*Geldt vanaf versie v0.1.6 (stand 2026-12-03). Wat er tussen de versies is veranderd, staat in `CHANGELOG.md`.*
 
 De app heeft vijf tabbladen: **Live**, **Analyse**, **Referenties**, **Kaart** en **Instellingen**. De knop **?** (Hulp) is geen tabblad: één tik zet de hulpmodus aan, een dubbeltik opent deze handleiding (hoofdstuk 1, onderdeel "Hulpknop").
 
@@ -59,7 +59,7 @@ Herkende soorten verschijnen als kaarten onder het sonogram:
 
 **Opmerking:** Per opname kan een titel worden ingevoerd. Hij verschijnt in de sessielijst, in de ZIP-naam en in de Raven-export.
 
-**Handmatig toevoegen:** Een soort met de hand invoeren (met aantal, atlascode, opmerking). Per detectie kunnen daarnaast aantal, atlascode, opmerking en een spraakmemo worden vastgelegd. Een soort kan worden vergrendeld (slechts één melding per sessie).
+**Handmatig toevoegen:** Een soort met de hand invoeren (met aantal, atlascode, opmerking). Per detectie kunnen daarnaast aantal, atlascode, opmerking en een spraakmemo worden vastgelegd. Een soort kan worden vergrendeld (slechts één melding per sessie). Onder het soortveld toont de lijst "Zuletzt" (in het Duits, zoals in de app) de 10 laatst handmatig toegevoegde soorten (zolang het zoekveld leeg is); tikken selecteert de soort. Ze geldt gezamenlijk voor Live en analyse.
 
 **Samenvoegen:** Detecties van dezelfde soort worden ruimtelijk en in de tijd tot één item samengevoegd (straal en tijdvenster instelbaar, Instellingen > Model & detectie).
 
@@ -438,6 +438,10 @@ De drempel voor veilige detectie (50 tot 99 %, standaard 90 %) staat onder Model
 
 De volledige lijst staat in `CHANGELOG.md` in het project.
 
+### Versie 0.1.6
+- Het soortveld behoudt de focus tijdens het typen (hoofdstuk 2)
+- Nieuw: lijst "Zuletzt" met de 10 laatst handmatig toegevoegde soorten (hoofdstuk 2)
+
 ### Versie 0.1.5
 - Sorteren van soorten in Analyse en Kaart (hoofdstukken 6, 8)
 - Veilige detectie: soortkaarten met hoge confidentie krijgen een lentegroene rand (hoofdstukken 4, 17)
@@ -494,4 +498,4 @@ De volledige lijst staat in `CHANGELOG.md` in het project.
 
 ---
 
-*PIROL v0.1.5 — ETA Systems GmbH, 5004 Aarau — stand 2026-12-03*
+*PIROL v0.1.6 — ETA Systems GmbH, 5004 Aarau — stand 2026-12-03*
