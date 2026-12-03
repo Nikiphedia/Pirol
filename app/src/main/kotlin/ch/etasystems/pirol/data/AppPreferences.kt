@@ -44,6 +44,12 @@ class AppPreferences(context: Context) {
         get() = prefs.getBoolean("pirol_expert_mode", false)
         set(value) = prefs.edit().putBoolean("pirol_expert_mode", value).apply()
 
+    /** T324: zuletzt manuell hinzugefuegte Arten (wiss. Namen, neueste zuerst, max. 10). */
+    var recentManualSpecies: List<String>
+        get() = (prefs.getString("pirol_recent_manual_species", null) ?: "")
+            .split('\n').filter { it.isNotBlank() }
+        set(value) = prefs.edit().putString("pirol_recent_manual_species", value.joinToString("\n")).apply()
+
     /** T183: zuletzt gesehene Changelog-Version (versionCode); null = nie gespeichert. */
     var lastSeenChangelogVersionCode: Int?
         get() = if (prefs.contains("pirol_last_seen_changelog")) prefs.getInt("pirol_last_seen_changelog", 0) else null

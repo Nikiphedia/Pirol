@@ -1130,4 +1130,6 @@
     <string name="help_analysis_on_map">Zeigt nur die Meldungen dieser Session auf der Karte. Ist die Artenliste durch die Suche eingeschränkt, erscheinen nur diese Arten.</string>
     <string name="help_map_fit_observations">Zoomt die Karte so, dass alle angezeigten Beobachtungen im Bild sind. Der Standort-Knopf darunter bleibt unverändert.</string>
     <string name="help_map_focus_chip">Hebt die Einschränkung auf eine Session auf und kehrt zur normalen Kartenansicht zurück.</string>
+    <string name="ui_zuletzt">Zuletzt</string>
+    <string name="help_manual_recent">Zeigt die zehn zuletzt manuell hinzugefügten Arten. Antippen wählt die Art aus. Sobald du im Suchfeld tippst, verschwindet die Liste.</string>
 </resources>
