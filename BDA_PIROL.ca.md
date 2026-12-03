@@ -2,7 +2,7 @@
 
 Reconeixement acústic d'espècies en temps real per a Android, pensat per al treball de camp.
 
-*Vàlid des de la versió v0.1.5 (estat 2026-12-03). Els canvis entre versions són a `CHANGELOG.md`.*
+*Vàlid des de la versió v0.1.6 (estat 2026-12-03). Els canvis entre versions són a `CHANGELOG.md`.*
 
 L'app té cinc pestanyes: **Live**, **Anàlisi**, **Referències**, **Mapa** i **Configuració**. El botó **?** (Ajuda) no és una pestanya: un toc activa el mode d'ajuda, i un doble toc obre aquest manual (capítol 1, apartat "Botó d'ajuda").
 
@@ -59,7 +59,7 @@ Les espècies detectades apareixen com a targetes sota el sonograma:
 
 **Observació:** per cada gravació es pot introduir un títol. Apareix a la llista de sessions, al nom del ZIP i a l'exportació Raven.
 
-**Afegir manualment:** introduir una espècie a mà (amb nombre d'exemplars, codi d'atles, observació). Per detecció, a més, es poden registrar el nombre d'exemplars, el codi d'atles, l'observació i un memo de veu. Una espècie es pot bloquejar (només un avís per sessió).
+**Afegir manualment:** introduir una espècie a mà (amb nombre d'exemplars, codi d'atles, observació). Per detecció, a més, es poden registrar el nombre d'exemplars, el codi d'atles, l'observació i un memo de veu. Una espècie es pot bloquejar (només un avís per sessió). Sota el camp d'espècie, la llista «Zuletzt» (en alemany, com a l'app) mostra les 10 espècies afegides manualment més recentment (mentre el camp de cerca és buit); en tocar-ne una se selecciona. És compartida entre Live i anàlisi.
 
 **Agrupar:** les deteccions de la mateixa espècie s'agrupen espacial i temporalment en una sola entrada (radi i finestra temporal ajustables, Configuració > Model i detecció).
 
@@ -438,6 +438,10 @@ El llindar per a la detecció segura (50 a 99 %, per defecte 90 %) és a Model i
 
 La llista completa és a `CHANGELOG.md` del projecte.
 
+### Versió 0.1.6
+- El camp d'espècie conserva el focus en teclejar (capítol 2)
+- Novetat: llista «Zuletzt» amb les 10 darreres espècies afegides manualment (capítol 2)
+
 ### Versió 0.1.5
 - Ordenació d'espècies a l'Anàlisi i al Mapa (capítols 6, 8)
 - Detecció segura: fitxes amb confiança alta amb vora verd primavera (capítols 4, 17)
@@ -494,4 +498,4 @@ La llista completa és a `CHANGELOG.md` del projecte.
 
 ---
 
-*PIROL v0.1.5 — ETA Systems GmbH, 5004 Aarau — Estat 2026-12-03*
+*PIROL v0.1.6 — ETA Systems GmbH, 5004 Aarau — Estat 2026-12-03*

@@ -621,10 +621,8 @@
     <string name="settings_whats_new_button">Nouveautés</string>
     <string name="settings_info_version">Version %1$s</string>
     <string-array name="whats_new_items">
-        <item>Tri de la liste des espèces dans l\'analyse et la carte : heure, alphabétique, systématique ou détections</item>
-        <item>« Afficher sur la carte » depuis la carte d\'espèce ; les détections sûres ont un bord vert tendre (seuil dans les réglages)</item>
-        <item>Tableau Raven avec Count, Atlas Code, Note et Manual ; horodatage à la milliseconde</item>
-        <item>Annuler un envoi en attente qui bloque la modification de l\'heure de début</item>
+        <item>Le champ d\'espèce garde le focus pendant la saisie lors de l\'ajout manuel</item>
+        <item>Nouveau : liste « Zuletzt » avec les 10 dernières espèces ajoutées</item>
     </string-array>
     <string name="analysis_batch_ziel_in_basis">Le dossier cible se trouve dans le dossier PIROL. Choisis un dossier extérieur ; rien n\'a été déplacé.</string>
     <string name="analysis_batch_ziel_gleich_quelle">Le dossier cible est l\'enregistrement sélectionné lui-même ou son dossier. Rien n\'a été déplacé.</string>

@@ -4,7 +4,7 @@
 
 Akustischi Echtziit-Artekennig für Android, gmacht für d Fäldarbet.
 
-*Gilt ab Version v0.1.5 (Stand 2026-12-03). Was sich zwüsche de Versione gänderet het, steit i `CHANGELOG.md`.*
+*Gilt ab Version v0.1.6 (Stand 2026-12-03). Was sich zwüsche de Versione gänderet het, steit i `CHANGELOG.md`.*
 
 Di App het fönf Tab: **Live**, **Analyse**, **Referänze**, **Charte** und **Istellige**. De Knopf **?** (Hilfe) isch kei Tab: Ei Tipp schaltet de Hilfemodus ii, en Doppeltipp öffnet di Aleitig (Kapitel 1, Abschnitt "Hilfe-Knopf").
 
@@ -61,7 +61,7 @@ Erkannti Arte erschiine als Charte under em Sonogramm:
 
 **Bemerkig:** Pro Ufnahm cha en Titel igä werde. Er erschiint i de Session-Lischte, im ZIP-Name und im Raven-Export.
 
-**Vo Hand zuefüege:** Ei Art vo Hand iitrage (mit Stückzahl, Atlascode, Bemerkig). Pro Detäktion lö sich zunäch Stückzahl, Atlascode, Bemerkig und es Sprach-Memo erfasse. Ei Art cha gsperret werde (nume ei Meldig pro Session).
+**Vo Hand zuefüege:** Ei Art vo Hand iitrage (mit Stückzahl, Atlascode, Bemerkig). Pro Detäktion lö sich zunäch Stückzahl, Atlascode, Bemerkig und es Sprach-Memo erfasse. Ei Art cha gsperret werde (nume ei Meldig pro Session). Under em Artfäld zeigt d Lischte "Zuletzt" die 10 zletscht vo Hand zuegfüegte Arte (solang s Suechfäld läär isch); Aatippe wählt d Art. Si gilt für Live und Analyse zäme.
 
 **Zämefasse:** Detäktione vo de gliiche Art wärde räumlich und zeitlich zu eim Iitrag zämegfasst (Radius und Ziitfenster iistellbar, Istellige > Modell & Erkennig).
 
@@ -440,6 +440,10 @@ D Schwälle für sichere Erkennig (50 bis 99 %, Standard 90 %) lit under Modell 
 
 D vollständig Lischte stoht i `CHANGELOG.md` im Projekt.
 
+### Version 0.1.6
+- S Artfäld bhaltet bim Tippe dr Fokus (Kapitel 2)
+- Nöi: Lischte "Zuletzt" mit de 10 zletscht vo Hand zuegfüegte Arte (Kapitel 2)
+
 ### Version 0.1.5
 - Sortierig vo de Arte im Analyse-Tab und uf de Charte (Kapitel 6, 8)
 - Sichere Erkennig: Artchartene mit hoher Konfidänz bechömed e frühligsgrüene Rand (Kapitel 4, 17)
@@ -496,4 +500,4 @@ D vollständig Lischte stoht i `CHANGELOG.md` im Projekt.
 
 ---
 
-*PIROL v0.1.5 — ETA Systems GmbH, 5004 Aarau — Stand 2026-12-03*
+*PIROL v0.1.6 — ETA Systems GmbH, 5004 Aarau — Stand 2026-12-03*

@@ -621,10 +621,8 @@
     <string name="settings_whats_new_button">Novetats</string>
     <string name="settings_info_version">Versió %1$s</string>
     <string-array name="whats_new_items">
-        <item>Ordenació de la llista d\'espècies a l\'anàlisi i al mapa: hora, alfabètic, sistemàtic o deteccions</item>
-        <item>«Mostra al mapa» des de la fitxa d\'espècie; les deteccions segures tenen una vora verd clar (llindar a la configuració)</item>
-        <item>Taula Raven amb Count, Atlas Code, Note i Manual; marques de temps al mil·lisegon</item>
-        <item>Cancel·lar una pujada en espera que bloqueja el canvi de l\'hora d\'inici</item>
+        <item>El camp d\'espècie conserva el focus en teclejar en afegir manualment</item>
+        <item>Novetat: llista «Zuletzt» amb les 10 darreres espècies afegides</item>
     </string-array>
     <string name="analysis_batch_ziel_in_basis">La carpeta de destinació és dins de l\'arxiu de PIROL. Tria una carpeta fora d\'ella; no s\'ha mogut res.</string>
     <string name="analysis_batch_ziel_gleich_quelle">La carpeta de destinació és la mateixa gravació seleccionada o la seva carpeta. No s\'ha mogut res.</string>

@@ -2,7 +2,7 @@
 
 Riconoscimento acustico delle specie in tempo reale per Android, pensato per il lavoro sul campo.
 
-*Valido dalla versione v0.1.5 (stato 2026-12-03). Le modifiche tra le versioni sono riportate in `CHANGELOG.md`.*
+*Valido dalla versione v0.1.6 (stato 2026-12-03). Le modifiche tra le versioni sono riportate in `CHANGELOG.md`.*
 
 L'app ha cinque schede: **Live**, **Analisi**, **Riferimenti**, **Mappa** e **Impostazioni**. Il pulsante **?** (Aiuto) non è una scheda: un tocco attiva la modalità aiuto, un doppio tocco apre questo manuale (capitolo 1, sezione "Pulsante Aiuto").
 
@@ -59,7 +59,7 @@ Le specie riconosciute compaiono come schede sotto il sonogramma:
 
 **Nota:** per ogni registrazione si può inserire un titolo. Compare nell'elenco delle sessioni, nel nome dello ZIP e nell'esportazione Raven.
 
-**Aggiunta manuale:** inserire una specie a mano (con numero di esemplari, codice atlas, nota). Per ogni rilevamento si possono inoltre inserire numero, codice atlas, nota e memo vocale. Una specie può essere bloccata (una sola segnalazione per sessione).
+**Aggiunta manuale:** inserire una specie a mano (con numero di esemplari, codice atlas, nota). Per ogni rilevamento si possono inoltre inserire numero, codice atlas, nota e memo vocale. Una specie può essere bloccata (una sola segnalazione per sessione). Sotto il campo della specie, l'elenco «Zuletzt» (in tedesco, come nell'app) mostra le 10 specie aggiunte manualmente per ultime (finché il campo di ricerca è vuoto); toccando si seleziona la specie. È condiviso tra Live e analisi.
 
 **Raggruppamento:** i rilevamenti della stessa specie vengono raggruppati nello spazio e nel tempo in un'unica voce (raggio e finestra temporale regolabili, Impostazioni > Modello e riconoscimento).
 
@@ -437,6 +437,10 @@ La soglia per il rilevamento sicuro (dal 50 al 99 %, predefinita 90 %) si trova 
 
 L'elenco completo si trova in `CHANGELOG.md` nel progetto.
 
+### Versione 0.1.6
+- Il campo della specie mantiene il focus durante la digitazione (capitolo 2)
+- Novità: elenco «Zuletzt» con le ultime 10 specie aggiunte manualmente (capitolo 2)
+
 ### Versione 0.1.5
 - Ordinamento delle specie in Analisi e Mappa (capitoli 6, 8)
 - Rilevamento sicuro: schede con alta confidenza con bordo verde primavera (capitoli 4, 17)
@@ -493,4 +497,4 @@ L'elenco completo si trova in `CHANGELOG.md` nel progetto.
 
 ---
 
-*PIROL v0.1.5 — ETA Systems GmbH, 5004 Aarau — stato 2026-12-03*
+*PIROL v0.1.6 — ETA Systems GmbH, 5004 Aarau — stato 2026-12-03*

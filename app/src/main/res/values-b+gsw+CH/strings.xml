@@ -622,10 +622,8 @@
     <string name="settings_whats_new_button">Was isch neu</string>
     <string name="settings_info_version">Version %1$s</string>
     <string-array name="whats_new_items">
-        <item>Artelischte sortiere i dr Analyse und uf dr Charte: Zyt, Alphabetisch, Systematisch oder Detektione</item>
-        <item>«Uf Charte zeige» vo dr Artkarte uus; sicheri Erkennige becho e maigrüene Rand (Schwelle i de Istellige)</item>
-        <item>Raven-Tabälle mit Count, Atlas Code, Note und Manual; Zytstämpel uf d Millisekunde</item>
-        <item>Upload abbräche, wenn en wartende Upload s Ändere vo dr Startzyt sperrt</item>
+        <item>S Artfäld bhaltet bim Vo-Hand-Zuefüege dr Fokus; d Suech louft im Hintergrund</item>
+        <item>Nöi: Lischte «Zuletzt» mit de 10 zletscht zuegfüegte Arte</item>
     </string-array>
     <string name="analysis_batch_ziel_in_basis">Dr Zielordner lit i dr PIROL-Ablag. Bitte ei Ordner usserhalb wähle, es isch nüt verschoben wore.</string>
     <string name="analysis_batch_ziel_gleich_quelle">Dr Zielordner isch d gwählt Ufnahm sälber oder dr Ordner dervo. Es isch nüt verschoben wore.</string>

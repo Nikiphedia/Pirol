@@ -1,5 +1,13 @@
 # Changelog PIROL
 
+## v0.1.6 — 2026-12-03
+
+Update ueber v0.1.5 ohne Deinstallation (gleiche Signatur); Sessions und Modelle bleiben erhalten. Nach dem Update zeigt die App einmalig "Was ist neu".
+
+### Art manuell hinzufuegen
+- Artfeld behaelt beim Tippen den Fokus (vorher nur ein Zeichen aufs Mal); Suche laeuft im Hintergrund
+- Neu: Liste "Zuletzt" unter dem Artfeld mit den 10 zuletzt manuell hinzugefuegten Arten
+
 ## v0.1.5 — 2026-12-03
 
 Update ueber v0.1.4 ohne Deinstallation (gleiche Signatur); Sessions und Modelle bleiben erhalten. Nach dem Update zeigt die App einmalig "Was ist neu".
@@ -18,10 +26,6 @@ Update ueber v0.1.4 ohne Deinstallation (gleiche Signatur); Sessions und Modelle
 ### Upload und Memos
 - Upload abbrechen, wenn ein wartender Upload das Aendern der Startzeit sperrt
 - Memo-Loeschung wird vor Export und Upload sofort abgeschlossen
-
-### Art manuell hinzufuegen (Nachtrag, Build 17)
-- Artfeld behaelt beim Tippen den Fokus (vorher nur ein Zeichen aufs Mal); Suche laeuft im Hintergrund
-- Liste "Zuletzt" mit den 10 zuletzt manuell hinzugefuegten Arten
 
 ### Sonstiges
 - Diverse Korrekturen aus einem Code-Review, Aufraeumen (Lint)
