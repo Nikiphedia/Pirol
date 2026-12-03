@@ -1129,4 +1129,6 @@
     <string name="help_analysis_on_map">Shows only the records of this session on the map. If the species list is narrowed by the search, only those species appear.</string>
     <string name="help_map_fit_observations">Zooms the map so that all displayed observations are in view. The location button below stays unchanged.</string>
     <string name="help_map_focus_chip">Removes the restriction to one session and returns to the normal map view.</string>
+    <string name="ui_zuletzt">Recent</string>
+    <string name="help_manual_recent">Shows the ten species you added manually most recently. Tap one to select it. The list disappears as soon as you type in the search field.</string>
 </resources>

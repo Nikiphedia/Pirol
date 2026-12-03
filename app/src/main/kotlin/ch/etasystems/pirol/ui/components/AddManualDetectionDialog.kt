@@ -15,7 +15,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -29,6 +28,17 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.padding
+import ch.etasystems.pirol.data.AppPreferences
+import ch.etasystems.pirol.data.RecentSpecies
+import ch.etasystems.pirol.ml.SpeciesNameResolver
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -82,6 +92,16 @@ fun AddManualDetectionDialog(
     var selectedSpecies by remember { mutableStateOf<Pair<String, String>?>(null) }  // (scientificName, commonName)
     var speciesSuggestions by remember { mutableStateOf<List<Pair<String, String>>>(emptyList()) }
     var speciesDropdownExpanded by remember { mutableStateOf(false) }
+    val prefs: AppPreferences = koinInject()
+    val resolver: SpeciesNameResolver = koinInject()
+    val recent = remember { prefs.recentManualSpecies }
+
+    // T324: Suche entprellt und ausserhalb des Main-Threads, Eingabe bleibt fluessig
+    LaunchedEffect(speciesQuery) {
+        if (speciesQuery.length < 2) { speciesSuggestions = emptyList(); return@LaunchedEffect }
+        delay(150)
+        speciesSuggestions = withContext(Dispatchers.Default) { onSearchSpecies(speciesQuery) }
+    }
 
     // Stueckzahl
     var count by remember { mutableIntStateOf(1) }
@@ -114,7 +134,11 @@ fun AddManualDetectionDialog(
                 Column {
                     Text(stringResource(R.string.ui_art), style = MaterialTheme.typography.labelMedium)
                     Spacer(modifier = Modifier.height(4.dp))
-                    Box {
+                    // T324: ExposedDropdownMenuBox, das Textfeld behaelt den Fokus beim Tippen
+                    ExposedDropdownMenuBox(
+                        expanded = speciesDropdownExpanded && speciesSuggestions.isNotEmpty(),
+                        onExpandedChange = { }
+                    ) {
                         OutlinedTextField(
                             value = if (selectedSpecies != null)
                                 "${selectedSpecies!!.second} (${selectedSpecies!!.first})"
@@ -122,28 +146,25 @@ fun AddManualDetectionDialog(
                             onValueChange = { input ->
                                 selectedSpecies = null
                                 speciesQuery = input
-                                speciesSuggestions = if (input.length >= 2) onSearchSpecies(input) else emptyList()
-                                speciesDropdownExpanded = speciesSuggestions.isNotEmpty()
+                                speciesDropdownExpanded = input.length >= 2
                             },
                             label = { Text(stringResource(R.string.ui_art_suchen_de_oder_wissenschaftlich)) },
                             singleLine = true,
-                            modifier = Modifier.fillMaxWidth().helpTopic(R.string.help_manual_species, "4")
-                        )
-                        DropdownMenu(
-                            expanded = speciesDropdownExpanded,
-                            onDismissRequest = { speciesDropdownExpanded = false },
                             modifier = Modifier
+                                .menuAnchor(MenuAnchorType.PrimaryEditable)
                                 .fillMaxWidth()
-                                .heightIn(max = 200.dp)
+                                .helpTopic(R.string.help_manual_species, "4")
+                        )
+                        ExposedDropdownMenu(
+                            expanded = speciesDropdownExpanded && speciesSuggestions.isNotEmpty(),
+                            onDismissRequest = { speciesDropdownExpanded = false },
+                            modifier = Modifier.heightIn(max = 200.dp)
                         ) {
                             speciesSuggestions.forEach { (sciName, commonName) ->
                                 DropdownMenuItem(
                                     text = {
                                         Column {
-                                            Text(
-                                                text = commonName,
-                                                style = MaterialTheme.typography.bodyMedium
-                                            )
+                                            Text(text = commonName, style = MaterialTheme.typography.bodyMedium)
                                             Text(
                                                 text = sciName,
                                                 style = MaterialTheme.typography.bodySmall,
@@ -154,9 +175,43 @@ fun AddManualDetectionDialog(
                                     onClick = {
                                         selectedSpecies = sciName to commonName
                                         speciesQuery = ""
+                                        speciesSuggestions = emptyList()
                                         speciesDropdownExpanded = false
                                     }
                                 )
+                            }
+                        }
+                    }
+                    // T324: letzte 10 Arten, solange nichts getippt/gewaehlt ist
+                    if (selectedSpecies == null && speciesQuery.isEmpty() && recent.isNotEmpty()) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Column(modifier = Modifier.helpTopic(R.string.help_manual_recent, "4")) {
+                            Text(
+                                stringResource(R.string.ui_zuletzt),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Column(
+                                modifier = Modifier.heightIn(max = 180.dp).verticalScroll(rememberScrollState())
+                            ) {
+                                recent.forEach { sci ->
+                                    val shown = resolver.displayName(sci)
+                                    Column(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .heightIn(min = 48.dp)
+                                            .clickable { selectedSpecies = sci to resolver.commonName(sci) }
+                                            .padding(horizontal = 4.dp),
+                                        verticalArrangement = Arrangement.Center
+                                    ) {
+                                        Text(shown, style = MaterialTheme.typography.bodyMedium)
+                                        Text(
+                                            sci,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
@@ -289,6 +344,7 @@ fun AddManualDetectionDialog(
                     val sp = selectedSpecies ?: return@TextButton
                     val lat = latText.toDoubleOrNull()
                     val lon = lonText.toDoubleOrNull()
+                    prefs.recentManualSpecies = RecentSpecies.update(prefs.recentManualSpecies, sp.first)
                     onAdd(sp.first, count, selectedCode, note.ifEmpty { null }, lat, lon)
                 },
                 enabled = canSave,
