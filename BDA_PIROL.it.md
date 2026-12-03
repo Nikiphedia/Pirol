@@ -2,7 +2,7 @@
 
 Riconoscimento acustico delle specie in tempo reale per Android, pensato per il lavoro sul campo.
 
-*Valido dalla versione v0.1.4 (stato 2026-11-25). Le modifiche tra le versioni sono riportate in `CHANGELOG.md`.*
+*Valido dalla versione v0.1.5 (stato 2026-12-03). Le modifiche tra le versioni sono riportate in `CHANGELOG.md`.*
 
 L'app ha cinque schede: **Live**, **Analisi**, **Riferimenti**, **Mappa** e **Impostazioni**. Il pulsante **?** (Aiuto) non è una scheda: un tocco attiva la modalità aiuto, un doppio tocco apre questo manuale (capitolo 1, sezione "Pulsante Aiuto").
 
@@ -437,7 +437,7 @@ La soglia per il rilevamento sicuro (dal 50 al 99 %, predefinita 90 %) si trova 
 
 L'elenco completo si trova in `CHANGELOG.md` nel progetto.
 
-### Versione 0.1.5 (in corso)
+### Versione 0.1.5
 - Ordinamento delle specie in Analisi e Mappa (capitoli 6, 8)
 - Rilevamento sicuro: schede con alta confidenza con bordo verde primavera (capitoli 4, 17)
 - Mostra sulla mappa: dalla scheda specie e dall'Analisi, mappa limitata alla sessione (capitoli 6, 8)
@@ -493,4 +493,4 @@ L'elenco completo si trova in `CHANGELOG.md` nel progetto.
 
 ---
 
-*PIROL v0.1.4 — ETA Systems GmbH, 5004 Aarau — stato 2026-11-25*
+*PIROL v0.1.5 — ETA Systems GmbH, 5004 Aarau — stato 2026-12-03*

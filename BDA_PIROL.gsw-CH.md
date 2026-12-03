@@ -4,7 +4,7 @@
 
 Akustischi Echtziit-Artekennig für Android, gmacht für d Fäldarbet.
 
-*Gilt ab Version v0.1.4 (Stand 2026-11-25). Was sich zwüsche de Versione gänderet het, steit i `CHANGELOG.md`.*
+*Gilt ab Version v0.1.5 (Stand 2026-12-03). Was sich zwüsche de Versione gänderet het, steit i `CHANGELOG.md`.*
 
 Di App het fönf Tab: **Live**, **Analyse**, **Referänze**, **Charte** und **Istellige**. De Knopf **?** (Hilfe) isch kei Tab: Ei Tipp schaltet de Hilfemodus ii, en Doppeltipp öffnet di Aleitig (Kapitel 1, Abschnitt "Hilfe-Knopf").
 
@@ -440,7 +440,7 @@ D Schwälle für sichere Erkennig (50 bis 99 %, Standard 90 %) lit under Modell 
 
 D vollständig Lischte stoht i `CHANGELOG.md` im Projekt.
 
-### Version 0.1.5 (i Arbeit)
+### Version 0.1.5
 - Sortierig vo de Arte im Analyse-Tab und uf de Charte (Kapitel 6, 8)
 - Sichere Erkennig: Artchartene mit hoher Konfidänz bechömed e frühligsgrüene Rand (Kapitel 4, 17)
 - Uf Charte zeige: vo de Artcharte und us em Analyse-Tab, Charte uf d Session begränzt (Kapitel 6, 8)
@@ -496,4 +496,4 @@ D vollständig Lischte stoht i `CHANGELOG.md` im Projekt.
 
 ---
 
-*PIROL v0.1.4 — ETA Systems GmbH, 5004 Aarau — Stand 2026-11-25*
+*PIROL v0.1.5 — ETA Systems GmbH, 5004 Aarau — Stand 2026-12-03*

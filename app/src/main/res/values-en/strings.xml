@@ -527,9 +527,10 @@
     <string name="settings_whats_new_button">What\'s new</string>
     <string name="settings_info_version">Version %1$s</string>
     <string-array name="whats_new_items">
-        <item>The compact/detailed toggle of the species cards in the Live tab stays visible during recording</item>
-        <item>Import: progress shows "Session i of n"; a notice when a scan is adopted as the original</item>
-        <item>Deleting memos is more reliable: deletion is completed fully, even when you leave the analysis</item>
+        <item>Sort the species list in Analysis and Map: time, alphabetical, systematic or detections</item>
+        <item>"Show on map" from the species card; confident detections get a lime-green border (threshold in Settings)</item>
+        <item>Raven table with Count, Atlas Code, Note and Manual; timestamps to the millisecond</item>
+        <item>Cancel an upload that is blocking a start-time change</item>
     </string-array>
     <string name="analysis_batch_ziel_in_basis">Target folder is inside the PIROL storage. Please choose a folder outside it; nothing was moved.</string>
     <string name="analysis_batch_ziel_gleich_quelle">Target folder is the selected recording itself or its parent folder. Nothing was moved.</string>

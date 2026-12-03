@@ -622,9 +622,10 @@
     <string name="settings_whats_new_button">Wat is nieuw</string>
     <string name="settings_info_version">Versie %1$s</string>
     <string-array name="whats_new_items">
-        <item>De knop compact/uitgebreid voor de soortkaarten op het tabblad Live blijft tijdens de opname zichtbaar</item>
-        <item>Import: de voortgang toont "Sessie i van n"; een melding wanneer een scan als origineel wordt overgenomen</item>
-        <item>Memo\'s verwijderen betrouwbaarder: het verwijderen wordt ook bij het verlaten van de analyse volledig afgerond</item>
+        <item>Soortenlijst sorteren in analyse en kaart: tijd, alfabetisch, systematisch of detecties</item>
+        <item>"Toon op kaart" vanaf de soortkaart; zekere detecties krijgen een lichtgroene rand (drempel in de instellingen)</item>
+        <item>Raven-tabel met Count, Atlas Code, Note en Manual; tijdstempels op de milliseconde</item>
+        <item>Een wachtende upload annuleren die het wijzigen van de starttijd blokkeert</item>
     </string-array>
     <string name="analysis_batch_ziel_in_basis">De doelmap staat in de PIROL-opslag. Kies een map buiten die opslag; er is niets verplaatst.</string>
     <string name="analysis_batch_ziel_gleich_quelle">De doelmap is de gekozen opname zelf of de map ervan. Er is niets verplaatst.</string>

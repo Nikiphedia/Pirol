@@ -528,9 +528,10 @@
     <string name="settings_whats_new_button">Was ist neu</string>
     <string name="settings_info_version">Version %1$s</string>
     <string-array name="whats_new_items">
-        <item>Umschalter Artkarte kompakt/ausführlich im Live-Tab bleibt auch während der Aufnahme sichtbar</item>
-        <item>Import: Fortschritt zeigt "Session i von n"; Meldung, wenn ein Scan als Original übernommen wird</item>
-        <item>Memo löschen zuverlässiger: Das Löschen wird auch beim Verlassen der Analyse vollständig abgeschlossen</item>
+        <item>Artenliste sortieren in Analyse und Karte: Zeit, Alphabetisch, Systematisch oder Detektionen</item>
+        <item>«Auf Karte zeigen» aus der Artkarte; sichere Erkennungen bekommen einen maigrünen Rand (Schwelle in den Einstellungen)</item>
+        <item>Raven-Tabelle mit Count, Atlas Code, Note und Manual; Zeitstempel auf die Millisekunde</item>
+        <item>Upload abbrechen, wenn ein wartender Upload das Ändern der Startzeit sperrt</item>
     </string-array>
     <string name="analysis_batch_ziel_in_basis">Zielordner liegt in der PIROL-Ablage. Bitte einen Ordner ausserhalb wählen, es wurde nichts verschoben.</string>
     <string name="analysis_batch_ziel_gleich_quelle">Zielordner ist die gewählte Aufnahme selbst oder ihr Ordner. Es wurde nichts verschoben.</string>

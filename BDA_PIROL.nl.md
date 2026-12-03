@@ -2,7 +2,7 @@
 
 Akoestische soortherkenning in realtime voor Android, bedoeld voor veldwerk.
 
-*Geldt vanaf versie v0.1.4 (stand 2026-11-25). Wat er tussen de versies is veranderd, staat in `CHANGELOG.md`.*
+*Geldt vanaf versie v0.1.5 (stand 2026-12-03). Wat er tussen de versies is veranderd, staat in `CHANGELOG.md`.*
 
 De app heeft vijf tabbladen: **Live**, **Analyse**, **Referenties**, **Kaart** en **Instellingen**. De knop **?** (Hulp) is geen tabblad: één tik zet de hulpmodus aan, een dubbeltik opent deze handleiding (hoofdstuk 1, onderdeel "Hulpknop").
 
@@ -438,7 +438,7 @@ De drempel voor veilige detectie (50 tot 99 %, standaard 90 %) staat onder Model
 
 De volledige lijst staat in `CHANGELOG.md` in het project.
 
-### Versie 0.1.5 (in uitvoering)
+### Versie 0.1.5
 - Sorteren van soorten in Analyse en Kaart (hoofdstukken 6, 8)
 - Veilige detectie: soortkaarten met hoge confidentie krijgen een lentegroene rand (hoofdstukken 4, 17)
 - Op kaart tonen: vanuit de soortkaart en de Analyse, kaart beperkt tot de sessie (hoofdstukken 6, 8)
@@ -494,4 +494,4 @@ De volledige lijst staat in `CHANGELOG.md` in het project.
 
 ---
 
-*PIROL v0.1.4 — ETA Systems GmbH, 5004 Aarau — stand 2026-11-25*
+*PIROL v0.1.5 — ETA Systems GmbH, 5004 Aarau — stand 2026-12-03*

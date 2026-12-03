@@ -2,7 +2,7 @@
 
 Akustische Echtzeit-Artenerkennung für Android, gedacht für die Feldarbeit.
 
-*Gilt ab Version v0.1.4 (Stand 2026-11-25). Was sich zwischen den Versionen geändert hat, steht in `CHANGELOG.md`.*
+*Gilt ab Version v0.1.5 (Stand 2026-12-03). Was sich zwischen den Versionen geändert hat, steht in `CHANGELOG.md`.*
 
 Die App hat fünf Tabs: **Live**, **Analyse**, **Referenzen**, **Karte** und **Settings**. Der Knopf **?** (Hilfe) ist kein Tab: Ein Tipp schaltet den Hilfemodus ein, ein Doppeltipp öffnet diese Anleitung (Kapitel 1, Abschnitt "Hilfe-Knopf").
 
@@ -438,7 +438,7 @@ Die Schwelle für die sichere Erkennung (50 bis 99 %, Standard 90 %) liegt unter
 
 Die vollständige Liste steht in `CHANGELOG.md` im Projekt.
 
-### Version 0.1.5 (in Arbeit)
+### Version 0.1.5
 - Sortierung der Arten in Analyse und Karte (Kapitel 6, 8)
 - Sichere Erkennung: Artkarten mit hoher Konfidenz bekommen einen maigrünen Rand (Kapitel 4, 17)
 - Auf Karte zeigen: von der Artkarte und aus der Analyse, Karte auf die Session begrenzt (Kapitel 6, 8)
@@ -494,4 +494,4 @@ Die vollständige Liste steht in `CHANGELOG.md` im Projekt.
 
 ---
 
-*PIROL v0.1.4 — ETA Systems GmbH, 5004 Aarau — Stand 2026-11-25*
+*PIROL v0.1.5 — ETA Systems GmbH, 5004 Aarau — Stand 2026-12-03*
