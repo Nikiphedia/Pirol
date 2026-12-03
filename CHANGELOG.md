@@ -1,5 +1,27 @@
 # Changelog PIROL
 
+## v0.1.5 — 2026-12-03
+
+Update ueber v0.1.4 ohne Deinstallation (gleiche Signatur); Sessions und Modelle bleiben erhalten. Nach dem Update zeigt die App einmalig "Was ist neu".
+
+### Artenliste und Karte
+- Sortierung der Artenliste in Analyse und Karte: Zeit, Alphabetisch, Systematisch (Reihenfolge wie im Bestimmungsbuch, IOC), Detektionen
+- "Auf Karte zeigen" aus der Artkarte (Live und Analyse); in der Analyse nur die Meldungen der Session (auch Rescan-Variante), Zentrierknopf auf die Beobachtungen
+
+### Verifikation
+- Sichere Erkennungen: dicker maigruener Rand fuer noch nicht verifizierte Artkarten ab einer Schwelle (Einstellungen, Standard 90 %)
+
+### Raven
+- Neue Spalten Count, Atlas Code, Note, Manual; Begin File bei mehreren Segmenten immer; Begin Date Time auf die Millisekunde
+- Manuelle Eintraege ohne Konfidenz; "+ Art" waehrend der Aufnahme bekommt die letzten 10 s als Fenster
+
+### Upload und Memos
+- Upload abbrechen, wenn ein wartender Upload das Aendern der Startzeit sperrt
+- Memo-Loeschung wird vor Export und Upload sofort abgeschlossen
+
+### Sonstiges
+- Diverse Korrekturen aus einem Code-Review, Aufraeumen (Lint)
+
 ## v0.1.4 — 2026-11-25
 
 Update ueber v0.1.3 ohne Deinstallation (gleiche Signatur); Sessions und Modelle bleiben erhalten. Nach dem Update zeigt die App einmalig "Was ist neu".

@@ -2,7 +2,7 @@
 
 Real-time acoustic species recognition for Android, designed for field work.
 
-*Applies from version v0.1.4 (status 2026-11-25). What has changed between versions is listed in `CHANGELOG.md`.*
+*Applies from version v0.1.5 (status 2026-12-03). What has changed between versions is listed in `CHANGELOG.md`.*
 
 The app has five tabs: **Live**, **Analysis**, **References**, **Map** and **Settings**. The **?** (Help) button is not a tab: one tap turns help mode on, a double-tap opens this manual (chapter 1, section "Help button").
 
@@ -438,7 +438,7 @@ The threshold for confident detections (50 to 99 %, default 90 %) is under Model
 
 The complete list is in `CHANGELOG.md` in the project.
 
-### Version 0.1.5 (in progress)
+### Version 0.1.5
 - Species sorting in Analysis and Map (chapters 6, 8)
 - Confident detections: species cards with high confidence get a spring-green border (chapters 4, 17)
 - Show on map: from the species card and from Analysis, map limited to the session (chapters 6, 8)
@@ -494,4 +494,4 @@ The complete list is in `CHANGELOG.md` in the project.
 
 ---
 
-*PIROL v0.1.4 — ETA Systems GmbH, 5004 Aarau — status 2026-11-25*
+*PIROL v0.1.5 — ETA Systems GmbH, 5004 Aarau — status 2026-12-03*

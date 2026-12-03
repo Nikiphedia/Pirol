@@ -2,7 +2,7 @@
 
 Reconnaissance acoustique des espèces en temps réel pour Android, conçue pour le travail sur le terrain.
 
-*Valable à partir de la version v0.1.4 (état 2026-11-25). Les changements entre les versions figurent dans `CHANGELOG.md`.*
+*Valable à partir de la version v0.1.5 (état 2026-12-03). Les changements entre les versions figurent dans `CHANGELOG.md`.*
 
 L'application comporte cinq onglets : **Live**, **Analyse**, **Références**, **Carte** et **Réglages**. Le bouton **?** (Aide) n'est pas un onglet : un appui active le mode aide, un double appui ouvre ce mode d'emploi (chapitre 1, section « Bouton d'aide »).
 
@@ -437,7 +437,7 @@ Le seuil de détection sûre (50 à 99 %, par défaut 90 %) se trouve sous Modè
 
 La liste complète figure dans `CHANGELOG.md` du projet.
 
-### Version 0.1.5 (en cours)
+### Version 0.1.5
 - Tri des espèces dans l'Analyse et sur la carte (chapitres 6, 8)
 - Détection sûre : fiches à confiance élevée avec bordure vert printemps (chapitres 4, 17)
 - Afficher sur la carte : depuis la fiche d'espèce et l'Analyse, carte limitée à la session (chapitres 6, 8)
@@ -493,4 +493,4 @@ La liste complète figure dans `CHANGELOG.md` du projet.
 
 ---
 
-*PIROL v0.1.4 — ETA Systems GmbH, 5004 Aarau — état 2026-11-25*
+*PIROL v0.1.5 — ETA Systems GmbH, 5004 Aarau — état 2026-12-03*
