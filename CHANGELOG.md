@@ -19,6 +19,10 @@ Update ueber v0.1.4 ohne Deinstallation (gleiche Signatur); Sessions und Modelle
 - Upload abbrechen, wenn ein wartender Upload das Aendern der Startzeit sperrt
 - Memo-Loeschung wird vor Export und Upload sofort abgeschlossen
 
+### Art manuell hinzufuegen (Nachtrag, Build 17)
+- Artfeld behaelt beim Tippen den Fokus (vorher nur ein Zeichen aufs Mal); Suche laeuft im Hintergrund
+- Liste "Zuletzt" mit den 10 zuletzt manuell hinzugefuegten Arten
+
 ### Sonstiges
 - Diverse Korrekturen aus einem Code-Review, Aufraeumen (Lint)
 
